@@ -1984,6 +1984,10 @@ for k in 1 2 3 4 5; do
       --profile d1600-fit$k --out d1600-fit$k-stripped
 done
 
+# Section 6.2, BoW under five set-ups of the word counts (trusted accuracy
+# between 50.4 and 62.6; the second row is the paper's BoW, 51.1)
+python scripts/bow_setups.py
+
 # Table 4, Qwen-KB (ScamRAG): patterns learned from Zhi-628, tested on Support-200
 python scripts/combined_evaluate.py \
   --csv datasets/scambait_huggingface_real_tech_support_only_200.csv \
@@ -2027,8 +2031,8 @@ The paper's install line, `pip install -r requirements.txt`, works as written:
 the file itself points pip at the PyTorch index for the CUDA 12.1 build. On a
 machine without an NVIDIA GPU, follow the CPU route in
 [Setup from scratch](#setup-from-scratch). If you downloaded the code as a zip
-from the anonymous link instead of cloning it, unzip it and run every command
-from the unzipped folder.
+from GitHub instead of cloning it, unzip it and run every command from the
+unzipped folder.
 
 Every LLM call runs at temperature 0. BERT is fine-tuned with the defaults of
 `scripts/bert_baseline.py`: 4 epochs, learning rate 2e-5, batch size 8, the
