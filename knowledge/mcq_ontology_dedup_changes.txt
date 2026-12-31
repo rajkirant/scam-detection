@@ -14,14 +14,16 @@ zero utility/claim/rebate_or_refund (was +0.3): counted in caller_reason/unexpec
 zero utility/claim/meter_or_visit (was -0.5): counted in caller_reason/routine_notice (appointment)
 zero utility/claim/overdue_with_notices/bill_confirmed/person_confirms (was -0.8): counted in caller_reason/caller_raised_problem/person_knew/knew
 remove question prize_reward/entered: never entered = caller_reason/unexpected_windfall; entered = known_earlier_contact
-remove question prize_reward/prize_cost: pay first = payment_purpose/release_fee; buy = caller_service; give details = sensitive_details; nothing to pay = payment_asked/no_payment
+zero prize_reward/prize_cost/buy_or_subscribe (was +0.5): counted in payment_purpose/caller_service
+zero prize_reward/prize_cost/give_details (was +0.5): counted in sensitive_details
+remove option prize_reward/prize_cost/nothing_to_pay (was -0.8): counted in payment_asked/no_payment
 zero insurance_health/claim/free_item_or_card (was +0.3): counted in sensitive_details/id_purpose/new_card_or_benefit
 zero insurance_health/claim/existing_policy/policy_confirmed/person_confirms (was -0.8): counted in caller_reason/known_earlier_contact and person_knew
 zero loan_debt/upfront_payment/repay_to_caller (was +1.0): counted in payment_asked/bank_transfer/account_type/caller_account
 zero loan_debt/upfront_payment/no_fee (was -0.5): counted in payment_asked/no_payment
-text common/payment_asked/payment_purpose/release_fee: 'loan' removed; a fee before a loan is counted in loan_debt/upfront_payment/fee_first
-zero investment/withdrawal/fee_to_withdraw (was +1.0): counted in payment_purpose/release_fee (a fee before an investment is released)
 remove question tech_support/fix_cost: pay to remove a threat = payment_purpose/caller_service; covered or invoiced = payment_channel/existing_method and agreed_purchase
 remove question sales_offer/payment_terms: pay upfront = payment_asked; no payment yet = no_payment; after agreement = payment_channel/existing_method
 zero other/problem_to_fix_now/must_act_now (was +0.8): counted in caller_reason/caller_raised_problem and pressure
 text common/sensitive_details/full_card_or_bank/card_purpose/to_fix_or_unblock: 'to pay a fee or a fine' removed, counted in payment_asked/payment_purpose
+add order_refund/claim/refund_owed/refund_route/fee_first (+1.0): a fee before a refund is paid, asked in the refund subject
+text common/payment_asked/payment_purpose/release_fee: prize, refund, loan and investment removed; each is asked in its own subject (prize_cost/pay_first, refund_route/fee_first, upfront_payment/fee_first, withdrawal/fee_to_withdraw)

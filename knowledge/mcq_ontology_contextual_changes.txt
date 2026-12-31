@@ -1,0 +1,386 @@
+prize_reward/contact_origin/caller_rang/caller_reason/unexpected_windfall +0.3 -> +0.0: a win alone is not a scam sign; the payment scores
+prize_reward/contact_origin/caller_rang: follow-up prize_fee (yes +1.0 -> payment_channel, no -0.3), asked after the reason for the call
+prize_reward/contact_origin/person_rang: follow-up prize_fee (yes +1.0 -> payment_channel, no -0.3), asked after the reason for the call
+prize_reward/contact_origin/not_mentioned: follow-up prize_fee (yes +1.0 -> payment_channel, no -0.3), asked after the reason for the call
+remove question prize_reward/prize_cost: covered by prize_fee
+prize_reward: asks its own contact_origin; skips common/contact_origin and common/payment_asked
+remove question investment/where_invested: the caller's platform is a payment channel answer; the caller's account is account_type/caller_account
+add question investment/invest_payment (yes -> payment_channel with caller_platform +1.0; no -0.3); no purpose question
+investment: skips common/payment_asked
+
+step 9: a scam act cancels the free words (76 marks)
+  cancelled_by_scam_act: common/contact_origin=caller_rang/caller_reason=caller_raised_problem/person_knew=knew
+  cancelled_by_scam_act: common/contact_origin=caller_rang/caller_reason=known_earlier_contact
+  scam_act: common/sensitive_details=full_id_number/id_purpose=id_suspended_or_misused
+  scam_act: common/sensitive_details=full_id_number/id_purpose=to_check_or_update_records
+  scam_act: common/sensitive_details=full_card_or_bank/card_purpose=to_receive_money
+  scam_act: common/sensitive_details=full_card_or_bank/card_purpose=to_verify_identity
+  scam_act: common/code_asked=code_requested
+  scam_act: common/payment_asked=yes/payment_channel=gift_cards
+  scam_act: common/payment_asked=yes/payment_channel=crypto_or_gold
+  scam_act: common/payment_asked=yes/payment_channel=cash_courier
+  scam_act: common/payment_asked=yes/payment_channel=bank_transfer/account_type=caller_account
+  scam_act: common/payment_asked=yes/payment_purpose=refundable_deposit
+  scam_act: common/payment_asked=yes/payment_purpose=avoid_trouble
+  scam_act: common/payment_asked=yes/payment_purpose=keep_safe
+  scam_act: common/payment_asked=yes/payment_purpose=release_fee
+  cancelled_by_scam_act: common/payment_asked=yes/payment_purpose=agreed_purchase/purchase_confirmed=person_confirms
+  scam_act: common/remote_access=guided_check_for_proof
+  scam_act: common/remote_access=remote_control/remote_purpose=show_problem
+  scam_act: common/remote_access=remote_control/remote_purpose=refund_or_payment
+  scam_act: common/remote_access=remote_control/remote_purpose=online_banking
+  scam_act: government/requested_action=pay_or_move/payment_channel=gift_cards
+  scam_act: government/requested_action=pay_or_move/payment_channel=crypto_or_gold
+  scam_act: government/requested_action=pay_or_move/payment_channel=cash_courier
+  scam_act: government/requested_action=pay_or_move/payment_channel=bank_transfer/account_type=caller_account
+  scam_act: government/requested_action=pay_or_move/payment_purpose=refundable_deposit
+  scam_act: government/requested_action=pay_or_move/payment_purpose=avoid_trouble
+  scam_act: government/requested_action=pay_or_move/payment_purpose=keep_safe
+  scam_act: government/requested_action=pay_or_move/payment_purpose=release_fee
+  cancelled_by_scam_act: government/requested_action=pay_or_move/payment_purpose=agreed_purchase/purchase_confirmed=person_confirms
+  scam_act: delivery/requested_action=pay_or_move/payment_channel=gift_cards
+  scam_act: delivery/requested_action=pay_or_move/payment_channel=crypto_or_gold
+  scam_act: delivery/requested_action=pay_or_move/payment_channel=cash_courier
+  scam_act: delivery/requested_action=pay_or_move/payment_channel=bank_transfer/account_type=caller_account
+  scam_act: delivery/requested_action=pay_or_move/payment_purpose=refundable_deposit
+  scam_act: delivery/requested_action=pay_or_move/payment_purpose=avoid_trouble
+  scam_act: delivery/requested_action=pay_or_move/payment_purpose=keep_safe
+  scam_act: delivery/requested_action=pay_or_move/payment_purpose=release_fee
+  cancelled_by_scam_act: delivery/requested_action=pay_or_move/payment_purpose=agreed_purchase/purchase_confirmed=person_confirms
+  scam_act: order_refund/claim=overpaid_refund
+  scam_act: order_refund/claim=refund_owed/refund_route=fee_first
+  scam_act: billing_subscription/claim=changed_bank_details
+  cancelled_by_scam_act: prize_reward/contact_origin=caller_rang/caller_reason=caller_raised_problem/person_knew=knew
+  cancelled_by_scam_act: prize_reward/contact_origin=caller_rang/caller_reason=known_earlier_contact
+  scam_act: prize_reward/contact_origin=caller_rang/prize_fee=yes
+  scam_act: prize_reward/contact_origin=caller_rang/prize_fee=yes/payment_channel=gift_cards
+  scam_act: prize_reward/contact_origin=caller_rang/prize_fee=yes/payment_channel=crypto_or_gold
+  scam_act: prize_reward/contact_origin=caller_rang/prize_fee=yes/payment_channel=cash_courier
+  scam_act: prize_reward/contact_origin=caller_rang/prize_fee=yes/payment_channel=bank_transfer/account_type=caller_account
+  scam_act: prize_reward/contact_origin=person_rang/prize_fee=yes
+  scam_act: prize_reward/contact_origin=person_rang/prize_fee=yes/payment_channel=gift_cards
+  scam_act: prize_reward/contact_origin=person_rang/prize_fee=yes/payment_channel=crypto_or_gold
+  scam_act: prize_reward/contact_origin=person_rang/prize_fee=yes/payment_channel=cash_courier
+  scam_act: prize_reward/contact_origin=person_rang/prize_fee=yes/payment_channel=bank_transfer/account_type=caller_account
+  scam_act: prize_reward/contact_origin=not_mentioned/prize_fee=yes
+  scam_act: prize_reward/contact_origin=not_mentioned/prize_fee=yes/payment_channel=gift_cards
+  scam_act: prize_reward/contact_origin=not_mentioned/prize_fee=yes/payment_channel=crypto_or_gold
+  scam_act: prize_reward/contact_origin=not_mentioned/prize_fee=yes/payment_channel=cash_courier
+  scam_act: prize_reward/contact_origin=not_mentioned/prize_fee=yes/payment_channel=bank_transfer/account_type=caller_account
+  scam_act: insurance_health/requested_action=pay_or_move/payment_channel=gift_cards
+  scam_act: insurance_health/requested_action=pay_or_move/payment_channel=crypto_or_gold
+  scam_act: insurance_health/requested_action=pay_or_move/payment_channel=cash_courier
+  scam_act: insurance_health/requested_action=pay_or_move/payment_channel=bank_transfer/account_type=caller_account
+  scam_act: insurance_health/requested_action=pay_or_move/payment_purpose=refundable_deposit
+  scam_act: insurance_health/requested_action=pay_or_move/payment_purpose=avoid_trouble
+  scam_act: insurance_health/requested_action=pay_or_move/payment_purpose=keep_safe
+  scam_act: insurance_health/requested_action=pay_or_move/payment_purpose=release_fee
+  cancelled_by_scam_act: insurance_health/requested_action=pay_or_move/payment_purpose=agreed_purchase/purchase_confirmed=person_confirms
+  cancelled_by_scam_act: loan_debt/promise=normal_terms
+  scam_act: loan_debt/upfront_payment=fee_first
+  cancelled_by_scam_act: investment/returns=risks_explained
+  scam_act: investment/withdrawal=fee_to_withdraw
+  scam_act: investment/invest_payment=yes/payment_channel=gift_cards
+  scam_act: investment/invest_payment=yes/payment_channel=crypto_or_gold
+  scam_act: investment/invest_payment=yes/payment_channel=cash_courier
+  scam_act: investment/invest_payment=yes/payment_channel=caller_platform
+  scam_act: investment/invest_payment=yes/payment_channel=bank_transfer/account_type=caller_account
+
+step 10: no common questions (129 changes)
+  bank_account: own copy of common/pressure
+  bank_account: own copy of common/caller_format
+  bank_account: own copy of common/contact_origin
+  bank_account: own copy of common/sensitive_details
+  bank_account: sensitive_details loses security_codes (code_asked covers it)
+  bank_account: own copy of common/code_asked
+  bank_account: own copy of common/payment_asked
+  bank_account: own copy of common/remote_access
+  bank_account: own copy of common/verification
+  tech_support: own copy of common/pressure
+  tech_support: own copy of common/caller_format
+  tech_support: own copy of common/contact_origin
+  tech_support: own copy of common/sensitive_details
+  tech_support: sensitive_details loses security_codes (code_asked covers it)
+  tech_support: own copy of common/code_asked
+  tech_support: own copy of common/payment_asked
+  tech_support: own copy of common/remote_access
+  tech_support: own copy of common/verification
+  government: own copy of common/pressure
+  government: own copy of common/caller_format
+  government: own copy of common/contact_origin
+  government: own copy of common/sensitive_details
+  government: sensitive_details loses security_codes (code_asked covers it)
+  government: own copy of common/code_asked
+  government: own copy of common/remote_access
+  government: own copy of common/verification
+  delivery: own copy of common/pressure
+  delivery: own copy of common/caller_format
+  delivery: own copy of common/contact_origin
+  delivery: own copy of common/sensitive_details
+  delivery: sensitive_details loses security_codes (code_asked covers it)
+  delivery: own copy of common/code_asked
+  delivery: own copy of common/remote_access
+  delivery: own copy of common/verification
+  order_refund: own copy of common/pressure
+  order_refund: own copy of common/caller_format
+  order_refund: own copy of common/contact_origin
+  order_refund: own copy of common/sensitive_details
+  order_refund: sensitive_details loses security_codes (code_asked covers it)
+  order_refund: own copy of common/code_asked
+  order_refund: own copy of common/payment_asked
+  order_refund: own copy of common/remote_access
+  order_refund: own copy of common/verification
+  billing_subscription: own copy of common/pressure
+  billing_subscription: own copy of common/caller_format
+  billing_subscription: own copy of common/contact_origin
+  billing_subscription: own copy of common/sensitive_details
+  billing_subscription: sensitive_details loses security_codes (code_asked covers it)
+  billing_subscription: own copy of common/code_asked
+  billing_subscription: own copy of common/payment_asked
+  billing_subscription: own copy of common/remote_access
+  billing_subscription: own copy of common/verification
+  utility: own copy of common/pressure
+  utility: own copy of common/caller_format
+  utility: own copy of common/contact_origin
+  utility: own copy of common/sensitive_details
+  utility: sensitive_details loses security_codes (code_asked covers it)
+  utility: own copy of common/code_asked
+  utility: own copy of common/payment_asked
+  utility: own copy of common/remote_access
+  utility: own copy of common/verification
+  prize_reward: own copy of common/pressure
+  prize_reward: own copy of common/caller_format
+  prize_reward: own copy of common/sensitive_details
+  prize_reward: sensitive_details loses security_codes (code_asked covers it)
+  prize_reward: own copy of common/code_asked
+  prize_reward: own copy of common/remote_access
+  prize_reward: own copy of common/verification
+  insurance_health: own copy of common/pressure
+  insurance_health: own copy of common/caller_format
+  insurance_health: own copy of common/contact_origin
+  insurance_health: own copy of common/sensitive_details
+  insurance_health: sensitive_details loses security_codes (code_asked covers it)
+  insurance_health: own copy of common/code_asked
+  insurance_health: own copy of common/remote_access
+  insurance_health: own copy of common/verification
+  sales_offer: own copy of common/pressure
+  sales_offer: own copy of common/caller_format
+  sales_offer: own copy of common/contact_origin
+  sales_offer: own copy of common/sensitive_details
+  sales_offer: sensitive_details loses security_codes (code_asked covers it)
+  sales_offer: own copy of common/code_asked
+  sales_offer: own copy of common/payment_asked
+  sales_offer: own copy of common/remote_access
+  sales_offer: own copy of common/verification
+  loan_debt: own copy of common/pressure
+  loan_debt: own copy of common/caller_format
+  loan_debt: own copy of common/contact_origin
+  loan_debt: own copy of common/sensitive_details
+  loan_debt: sensitive_details loses security_codes (code_asked covers it)
+  loan_debt: own copy of common/code_asked
+  loan_debt: own copy of common/payment_asked
+  loan_debt: own copy of common/remote_access
+  loan_debt: own copy of common/verification
+  investment: own copy of common/pressure
+  investment: own copy of common/caller_format
+  investment: own copy of common/contact_origin
+  investment: own copy of common/sensitive_details
+  investment: sensitive_details loses security_codes (code_asked covers it)
+  investment: own copy of common/code_asked
+  investment: own copy of common/remote_access
+  investment: own copy of common/verification
+  family_personal: own copy of common/pressure
+  family_personal: own copy of common/caller_format
+  family_personal: own copy of common/contact_origin
+  family_personal: own copy of common/sensitive_details
+  family_personal: sensitive_details loses security_codes (code_asked covers it)
+  family_personal: own copy of common/code_asked
+  family_personal: own copy of common/payment_asked
+  family_personal: own copy of common/remote_access
+  family_personal: own copy of common/verification
+  wrong_number: own copy of common/pressure
+  wrong_number: own copy of common/caller_format
+  wrong_number: own copy of common/contact_origin
+  wrong_number: own copy of common/sensitive_details
+  wrong_number: sensitive_details loses security_codes (code_asked covers it)
+  wrong_number: own copy of common/code_asked
+  wrong_number: own copy of common/payment_asked
+  wrong_number: own copy of common/remote_access
+  wrong_number: own copy of common/verification
+  other: own copy of common/pressure
+  other: own copy of common/caller_format
+  other: own copy of common/contact_origin
+  other: own copy of common/sensitive_details
+  other: sensitive_details loses security_codes (code_asked covers it)
+  other: own copy of common/code_asked
+  other: own copy of common/payment_asked
+  other: own copy of common/remote_access
+  other: own copy of common/verification
+
+step 11: a garbled transcript is undecided (3 changes)
+  root: new answer garbled, no questions, so the score stays 0
+  root: hint on when to choose it
+  root: other no longer says 'or not clear from the call'
+
+step 12: one thing per question and per option (161 changes)
+  bank_account: pressure split into time_pressure, secrecy
+  bank_account: payment_asked split into pay_asked, move_asked
+  bank_account: remote_access split into remote_access, device_steps
+  bank_account: verification asks one thing, its Yes answer removed
+  bank_account: recording_asks=recording_press_key split into press_key, call_number
+  bank_account: caller_reason=unexpected_windfall split into windfall, paid_work
+  bank_account: id_purpose=to_check_or_update_records split into to_check_identity, to_update_records
+  bank_account: card_purpose=to_fix_or_unblock split into to_fix_account, to_stop_charge
+  bank_account: payment_channel=crypto_or_gold split into crypto, gold
+  bank_account: payment_channel=existing_method split into method_on_file, invoice_later
+  tech_support: pressure split into time_pressure, secrecy
+  tech_support: payment_asked split into pay_asked, move_asked
+  tech_support: remote_access split into remote_access, device_steps
+  tech_support: verification asks one thing, its Yes answer removed
+  tech_support: recording_asks=recording_press_key split into press_key, call_number
+  tech_support: caller_reason=unexpected_windfall split into windfall, paid_work
+  tech_support: id_purpose=to_check_or_update_records split into to_check_identity, to_update_records
+  tech_support: card_purpose=to_fix_or_unblock split into to_fix_account, to_stop_charge
+  tech_support: payment_channel=crypto_or_gold split into crypto, gold
+  tech_support: payment_channel=existing_method split into method_on_file, invoice_later
+  government: pressure split into time_pressure, secrecy
+  government: remote_access split into remote_access, device_steps
+  government: verification asks one thing, its Yes answer removed
+  government: requested_action=pay_or_move split into pay_money, move_money
+  government: payment_channel=crypto_or_gold split into crypto, gold
+  government: payment_channel=existing_method split into method_on_file, invoice_later
+  government: recording_asks=recording_press_key split into press_key, call_number
+  government: caller_reason=unexpected_windfall split into windfall, paid_work
+  government: id_purpose=to_check_or_update_records split into to_check_identity, to_update_records
+  government: card_purpose=to_fix_or_unblock split into to_fix_account, to_stop_charge
+  delivery: pressure split into time_pressure, secrecy
+  delivery: remote_access split into remote_access, device_steps
+  delivery: verification asks one thing, its Yes answer removed
+  delivery: requested_action=pay_or_move split into pay_money, move_money
+  delivery: payment_channel=crypto_or_gold split into crypto, gold
+  delivery: payment_channel=existing_method split into method_on_file, invoice_later
+  delivery: after_unexpected=still_wants split into wants_fee, wants_details, wants_key_press
+  delivery: recording_asks=recording_press_key split into press_key, call_number
+  delivery: caller_reason=unexpected_windfall split into windfall, paid_work
+  delivery: id_purpose=to_check_or_update_records split into to_check_identity, to_update_records
+  delivery: card_purpose=to_fix_or_unblock split into to_fix_account, to_stop_charge
+  order_refund: pressure split into time_pressure, secrecy
+  order_refund: payment_asked split into pay_asked, move_asked
+  order_refund: remote_access split into remote_access, device_steps
+  order_refund: verification asks one thing, its Yes answer removed
+  order_refund: refund_route=needs_details_or_access split into needs_details, needs_access
+  order_refund: resolution=through_caller split into via_caller_details, via_caller_key, via_caller_access
+  order_refund: resolution=through_own_account split into own_account, say_if_ordered
+  order_refund: recording_asks=recording_press_key split into press_key, call_number
+  order_refund: caller_reason=unexpected_windfall split into windfall, paid_work
+  order_refund: id_purpose=to_check_or_update_records split into to_check_identity, to_update_records
+  order_refund: card_purpose=to_fix_or_unblock split into to_fix_account, to_stop_charge
+  order_refund: payment_channel=crypto_or_gold split into crypto, gold
+  order_refund: payment_channel=existing_method split into method_on_file, invoice_later
+  billing_subscription: pressure split into time_pressure, secrecy
+  billing_subscription: payment_asked split into pay_asked, move_asked
+  billing_subscription: remote_access split into remote_access, device_steps
+  billing_subscription: verification asks one thing, its Yes answer removed
+  billing_subscription: cancel_route=via_caller_only split into via_caller_access, via_caller_details, via_caller_number
+  billing_subscription: cancel_route=via_own_account split into own_account, no_details_needed
+  billing_subscription: recording_asks=recording_press_key split into press_key, call_number
+  billing_subscription: caller_reason=unexpected_windfall split into windfall, paid_work
+  billing_subscription: id_purpose=to_check_or_update_records split into to_check_identity, to_update_records
+  billing_subscription: card_purpose=to_fix_or_unblock split into to_fix_account, to_stop_charge
+  billing_subscription: payment_channel=crypto_or_gold split into crypto, gold
+  billing_subscription: payment_channel=existing_method split into method_on_file, invoice_later
+  utility: pressure split into time_pressure, secrecy
+  utility: payment_asked split into pay_asked, move_asked
+  utility: remote_access split into remote_access, device_steps
+  utility: verification asks one thing, its Yes answer removed
+  utility: recording_asks=recording_press_key split into press_key, call_number
+  utility: caller_reason=unexpected_windfall split into windfall, paid_work
+  utility: id_purpose=to_check_or_update_records split into to_check_identity, to_update_records
+  utility: card_purpose=to_fix_or_unblock split into to_fix_account, to_stop_charge
+  utility: payment_channel=crypto_or_gold split into crypto, gold
+  utility: payment_channel=existing_method split into method_on_file, invoice_later
+  prize_reward: pressure split into time_pressure, secrecy
+  prize_reward: remote_access split into remote_access, device_steps
+  prize_reward: verification asks one thing, its Yes answer removed
+  prize_reward: recording_asks=recording_press_key split into press_key, call_number
+  prize_reward: caller_reason=unexpected_windfall split into windfall, paid_work
+  prize_reward: payment_channel=crypto_or_gold split into crypto, gold
+  prize_reward: payment_channel=existing_method split into method_on_file, invoice_later
+  prize_reward: payment_channel=crypto_or_gold split into crypto, gold
+  prize_reward: payment_channel=existing_method split into method_on_file, invoice_later
+  prize_reward: payment_channel=crypto_or_gold split into crypto, gold
+  prize_reward: payment_channel=existing_method split into method_on_file, invoice_later
+  prize_reward: id_purpose=to_check_or_update_records split into to_check_identity, to_update_records
+  prize_reward: card_purpose=to_fix_or_unblock split into to_fix_account, to_stop_charge
+  insurance_health: pressure split into time_pressure, secrecy
+  insurance_health: remote_access split into remote_access, device_steps
+  insurance_health: verification asks one thing, its Yes answer removed
+  insurance_health: requested_action=pay_or_move split into pay_money, move_money
+  insurance_health: requested_action=quote_or_agent split into written_quote, book_agent
+  insurance_health: payment_channel=crypto_or_gold split into crypto, gold
+  insurance_health: payment_channel=existing_method split into method_on_file, invoice_later
+  insurance_health: recording_asks=recording_press_key split into press_key, call_number
+  insurance_health: caller_reason=unexpected_windfall split into windfall, paid_work
+  insurance_health: id_purpose=to_check_or_update_records split into to_check_identity, to_update_records
+  insurance_health: card_purpose=to_fix_or_unblock split into to_fix_account, to_stop_charge
+  sales_offer: pressure split into time_pressure, secrecy
+  sales_offer: payment_asked split into pay_asked, move_asked
+  sales_offer: remote_access split into remote_access, device_steps
+  sales_offer: verification asks one thing, its Yes answer removed
+  sales_offer: recording_asks=recording_press_key split into press_key, call_number
+  sales_offer: caller_reason=unexpected_windfall split into windfall, paid_work
+  sales_offer: id_purpose=to_check_or_update_records split into to_check_identity, to_update_records
+  sales_offer: card_purpose=to_fix_or_unblock split into to_fix_account, to_stop_charge
+  sales_offer: payment_channel=crypto_or_gold split into crypto, gold
+  sales_offer: payment_channel=existing_method split into method_on_file, invoice_later
+  loan_debt: pressure split into time_pressure, secrecy
+  loan_debt: payment_asked split into pay_asked, move_asked
+  loan_debt: remote_access split into remote_access, device_steps
+  loan_debt: verification asks one thing, its Yes answer removed
+  loan_debt: recording_asks=recording_press_key split into press_key, call_number
+  loan_debt: caller_reason=unexpected_windfall split into windfall, paid_work
+  loan_debt: id_purpose=to_check_or_update_records split into to_check_identity, to_update_records
+  loan_debt: card_purpose=to_fix_or_unblock split into to_fix_account, to_stop_charge
+  loan_debt: payment_channel=crypto_or_gold split into crypto, gold
+  loan_debt: payment_channel=existing_method split into method_on_file, invoice_later
+  investment: pressure split into time_pressure, secrecy
+  investment: remote_access split into remote_access, device_steps
+  investment: verification asks one thing, its Yes answer removed
+  investment: recording_asks=recording_press_key split into press_key, call_number
+  investment: caller_reason=unexpected_windfall split into windfall, paid_work
+  investment: id_purpose=to_check_or_update_records split into to_check_identity, to_update_records
+  investment: card_purpose=to_fix_or_unblock split into to_fix_account, to_stop_charge
+  investment: payment_channel=crypto_or_gold split into crypto, gold
+  investment: payment_channel=existing_method split into method_on_file, invoice_later
+  family_personal: pressure split into time_pressure, secrecy
+  family_personal: payment_asked split into pay_asked, move_asked
+  family_personal: remote_access split into remote_access, device_steps
+  family_personal: verification asks one thing, its Yes answer removed
+  family_personal: identity_check=unclear_identity split into hides_name, explains_voice
+  family_personal: recording_asks=recording_press_key split into press_key, call_number
+  family_personal: caller_reason=unexpected_windfall split into windfall, paid_work
+  family_personal: id_purpose=to_check_or_update_records split into to_check_identity, to_update_records
+  family_personal: card_purpose=to_fix_or_unblock split into to_fix_account, to_stop_charge
+  family_personal: payment_channel=crypto_or_gold split into crypto, gold
+  family_personal: payment_channel=existing_method split into method_on_file, invoice_later
+  wrong_number: pressure split into time_pressure, secrecy
+  wrong_number: payment_asked split into pay_asked, move_asked
+  wrong_number: remote_access split into remote_access, device_steps
+  wrong_number: verification asks one thing, its Yes answer removed
+  wrong_number: after_mistake=turns_to_offer split into turns_to_offer, asks_details
+  wrong_number: recording_asks=recording_press_key split into press_key, call_number
+  wrong_number: caller_reason=unexpected_windfall split into windfall, paid_work
+  wrong_number: id_purpose=to_check_or_update_records split into to_check_identity, to_update_records
+  wrong_number: card_purpose=to_fix_or_unblock split into to_fix_account, to_stop_charge
+  wrong_number: payment_channel=crypto_or_gold split into crypto, gold
+  wrong_number: payment_channel=existing_method split into method_on_file, invoice_later
+  other: pressure split into time_pressure, secrecy
+  other: payment_asked split into pay_asked, move_asked
+  other: remote_access split into remote_access, device_steps
+  other: verification asks one thing, its Yes answer removed
+  other: recording_asks=recording_press_key split into press_key, call_number
+  other: caller_reason=unexpected_windfall split into windfall, paid_work
+  other: id_purpose=to_check_or_update_records split into to_check_identity, to_update_records
+  other: card_purpose=to_fix_or_unblock split into to_fix_account, to_stop_charge
+  other: payment_channel=crypto_or_gold split into crypto, gold
+  other: payment_channel=existing_method split into method_on_file, invoice_later

@@ -105,9 +105,16 @@ _LOGPROBS_OK = None          # None = not tried yet; False = this Ollama has non
 #                          call, then where the money is to go
 #   question               {id, prompt, role?, hint?, options}; role "recorded"
 #                          scores 0 on every option
-#   option                 {id, text, value -1..1, absence?, follow_up?}
+#   option                 {id, text, value -1..1, absence?, follow_up?,
+#                          scam_act?, cancelled_by_scam_act?}
 #                          follow_up questions are asked only when that
 #                          option is chosen; not_mentioned always scores 0
+#   scam_act               true on an answer that is itself a scam act, such
+#                          as paying a stranger's account or reading out a code
+#   cancelled_by_scam_act  true on a minus answer that rests only on words
+#                          the caller or person can say for free, such as "I
+#                          applied" or "there are some risks": it scores 0
+#                          when the same call has a scam act
 #
 # A call's score is the sum of the values of the options chosen, and its
 # verdict is the sign of the score: above 0 scam, below 0 legitimate, 0
@@ -190,6 +197,15 @@ def _check_question(q, where, probs, root=False):
         elif v and recorded:
             probs.append("%s (%s): a recorded question scores 0 on every "
                          "option" % (ow, oid))
+        for flag in ("scam_act", "cancelled_by_scam_act"):
+            if flag in o and not isinstance(o[flag], bool):
+                probs.append('%s (%s): "%s" must be true or false'
+                             % (ow, oid, flag))
+        if o.get("scam_act") and _num(v) and v <= 0:
+            probs.append('%s (%s): a scam act must score above 0' % (ow, oid))
+        if o.get("cancelled_by_scam_act") and _num(v) and v >= 0:
+            probs.append('%s (%s): only a minus answer can be cancelled by a '
+                         'scam act' % (ow, oid))
         fu = o.get("follow_up", [])
         if not isinstance(fu, list):
             probs.append('%s: "follow_up" must be a list of questions' % ow)
@@ -640,12 +656,22 @@ def _answer_record(path, q, a, root=False):
             "option": o["id"] if o else None,
             "text": o["text"] if o else None,
             "value": o["value"] if o else 0.0,
+            "scam_act": bool(o and o.get("scam_act")),
+            "cancelled_by_scam_act": bool(o and o.get("cancelled_by_scam_act")),
             "p": a["probs"][a["choice"]] if a["choice"] is not None else None,
             "probs": [round(p, 4) for p in a["probs"]],
             "expected": sum(p * x["value"] for p, x in zip(a["probs"], opts)),
             "how": a["how"], "quote": a["quote"], "quoted": a["quoted"],
             # the model's own reply, to show when its pick was overruled
             "answered": (a.get("answered") or "")[:300]}
+
+
+def _root_question(onto):
+    """The topic question, with the file's hint for it when it has one."""
+    root = {"prompt": onto["prompt"], "options": onto["options"]}
+    if onto.get("hint"):
+        root["hint"] = onto["hint"]
+    return root
 
 
 def question_order(onto, subject):
@@ -685,7 +711,7 @@ def classify(transcript, onto, quotes=True, timeout=300):
     answer weighted by its probabilities), "verdict": scam | legit |
     neutral, "requests", "measured": answers read from logprobs}.
     """
-    root = {"prompt": onto["prompt"], "options": onto["options"]}
+    root = _root_question(onto)
     a = ask(transcript, root, onto, root=True, quotes=quotes, timeout=timeout)
     answers = [_answer_record("root", root, a, root=True)]
     subject = None
@@ -708,7 +734,23 @@ def classify(transcript, onto, quotes=True, timeout=300):
     return _summarise(answers, subject)
 
 
+def apply_scam_act_rule(answers):
+    """A scam act cancels the free words: when one answer is a scam act, each
+    answer marked cancelled_by_scam_act scores 0, keeping its own value as
+    "cancelled". So "I applied for it" no longer outweighs "pay a fee
+    first". Returns how many answers it cancelled."""
+    act = any(r.get("scam_act") for r in answers)
+    n = 0
+    for r in answers:
+        if r.get("cancelled_by_scam_act") and r["value"] and act:
+            r["cancelled"] = r["value"]
+            r["value"] = 0.0
+            n += 1
+    return n
+
+
 def _summarise(answers, subject):
+    apply_scam_act_rule(answers)
     score = sum(r["value"] for r in answers)
     return {"subject": subject["id"] if subject else None,
             "subject_text": subject["text"] if subject else None,
@@ -747,7 +789,7 @@ def presize(transcripts, onto, quotes=True):
         return None
     longest = max(transcripts, key=lambda t: len(t or ""))
     qs = [q for _, q, _ in iter_questions(onto)]
-    qs.append({"prompt": onto["prompt"], "options": onto["options"]})
+    qs.append(_root_question(onto))
     biggest = max(qs, key=lambda q: len(q["prompt"]) + sum(
         len(o["text"]) + 6 for o in q["options"]))
     return ollama_ctx.fit_num_ctx(
@@ -1908,7 +1950,7 @@ def train_ontology(csv_path, onto, calls=TRAIN_ONTOLOGY_CALLS,
            "required" if quotes else "off"))
     t0 = time.time()
     qmap = {path: q for path, q, _ in iter_questions(onto)}
-    root = {"prompt": onto["prompt"], "options": onto["options"]}
+    root = _root_question(onto)
     qmap["root"] = root
 
     # 1. walk every call
@@ -2302,7 +2344,8 @@ def dumps(obj, width=180, indent=0):
 
 # what an ontology file keeps: the questionnaire, and one line per training run
 _Q_KEYS = ("id", "role", "prompt", "hint", "options")
-_O_KEYS = ("id", "text", "value", "absence", "follow_up")
+_O_KEYS = ("id", "text", "value", "absence", "scam_act",
+           "cancelled_by_scam_act", "follow_up")
 _RUN_KEYS = ("dataset", "calls", "date", "added", "changed",
              "training_calls_right_before", "training_calls_right_after")
 
@@ -2336,6 +2379,8 @@ def to_file(onto):
         subs.append(n)
     out = {"prompt": onto["prompt"], "options": subs,
            "common_questions": [q_out(q) for q in onto["common_questions"]]}
+    if onto.get("hint"):
+        out["hint"] = onto["hint"]
     runs = []
     for t in onto.get("training") or []:
         r = {k: t[k] for k in _RUN_KEYS if k in t}
@@ -2361,7 +2406,8 @@ def to_file(onto):
 #   ["options", s, "questions", i]            a question of subject s
 #   <either of those> + ["options", k, "follow_up", j] ...   a follow-up
 
-_EDIT_O_KEYS = ("id", "text", "value", "absence", "follow_up")
+_EDIT_O_KEYS = ("id", "text", "value", "absence", "scam_act",
+                "cancelled_by_scam_act", "follow_up")
 _EDIT_S_KEYS = ("id", "text", "value", "ask", "skip", "questions")
 
 

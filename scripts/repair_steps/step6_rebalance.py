@@ -37,8 +37,6 @@ CHANGES = [
      "genuine shop and radio prizes call too; the fee or the details asked score, not the win"),
     (("payment_asked", "payment_purpose"), "release_fee", 1.0,
      "was also scored by the prize, loan and investment subjects; now counted once"),
-    (("payment_asked", "payment_channel", "account_type"), "caller_account", 1.2,
-     "was also scored by the bank subject's money movement; now counted once"),
 ]
 
 

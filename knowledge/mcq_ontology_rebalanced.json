@@ -783,6 +783,11 @@
                       "value": 0.0
                     },
                     {
+                      "id": "fee_first",
+                      "value": 1.0,
+                      "text": "Only after the person pays a fee, a tax, or a charge first"
+                    },
+                    {
                       "id": "automatic",
                       "text": "Automatically, back to the original payment method",
                       "value": -1.0
@@ -1049,6 +1054,7 @@
       "ask": [
         "claimed_identity",
         "common/pressure",
+        "prize_cost",
         "common/caller_format",
         "common/contact_origin",
         "common/sensitive_details",
@@ -1076,6 +1082,33 @@
             {
               "id": "survey_company",
               "text": "A survey or research company",
+              "value": 0.0
+            },
+            {
+              "id": "not_mentioned",
+              "text": "Not stated",
+              "value": 0.0
+            }
+          ]
+        },
+        {
+          "id": "prize_cost",
+          "prompt": "What must the person do to receive the prize?",
+          "hint": "If the person must give an ID number, card or bank details, or a password to get the prize, choose that option, even when the caller says the prize is free.",
+          "options": [
+            {
+              "id": "pay_first",
+              "text": "Pay a fee, a tax, or a shipping charge first",
+              "value": 1.0
+            },
+            {
+              "id": "buy_or_subscribe",
+              "text": "Buy something, or sign up to a paid service",
+              "value": 0.0
+            },
+            {
+              "id": "give_details",
+              "text": "Give an ID number, card or bank details, or a password",
               "value": 0.0
             },
             {
@@ -1692,7 +1725,7 @@
             {
               "id": "fee_to_withdraw",
               "text": "Only after paying a fee, a tax, or more money",
-              "value": 0.0
+              "value": 1.0
             },
             {
               "id": "free_withdrawal",
@@ -2312,7 +2345,7 @@
                         {
                           "id": "caller_account",
                           "text": "An account the caller gives during the call, such as a 'safe', 'secure', holding, or government account, or a new account opened in the person's name",
-                          "value": 1.2
+                          "value": 1.0
                         },
                         {
                           "id": "own_accounts",
@@ -2399,7 +2432,7 @@
                 },
                 {
                   "id": "release_fee",
-                  "text": "A fee, tax, or charge before a prize, refund, parcel, or investment is released",
+                  "text": "A fee, tax, or charge before a parcel is released",
                   "value": 1.0
                 },
                 {

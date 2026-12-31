@@ -3,4 +3,3 @@ common/pressure/no_urgency -0.5 -> -0.2: an attacker can drop the time pressure 
 common/contact_origin/caller_reason/caller_raised_problem +0.8 -> +0.5: genuine banks and shops also call about a problem; the scam act scores, not the alert
 common/contact_origin/caller_reason/unexpected_windfall +0.5 -> +0.3: genuine shop and radio prizes call too; the fee or the details asked score, not the win
 common/payment_asked/payment_purpose/release_fee +0.8 -> +1.0: was also scored by the prize, loan and investment subjects; now counted once
-common/payment_asked/payment_channel/account_type/caller_account +1.0 -> +1.2: was also scored by the bank subject's money movement; now counted once

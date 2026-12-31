@@ -213,7 +213,9 @@ def show_tree(onto, subject_ids):
               "answer has a value; the values are added up. A total above 0 "
               "is labelled a scam, below 0 legitimate. For most answers it "
               "needs a few words quoted from the call, or the answer does "
-              "not count.", "", "Asked about every call:"]
+              "not count."]
+    if onto["common_questions"]:
+        lines += ["", "Asked about every call:"]
     for q in onto["common_questions"]:
         lines += _show_question(q, 1)
     for sid in subject_ids:
