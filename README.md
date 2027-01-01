@@ -2213,3 +2213,20 @@ running out of tokens before it reaches its answer. Lower `--limit` and inspect 
 ## License
 
 See [LICENSE](LICENSE).
+
+## Running on Amazon Bedrock instead of Ollama
+
+Ollama with `qwen2.5:14b` stays the default. `SCAM_LLM_MODEL` changes the model
+for one run of `mcq_ontology.py` or `attack_mcq.py`. In AWS CloudShell, no
+access key is needed:
+
+```bash
+export SCAM_LLM_MODEL=bedrock/qwen.qwen3-32b-v1:0 SCAM_LLM_PARALLEL=8
+python3 scripts/mcq_ontology.py evaluate --limit 10 \
+    --csv datasets/constructed_calls_551.csv \
+    --ontology knowledge/mcq_ontology_contextual.json
+```
+
+`SCAM_BEDROCK_REGION` sets the region (default `us-east-1`). The Web RAG
+scripts (`webrag_system.py`, `credibility.py`, `ontology_rag.py`) still need
+Ollama. Results from another model are not comparable with the Qwen2.5 ones.

@@ -509,9 +509,23 @@ def find_quote(text):
     return None if not q or q.lower().rstrip(".") in ("none", "n/a", "-") else q
 
 
+# two quotes joined into one: '... number?" and "the last four ...', or "..."
+_JOIN = re.compile(r'["\u201c\u201d]\s*(?:and|,|;)\s*["\u201c\u201d]'
+                   r'|\.{3,}|\u2026')
+
+
 def quote_found(quote, transcript):
-    """Is the quote in the transcript? Compared word by word, ignoring case
-    and punctuation; a quote of three words or more may differ a little - at
+    """Is the quote in the transcript? A model may join two places of the
+    call in one quote; then every part must be there."""
+    parts = [p for p in _JOIN.split(quote or "") if _WORDS.search(p.lower())]
+    return _part_found(quote, transcript) or (
+        len(parts) > 1 and all(_part_found(p, transcript) for p in parts))
+
+
+def _part_found(quote, transcript):
+    """Is this one run of words in the transcript? Compared word by word,
+    ignoring case and punctuation; a quote of three words or more may differ a
+    little - at
     least 80% of its words must run on unbroken in the transcript."""
     q = _WORDS.findall((quote or "").lower())
     if not q:

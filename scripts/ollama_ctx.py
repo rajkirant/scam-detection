@@ -34,8 +34,9 @@ import os
 import sys
 
 # The one LLM this project uses. Every Ollama client reads it from here, so
-# there is no second default to drift out of step and no model to choose.
-MODEL = "qwen2.5:14b"
+# there is no second default to drift out of step. SCAM_LLM_MODEL changes it
+# for one run; "bedrock/<model id>" asks Amazon Bedrock (see bedrock_llm.py).
+MODEL = os.environ.get("SCAM_LLM_MODEL") or "qwen2.5:14b"
 
 # Ollama's own default, and the floor here: never ask for less than we would
 # have got by saying nothing.
@@ -118,6 +119,8 @@ def check_num_ctx(prompt, num_ctx, reply_tokens=300, where=""):
 
 
 def _warn_overflow(where, needed, window):
+    if MODEL.startswith("bedrock/"):
+        return                  # num_ctx is Ollama's; nothing is cut there
     seen = _overflows.setdefault(where, [0, 0])
     seen[0] += 1
     seen[1] = max(seen[1], needed)

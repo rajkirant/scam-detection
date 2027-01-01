@@ -393,6 +393,15 @@ check("a quote that is not there is not found",
       M.quote_found("stay on the line", "buy gift cards now"), False)
 check("a short quote must match exactly",
       M.quote_found("gift card", "gift cards"), False)
+TWO = "caller: could I get your full card number? also the last four digits"
+check("two quotes joined into one: each part is looked up",
+      (M.quote_found('get your full card number?" and "the last four digits',
+                     TWO),
+       M.quote_found("get your full card number... the last four digits", TWO)),
+      (True, True))
+check("... and one part that is not there fails the quote",
+      M.quote_found('get your full card number?" and "buy gift cards now',
+                    TWO), False)
 check("the quote is read from the answer",
       (M.find_quote('B\nQuote: "buy gift cards now"'),
        M.find_quote("C\nQuote: none"), M.find_quote("A")),

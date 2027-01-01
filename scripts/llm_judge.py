@@ -70,6 +70,9 @@ MAX_CHARS = 400_000
 
 
 def _post(path, payload, timeout):
+    if str(payload.get("model", "")).startswith("bedrock/"):
+        import bedrock_llm
+        return bedrock_llm.generate(payload)
     req = urllib.request.Request(
         OLLAMA_HOST.rstrip("/") + path,
         data=json.dumps(payload).encode("utf-8"),
