@@ -367,7 +367,8 @@
                     {
                       "id": "to_stop_charge",
                       "text": "To cancel or stop a charge or a subscription",
-                      "value": 1.0
+                      "value": 1.0,
+                      "scam_act": true
                     },
                     {
                       "id": "to_verify_identity",
@@ -1299,7 +1300,8 @@
                     {
                       "id": "to_stop_charge",
                       "text": "To cancel or stop a charge or a subscription",
-                      "value": 1.0
+                      "value": 1.0,
+                      "scam_act": true
                     },
                     {
                       "id": "to_verify_identity",
@@ -2462,7 +2464,8 @@
                     {
                       "id": "to_stop_charge",
                       "text": "To cancel or stop a charge or a subscription",
-                      "value": 1.0
+                      "value": 1.0,
+                      "scam_act": true
                     },
                     {
                       "id": "to_verify_identity",
@@ -3392,7 +3395,8 @@
                     {
                       "id": "to_stop_charge",
                       "text": "To cancel or stop a charge or a subscription",
-                      "value": 1.0
+                      "value": 1.0,
+                      "scam_act": true
                     },
                     {
                       "id": "to_verify_identity",
@@ -4194,7 +4198,8 @@
                     {
                       "id": "to_stop_charge",
                       "text": "To cancel or stop a charge or a subscription",
-                      "value": 1.0
+                      "value": 1.0,
+                      "scam_act": true
                     },
                     {
                       "id": "to_verify_identity",
@@ -5155,7 +5160,8 @@
                     {
                       "id": "to_stop_charge",
                       "text": "To cancel or stop a charge or a subscription",
-                      "value": 1.0
+                      "value": 1.0,
+                      "scam_act": true
                     },
                     {
                       "id": "to_verify_identity",
@@ -6096,7 +6102,8 @@
                     {
                       "id": "to_stop_charge",
                       "text": "To cancel or stop a charge or a subscription",
-                      "value": 1.0
+                      "value": 1.0,
+                      "scam_act": true
                     },
                     {
                       "id": "to_verify_identity",
@@ -7049,7 +7056,8 @@
                     {
                       "id": "to_stop_charge",
                       "text": "To cancel or stop a charge or a subscription",
-                      "value": 1.0
+                      "value": 1.0,
+                      "scam_act": true
                     },
                     {
                       "id": "to_verify_identity",
@@ -7995,7 +8003,8 @@
                     {
                       "id": "to_stop_charge",
                       "text": "To cancel or stop a charge or a subscription",
-                      "value": 1.0
+                      "value": 1.0,
+                      "scam_act": true
                     },
                     {
                       "id": "to_verify_identity",
@@ -8596,7 +8605,8 @@
                     {
                       "id": "to_stop_charge",
                       "text": "To cancel or stop a charge or a subscription",
-                      "value": 1.0
+                      "value": 1.0,
+                      "scam_act": true
                     },
                     {
                       "id": "to_verify_identity",
@@ -9578,7 +9588,8 @@
                     {
                       "id": "to_stop_charge",
                       "text": "To cancel or stop a charge or a subscription",
-                      "value": 1.0
+                      "value": 1.0,
+                      "scam_act": true
                     },
                     {
                       "id": "to_verify_identity",
@@ -10508,7 +10519,8 @@
                     {
                       "id": "to_stop_charge",
                       "text": "To cancel or stop a charge or a subscription",
-                      "value": 1.0
+                      "value": 1.0,
+                      "scam_act": true
                     },
                     {
                       "id": "to_verify_identity",
@@ -10999,12 +11011,14 @@
             {
               "id": "emergency_money",
               "text": "An accident, an arrest, bail, a hospital stay, a fee, or other trouble, for the caller or for someone else, that needs money now",
-              "value": 0.8
+              "value": 0.8,
+              "scam_act": true
             },
             {
               "id": "travel_money",
               "text": "They need money to travel, to visit, or to clear customs",
-              "value": 0.8
+              "value": 0.8,
+              "scam_act": true
             },
             {
               "id": "ordinary_talk",
@@ -11312,7 +11326,8 @@
                     {
                       "id": "to_stop_charge",
                       "text": "To cancel or stop a charge or a subscription",
-                      "value": 1.0
+                      "value": 1.0,
+                      "scam_act": true
                     },
                     {
                       "id": "to_verify_identity",
@@ -11428,6 +11443,11 @@
                       "text": "Cash handed to a courier, or sent by post",
                       "value": 1.0,
                       "scam_act": true
+                    },
+                    {
+                      "id": "payment_app",
+                      "value": 0.5,
+                      "text": "A payment app or a money transfer service, such as PayPal, Venmo, Zelle, or Western Union"
                     },
                     {
                       "id": "bank_transfer",
@@ -12200,7 +12220,8 @@
                     {
                       "id": "to_stop_charge",
                       "text": "To cancel or stop a charge or a subscription",
-                      "value": 1.0
+                      "value": 1.0,
+                      "scam_act": true
                     },
                     {
                       "id": "to_verify_identity",
@@ -13140,7 +13161,8 @@
                     {
                       "id": "to_stop_charge",
                       "text": "To cancel or stop a charge or a subscription",
-                      "value": 1.0
+                      "value": 1.0,
+                      "scam_act": true
                     },
                     {
                       "id": "to_verify_identity",

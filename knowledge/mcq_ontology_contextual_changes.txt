@@ -465,3 +465,10 @@ step 17: 'only' dropped from the details options (15 topics)
 
 step 18: a scam act cancels every minus (30 marks removed)
   cancelled_by_scam_act removed from: expected_call=expected, promise=normal_terms, purchase_confirmed=person_confirms, returns=risks_explained
+
+step 19: card details to cancel a charge is a scam act (15 topics)
+  scam_act: card_purpose=to_stop_charge
+
+step 20: family and friend calls that ask for money (3 changes)
+  family_personal: scam_act on story=emergency_money, travel_money
+  family_personal: payment_channel gets payment_app +0.5
