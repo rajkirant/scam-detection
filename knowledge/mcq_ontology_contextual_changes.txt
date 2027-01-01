@@ -472,3 +472,22 @@ step 19: card details to cancel a charge is a scam act (15 topics)
 step 20: family and friend calls that ask for money (3 changes)
   family_personal: scam_act on story=emergency_money, travel_money
   family_personal: payment_channel gets payment_app +0.5
+
+step 21: how the person knows who is calling (3 changes)
+  family_personal: identity_check asks how the person knows the caller
+  identity_check: known_voice -0.3 removed
+  identity_check: name_only 0 and shared_knowledge -0.5 added
+
+step 22: the rules applied to the whole tree (12 changes)
+  loan_debt: pay_asked removed; upfront_payment no_fee 0 to -0.3, repay_to_caller 0 to +1.0 [scam act]
+  utility: bill_confirmed person_confirms 0 to -0.5; purchase_confirmed removed
+  insurance_health: policy_confirmed person_confirms 0 to -0.5; purchase_confirmed removed
+  insurance_health: claim quote_or_offer -0.3 to 0 (the action scores it)
+  order_refund: resolution removed under refund_owed (refund_route asks it)
+  wrong_number: after_mistake asks_details removed (sensitive_details asks it)
+  investment: account_type caller_account split into caller_account, new_account_in_name
+  family_personal: story ordinary_talk says only that; the money condition is in the hint
+  all topics: caller_reason options lose 'the person did not ask, know, or apply'; stale hint removed
+  all topics: expected_call is about the call, not about knowing an order, a bill, or a policy
+  all topics: device_steps options lose 'no access'; recording_asks options shortened
+  payment_purpose: release_fee only in delivery, 0.8 to 1.0; grant_fee +1.0 in government; removed elsewhere

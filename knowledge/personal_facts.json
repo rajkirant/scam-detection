@@ -6,7 +6,8 @@
       "label": "Expecting a parcel",
       "prompt": "Is the person expecting a parcel or a delivery?",
       "options": [{"id": "yes", "text": "Yes, something is on its way"}, {"id": "no", "text": "No, nothing is on its way"}]
-    }
+    },
+    {"id": "family", "label": "Close family and friends", "kind": "text", "prompt": "Who are the person's close family and friends?", "placeholder": "such as Mum, Dad, Sam (brother), Priya (friend)"}
   ],
   "questions": [
     {
@@ -27,6 +28,25 @@
         {"id": "no", "text": "No such request", "absence": true},
         {"id": "not_mentioned", "text": "Not stated"}
       ]
+    },
+    {
+      "id": "money_request",
+      "prompt": "Does the caller ask the person to send or lend money?",
+      "options": [
+        {"id": "yes", "text": "Yes: for the caller, or for someone else"},
+        {"id": "no", "text": "No such request", "absence": true},
+        {"id": "not_mentioned", "text": "Not stated"}
+      ]
+    },
+    {
+      "id": "caller_close",
+      "prompt": "Who does the caller say they are?",
+      "hint": "The person's close family and friends are: {family}. Go by who the caller says is speaking, not by who the call is about: a caller who says they are a friend of someone on the list is not on it.",
+      "options": [
+        {"id": "listed", "text": "Someone on this list: {family}"},
+        {"id": "not_listed", "text": "Someone who is not on the list"},
+        {"id": "not_mentioned", "text": "Not stated"}
+      ]
     }
   ],
   "rules": [
@@ -45,6 +65,22 @@
       "label": "scam",
       "why": "{name} is not expecting a parcel, so a charge or details to release one cannot be for anything of theirs.",
       "advice": "Don't pay and don't give details. If you did order something, check with the shop you ordered from."
+    },
+    {
+      "facts": {"family": "*"},
+      "if": {"money_request": ["yes"], "caller_close": ["listed"]},
+      "applies_to": ["family_personal"],
+      "label": "unsure",
+      "why": "The caller gives the name of someone close to {name}, but anyone can give a name, and a real relative could ask for money too.",
+      "advice": "Don't send anything yet. Hang up and ring them on the number you already have saved."
+    },
+    {
+      "facts": {"family": "*"},
+      "if": {"money_request": ["yes"], "caller_close": ["not_listed", "not_mentioned"]},
+      "applies_to": ["family_personal"],
+      "label": "scam",
+      "why": "The caller asks for money and is not one of the people close to {name}.",
+      "advice": "Don't send anything. If the call is about someone you know, hang up and ring that person on the number you already have saved."
     }
   ]
 }

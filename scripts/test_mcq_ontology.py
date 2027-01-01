@@ -982,7 +982,7 @@ check("the shipped facts file checks, and both countries still load with it",
           HERE, "..", "knowledge", "personal_facts.json")))),
        len(M.load_personal()["rules"]), sorted(c["name"] for c in
                                                M.list_countries())),
-      ([], 2, ["Ireland", "New Zealand"]))
+      ([], 4, ["Ireland", "New Zealand"]))
 BANK_Q = ("Which bank does the caller say they are calling from? The person "
           "banks with {bank}.")
 PARCEL_Q = "Does the caller ask for a charge before a parcel is delivered?"

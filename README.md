@@ -841,12 +841,13 @@ live, and facts about them that can change a verdict. Make one on the
 facts. Then pick it under **Who it is for** on the Classify tab: its country
 is the one used, shown under *The person lives in* and not chosen there. The
 call is then labelled for that person by their country's rules and by the
-rules their facts make apply. Two facts ship:
+rules their facts make apply. Three facts ship:
 
 | Fact | When it decides |
 |------|-----------------|
 | **Bank**, typed in, such as `ANZ` | A bank call from a bank that is not theirs is a scam: another bank holds no account of theirs. |
 | **Expecting a parcel**, yes or no | When they are not expecting one, a charge or details to release a parcel is a scam. |
+| **Close family and friends**, typed in, such as `Mum, Dad, Sam (brother)` | A family call that asks for money is a scam when the caller is not on the list, and unsure when they are: anyone can give a name, so the advice is to ring back on the saved number. |
 
 A fact's rule asks the call only the questions it needs, and only on the
 subjects it is for: a bank call for someone with a bank, a delivery call for

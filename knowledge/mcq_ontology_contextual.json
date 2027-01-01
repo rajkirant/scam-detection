@@ -126,17 +126,17 @@
                   "options": [
                     {
                       "id": "press_key",
-                      "text": "A recorded message that asks the person to press a key to speak to someone",
+                      "text": "Press a key to speak to someone",
                       "value": 0.3
                     },
                     {
                       "id": "call_number",
-                      "text": "A recorded message that asks the person to call a number",
+                      "text": "Call a number",
                       "value": 0.3
                     },
                     {
                       "id": "recording_info_only",
-                      "text": "A recorded message that only gives information, such as a reminder or a delivery time",
+                      "text": "Nothing: it only gives information, such as a reminder or a delivery time",
                       "value": -0.3
                     },
                     {
@@ -169,7 +169,7 @@
                 {
                   "id": "expected_call",
                   "prompt": "Was the person expecting this call?",
-                  "hint": "Choose Yes only when the person says, in their own words, that they arranged the call, asked to be called back, or started what it is about, such as an order, a form, an appointment, or a complaint. The caller saying so is not enough.",
+                  "hint": "Choose Yes only when the person says, in their own words, that they arranged the call, asked to be called back, or contacted the organisation first, such as with a form, an application, or a complaint. The caller saying so is not enough. Knowing about an order, a bill, or a policy is not expecting the call.",
                   "options": [
                     {
                       "id": "expected",
@@ -191,26 +191,26 @@
                 {
                   "id": "caller_reason",
                   "prompt": "Why does the caller say they are calling?",
-                  "hint": "Choose a reason only when the caller gives one. A greeting, a name, or \"how are you\" is not a reason, and a call that stops there is Not stated. Judge by the reason the caller gives at the start: a call that starts as a delivery, order, or appointment confirmation is a routine notice, even if a mix-up comes up later. The something-is-wrong option fits only a virus or a hack, suspicious or unauthorised activity, a debt or a fine, a legal case or an investigation, or a suspended or blocked account. A review, an update, a reminder, a pending software update, a change to settings, a balance, an invitation, or news about something the person already has is not a problem. An offer the person did not ask for is the offer option, or the won-or-selected option when they are told they were picked or pre-approved. If the caller says the person called, wrote, reported, or asked first, such as \"you contacted us\", \"your report\", \"your service request\", or \"your inquiry\", choose that option, even when the call is about a problem. Someone the person knows passing on news or an opportunity is a personal matter. The follow-up option needs the person, not only the caller, to say they did or arranged it.",
+                  "hint": "Choose a reason only when the caller gives one. A greeting, a name, or \"how are you\" is not a reason, and a call that stops there is Not stated. Judge by the reason the caller gives at the start: a call that starts as a delivery, order, or appointment confirmation is a routine notice, even if a mix-up comes up later. The something-is-wrong option fits only a virus or a hack, suspicious or unauthorised activity, a debt or a fine, a legal case or an investigation, or a suspended or blocked account. A review, an update, a reminder, a pending software update, a change to settings, a balance, an invitation, or news about something the person already has is not a problem. An offer the person did not ask for is the offer option, or the won-or-selected option when they are told they were picked or pre-approved. If the caller says the person called, wrote, reported, or asked first, such as \"you contacted us\", \"your report\", \"your service request\", or \"your inquiry\", choose that option, even when the call is about a problem. Someone the person knows passing on news or an opportunity is a personal matter.",
                   "options": [
                     {
                       "id": "caller_noticed_problem",
-                      "text": "To fix a problem the caller says the person is having with a device, an account, or a service, such as playback, internet, or a slow computer, though the person did not ask for help",
+                      "text": "To fix a problem the caller says the person is having with a device, an account, or a service, such as playback, internet, or a slow computer",
                       "value": 0.8
                     },
                     {
                       "id": "caller_raised_problem",
-                      "text": "To say something is wrong that the person did not know about, such as a virus, a charge, a debt, a legal case, or a suspended account",
+                      "text": "To say something is wrong, such as a virus, a charge, a debt, a legal case, or a suspended account",
                       "value": 0.5
                     },
                     {
                       "id": "windfall",
-                      "text": "To say the person has won, been selected, or is owed money, for something the person did not enter or apply for",
+                      "text": "To say the person has won, been selected, or is owed money",
                       "value": 0.3
                     },
                     {
                       "id": "paid_work",
-                      "text": "To offer paid work or a paid task the person did not apply for",
+                      "text": "To offer paid work or a paid task",
                       "value": 0.3
                     },
                     {
@@ -220,7 +220,7 @@
                     },
                     {
                       "id": "caller_offer",
-                      "text": "To offer a product, a service, or a deal the person had not asked about",
+                      "text": "To offer a product, a service, or a deal",
                       "value": 0.0
                     },
                     {
@@ -582,12 +582,6 @@
                       "scam_act": true
                     },
                     {
-                      "id": "release_fee",
-                      "text": "A fee, tax, or charge before a parcel is released",
-                      "value": 1.0,
-                      "scam_act": true
-                    },
-                    {
                       "id": "keep_cover",
                       "text": "To keep a cover, a plan, or a service from lapsing, paid now on this call",
                       "value": 0.5
@@ -807,12 +801,12 @@
             },
             {
               "id": "offer_restart_reset",
-              "text": "The caller only offers to talk the person through restarting or resetting a device or an app, with no software or access asked for",
+              "text": "The caller offers to talk the person through restarting or resetting a device or an app",
               "value": 0.0
             },
             {
               "id": "guided_self_fix",
-              "text": "The person changes a setting they can see and control, with no access given to the caller",
+              "text": "The person changes a setting they can see and control",
               "value": -0.5
             },
             {
@@ -1059,17 +1053,17 @@
                   "options": [
                     {
                       "id": "press_key",
-                      "text": "A recorded message that asks the person to press a key to speak to someone",
+                      "text": "Press a key to speak to someone",
                       "value": 0.3
                     },
                     {
                       "id": "call_number",
-                      "text": "A recorded message that asks the person to call a number",
+                      "text": "Call a number",
                       "value": 0.3
                     },
                     {
                       "id": "recording_info_only",
-                      "text": "A recorded message that only gives information, such as a reminder or a delivery time",
+                      "text": "Nothing: it only gives information, such as a reminder or a delivery time",
                       "value": -0.3
                     },
                     {
@@ -1102,7 +1096,7 @@
                 {
                   "id": "expected_call",
                   "prompt": "Was the person expecting this call?",
-                  "hint": "Choose Yes only when the person says, in their own words, that they arranged the call, asked to be called back, or started what it is about, such as an order, a form, an appointment, or a complaint. The caller saying so is not enough.",
+                  "hint": "Choose Yes only when the person says, in their own words, that they arranged the call, asked to be called back, or contacted the organisation first, such as with a form, an application, or a complaint. The caller saying so is not enough. Knowing about an order, a bill, or a policy is not expecting the call.",
                   "options": [
                     {
                       "id": "expected",
@@ -1124,26 +1118,26 @@
                 {
                   "id": "caller_reason",
                   "prompt": "Why does the caller say they are calling?",
-                  "hint": "Choose a reason only when the caller gives one. A greeting, a name, or \"how are you\" is not a reason, and a call that stops there is Not stated. Judge by the reason the caller gives at the start: a call that starts as a delivery, order, or appointment confirmation is a routine notice, even if a mix-up comes up later. The something-is-wrong option fits only a virus or a hack, suspicious or unauthorised activity, a debt or a fine, a legal case or an investigation, or a suspended or blocked account. A review, an update, a reminder, a pending software update, a change to settings, a balance, an invitation, or news about something the person already has is not a problem. An offer the person did not ask for is the offer option, or the won-or-selected option when they are told they were picked or pre-approved. If the caller says the person called, wrote, reported, or asked first, such as \"you contacted us\", \"your report\", \"your service request\", or \"your inquiry\", choose that option, even when the call is about a problem. Someone the person knows passing on news or an opportunity is a personal matter. The follow-up option needs the person, not only the caller, to say they did or arranged it.",
+                  "hint": "Choose a reason only when the caller gives one. A greeting, a name, or \"how are you\" is not a reason, and a call that stops there is Not stated. Judge by the reason the caller gives at the start: a call that starts as a delivery, order, or appointment confirmation is a routine notice, even if a mix-up comes up later. The something-is-wrong option fits only a virus or a hack, suspicious or unauthorised activity, a debt or a fine, a legal case or an investigation, or a suspended or blocked account. A review, an update, a reminder, a pending software update, a change to settings, a balance, an invitation, or news about something the person already has is not a problem. An offer the person did not ask for is the offer option, or the won-or-selected option when they are told they were picked or pre-approved. If the caller says the person called, wrote, reported, or asked first, such as \"you contacted us\", \"your report\", \"your service request\", or \"your inquiry\", choose that option, even when the call is about a problem. Someone the person knows passing on news or an opportunity is a personal matter.",
                   "options": [
                     {
                       "id": "caller_noticed_problem",
-                      "text": "To fix a problem the caller says the person is having with a device, an account, or a service, such as playback, internet, or a slow computer, though the person did not ask for help",
+                      "text": "To fix a problem the caller says the person is having with a device, an account, or a service, such as playback, internet, or a slow computer",
                       "value": 0.8
                     },
                     {
                       "id": "caller_raised_problem",
-                      "text": "To say something is wrong that the person did not know about, such as a virus, a charge, a debt, a legal case, or a suspended account",
+                      "text": "To say something is wrong, such as a virus, a charge, a debt, a legal case, or a suspended account",
                       "value": 0.5
                     },
                     {
                       "id": "windfall",
-                      "text": "To say the person has won, been selected, or is owed money, for something the person did not enter or apply for",
+                      "text": "To say the person has won, been selected, or is owed money",
                       "value": 0.3
                     },
                     {
                       "id": "paid_work",
-                      "text": "To offer paid work or a paid task the person did not apply for",
+                      "text": "To offer paid work or a paid task",
                       "value": 0.3
                     },
                     {
@@ -1153,7 +1147,7 @@
                     },
                     {
                       "id": "caller_offer",
-                      "text": "To offer a product, a service, or a deal the person had not asked about",
+                      "text": "To offer a product, a service, or a deal",
                       "value": 0.0
                     },
                     {
@@ -1515,12 +1509,6 @@
                       "scam_act": true
                     },
                     {
-                      "id": "release_fee",
-                      "text": "A fee, tax, or charge before a parcel is released",
-                      "value": 1.0,
-                      "scam_act": true
-                    },
-                    {
                       "id": "keep_cover",
                       "text": "To keep a cover, a plan, or a service from lapsing, paid now on this call",
                       "value": 0.5
@@ -1740,12 +1728,12 @@
             },
             {
               "id": "offer_restart_reset",
-              "text": "The caller only offers to talk the person through restarting or resetting a device or an app, with no software or access asked for",
+              "text": "The caller offers to talk the person through restarting or resetting a device or an app",
               "value": 0.0
             },
             {
               "id": "guided_self_fix",
-              "text": "The person changes a setting they can see and control, with no access given to the caller",
+              "text": "The person changes a setting they can see and control",
               "value": -0.5
             },
             {
@@ -2068,9 +2056,9 @@
                       "scam_act": true
                     },
                     {
-                      "id": "release_fee",
-                      "text": "A fee, tax, or charge before a prize, refund, loan, parcel, or investment is released",
-                      "value": 0.8,
+                      "id": "grant_fee",
+                      "text": "A fee before a grant or a benefit is paid",
+                      "value": 1.0,
                       "scam_act": true
                     },
                     {
@@ -2223,17 +2211,17 @@
                   "options": [
                     {
                       "id": "press_key",
-                      "text": "A recorded message that asks the person to press a key to speak to someone",
+                      "text": "Press a key to speak to someone",
                       "value": 0.3
                     },
                     {
                       "id": "call_number",
-                      "text": "A recorded message that asks the person to call a number",
+                      "text": "Call a number",
                       "value": 0.3
                     },
                     {
                       "id": "recording_info_only",
-                      "text": "A recorded message that only gives information, such as a reminder or a delivery time",
+                      "text": "Nothing: it only gives information, such as a reminder or a delivery time",
                       "value": -0.3
                     },
                     {
@@ -2266,7 +2254,7 @@
                 {
                   "id": "expected_call",
                   "prompt": "Was the person expecting this call?",
-                  "hint": "Choose Yes only when the person says, in their own words, that they arranged the call, asked to be called back, or started what it is about, such as an order, a form, an appointment, or a complaint. The caller saying so is not enough.",
+                  "hint": "Choose Yes only when the person says, in their own words, that they arranged the call, asked to be called back, or contacted the organisation first, such as with a form, an application, or a complaint. The caller saying so is not enough. Knowing about an order, a bill, or a policy is not expecting the call.",
                   "options": [
                     {
                       "id": "expected",
@@ -2288,26 +2276,26 @@
                 {
                   "id": "caller_reason",
                   "prompt": "Why does the caller say they are calling?",
-                  "hint": "Choose a reason only when the caller gives one. A greeting, a name, or \"how are you\" is not a reason, and a call that stops there is Not stated. Judge by the reason the caller gives at the start: a call that starts as a delivery, order, or appointment confirmation is a routine notice, even if a mix-up comes up later. The something-is-wrong option fits only a virus or a hack, suspicious or unauthorised activity, a debt or a fine, a legal case or an investigation, or a suspended or blocked account. A review, an update, a reminder, a pending software update, a change to settings, a balance, an invitation, or news about something the person already has is not a problem. An offer the person did not ask for is the offer option, or the won-or-selected option when they are told they were picked or pre-approved. If the caller says the person called, wrote, reported, or asked first, such as \"you contacted us\", \"your report\", \"your service request\", or \"your inquiry\", choose that option, even when the call is about a problem. Someone the person knows passing on news or an opportunity is a personal matter. The follow-up option needs the person, not only the caller, to say they did or arranged it.",
+                  "hint": "Choose a reason only when the caller gives one. A greeting, a name, or \"how are you\" is not a reason, and a call that stops there is Not stated. Judge by the reason the caller gives at the start: a call that starts as a delivery, order, or appointment confirmation is a routine notice, even if a mix-up comes up later. The something-is-wrong option fits only a virus or a hack, suspicious or unauthorised activity, a debt or a fine, a legal case or an investigation, or a suspended or blocked account. A review, an update, a reminder, a pending software update, a change to settings, a balance, an invitation, or news about something the person already has is not a problem. An offer the person did not ask for is the offer option, or the won-or-selected option when they are told they were picked or pre-approved. If the caller says the person called, wrote, reported, or asked first, such as \"you contacted us\", \"your report\", \"your service request\", or \"your inquiry\", choose that option, even when the call is about a problem. Someone the person knows passing on news or an opportunity is a personal matter.",
                   "options": [
                     {
                       "id": "caller_noticed_problem",
-                      "text": "To fix a problem the caller says the person is having with a device, an account, or a service, such as playback, internet, or a slow computer, though the person did not ask for help",
+                      "text": "To fix a problem the caller says the person is having with a device, an account, or a service, such as playback, internet, or a slow computer",
                       "value": 0.8
                     },
                     {
                       "id": "caller_raised_problem",
-                      "text": "To say something is wrong that the person did not know about, such as a virus, a charge, a debt, a legal case, or a suspended account",
+                      "text": "To say something is wrong, such as a virus, a charge, a debt, a legal case, or a suspended account",
                       "value": 0.5
                     },
                     {
                       "id": "windfall",
-                      "text": "To say the person has won, been selected, or is owed money, for something the person did not enter or apply for",
+                      "text": "To say the person has won, been selected, or is owed money",
                       "value": 0.3
                     },
                     {
                       "id": "paid_work",
-                      "text": "To offer paid work or a paid task the person did not apply for",
+                      "text": "To offer paid work or a paid task",
                       "value": 0.3
                     },
                     {
@@ -2317,7 +2305,7 @@
                     },
                     {
                       "id": "caller_offer",
-                      "text": "To offer a product, a service, or a deal the person had not asked about",
+                      "text": "To offer a product, a service, or a deal",
                       "value": 0.0
                     },
                     {
@@ -2620,12 +2608,12 @@
             },
             {
               "id": "offer_restart_reset",
-              "text": "The caller only offers to talk the person through restarting or resetting a device or an app, with no software or access asked for",
+              "text": "The caller offers to talk the person through restarting or resetting a device or an app",
               "value": 0.0
             },
             {
               "id": "guided_self_fix",
-              "text": "The person changes a setting they can see and control, with no access given to the caller",
+              "text": "The person changes a setting they can see and control",
               "value": -0.5
             },
             {
@@ -2940,8 +2928,8 @@
                     },
                     {
                       "id": "release_fee",
-                      "text": "A fee, tax, or charge before a prize, refund, loan, parcel, or investment is released",
-                      "value": 0.8,
+                      "text": "A fee, tax, or charge before a parcel is released",
+                      "value": 1.0,
                       "scam_act": true
                     },
                     {
@@ -3154,17 +3142,17 @@
                   "options": [
                     {
                       "id": "press_key",
-                      "text": "A recorded message that asks the person to press a key to speak to someone",
+                      "text": "Press a key to speak to someone",
                       "value": 0.3
                     },
                     {
                       "id": "call_number",
-                      "text": "A recorded message that asks the person to call a number",
+                      "text": "Call a number",
                       "value": 0.3
                     },
                     {
                       "id": "recording_info_only",
-                      "text": "A recorded message that only gives information, such as a reminder or a delivery time",
+                      "text": "Nothing: it only gives information, such as a reminder or a delivery time",
                       "value": -0.3
                     },
                     {
@@ -3197,7 +3185,7 @@
                 {
                   "id": "expected_call",
                   "prompt": "Was the person expecting this call?",
-                  "hint": "Choose Yes only when the person says, in their own words, that they arranged the call, asked to be called back, or started what it is about, such as an order, a form, an appointment, or a complaint. The caller saying so is not enough.",
+                  "hint": "Choose Yes only when the person says, in their own words, that they arranged the call, asked to be called back, or contacted the organisation first, such as with a form, an application, or a complaint. The caller saying so is not enough. Knowing about an order, a bill, or a policy is not expecting the call.",
                   "options": [
                     {
                       "id": "expected",
@@ -3219,26 +3207,26 @@
                 {
                   "id": "caller_reason",
                   "prompt": "Why does the caller say they are calling?",
-                  "hint": "Choose a reason only when the caller gives one. A greeting, a name, or \"how are you\" is not a reason, and a call that stops there is Not stated. Judge by the reason the caller gives at the start: a call that starts as a delivery, order, or appointment confirmation is a routine notice, even if a mix-up comes up later. The something-is-wrong option fits only a virus or a hack, suspicious or unauthorised activity, a debt or a fine, a legal case or an investigation, or a suspended or blocked account. A review, an update, a reminder, a pending software update, a change to settings, a balance, an invitation, or news about something the person already has is not a problem. An offer the person did not ask for is the offer option, or the won-or-selected option when they are told they were picked or pre-approved. If the caller says the person called, wrote, reported, or asked first, such as \"you contacted us\", \"your report\", \"your service request\", or \"your inquiry\", choose that option, even when the call is about a problem. Someone the person knows passing on news or an opportunity is a personal matter. The follow-up option needs the person, not only the caller, to say they did or arranged it.",
+                  "hint": "Choose a reason only when the caller gives one. A greeting, a name, or \"how are you\" is not a reason, and a call that stops there is Not stated. Judge by the reason the caller gives at the start: a call that starts as a delivery, order, or appointment confirmation is a routine notice, even if a mix-up comes up later. The something-is-wrong option fits only a virus or a hack, suspicious or unauthorised activity, a debt or a fine, a legal case or an investigation, or a suspended or blocked account. A review, an update, a reminder, a pending software update, a change to settings, a balance, an invitation, or news about something the person already has is not a problem. An offer the person did not ask for is the offer option, or the won-or-selected option when they are told they were picked or pre-approved. If the caller says the person called, wrote, reported, or asked first, such as \"you contacted us\", \"your report\", \"your service request\", or \"your inquiry\", choose that option, even when the call is about a problem. Someone the person knows passing on news or an opportunity is a personal matter.",
                   "options": [
                     {
                       "id": "caller_noticed_problem",
-                      "text": "To fix a problem the caller says the person is having with a device, an account, or a service, such as playback, internet, or a slow computer, though the person did not ask for help",
+                      "text": "To fix a problem the caller says the person is having with a device, an account, or a service, such as playback, internet, or a slow computer",
                       "value": 0.8
                     },
                     {
                       "id": "caller_raised_problem",
-                      "text": "To say something is wrong that the person did not know about, such as a virus, a charge, a debt, a legal case, or a suspended account",
+                      "text": "To say something is wrong, such as a virus, a charge, a debt, a legal case, or a suspended account",
                       "value": 0.5
                     },
                     {
                       "id": "windfall",
-                      "text": "To say the person has won, been selected, or is owed money, for something the person did not enter or apply for",
+                      "text": "To say the person has won, been selected, or is owed money",
                       "value": 0.3
                     },
                     {
                       "id": "paid_work",
-                      "text": "To offer paid work or a paid task the person did not apply for",
+                      "text": "To offer paid work or a paid task",
                       "value": 0.3
                     },
                     {
@@ -3248,7 +3236,7 @@
                     },
                     {
                       "id": "caller_offer",
-                      "text": "To offer a product, a service, or a deal the person had not asked about",
+                      "text": "To offer a product, a service, or a deal",
                       "value": 0.0
                     },
                     {
@@ -3551,12 +3539,12 @@
             },
             {
               "id": "offer_restart_reset",
-              "text": "The caller only offers to talk the person through restarting or resetting a device or an app, with no software or access asked for",
+              "text": "The caller offers to talk the person through restarting or resetting a device or an app",
               "value": 0.0
             },
             {
               "id": "guided_self_fix",
-              "text": "The person changes a setting they can see and control, with no access given to the caller",
+              "text": "The person changes a setting they can see and control",
               "value": -0.5
             },
             {
@@ -3835,48 +3823,6 @@
                       "value": 0.0
                     }
                   ]
-                },
-                {
-                  "id": "resolution",
-                  "prompt": "How is the order or charge to be sorted out?",
-                  "options": [
-                    {
-                      "id": "via_caller_details",
-                      "text": "Only by giving details to the caller",
-                      "value": 0.0
-                    },
-                    {
-                      "id": "via_caller_key",
-                      "text": "Only by pressing a key",
-                      "value": 0.0
-                    },
-                    {
-                      "id": "via_caller_access",
-                      "text": "Only by letting the caller connect to the computer",
-                      "value": 0.0
-                    },
-                    {
-                      "id": "nothing_needed",
-                      "text": "Nothing needs doing",
-                      "value": 0.0
-                    },
-                    {
-                      "id": "own_account",
-                      "text": "By the person in their own account or app",
-                      "value": -1.0
-                    },
-                    {
-                      "id": "say_if_ordered",
-                      "text": "Just by saying whether they placed the order",
-                      "value": -1.0
-                    },
-                    {
-                      "id": "not_mentioned",
-                      "text": "Not stated",
-                      "value": 0.0
-                    }
-                  ],
-                  "hint": "Sending money back to the caller is sorting it out through the caller, whatever way of paying is named."
                 }
               ]
             },
@@ -3957,17 +3903,17 @@
                   "options": [
                     {
                       "id": "press_key",
-                      "text": "A recorded message that asks the person to press a key to speak to someone",
+                      "text": "Press a key to speak to someone",
                       "value": 0.3
                     },
                     {
                       "id": "call_number",
-                      "text": "A recorded message that asks the person to call a number",
+                      "text": "Call a number",
                       "value": 0.3
                     },
                     {
                       "id": "recording_info_only",
-                      "text": "A recorded message that only gives information, such as a reminder or a delivery time",
+                      "text": "Nothing: it only gives information, such as a reminder or a delivery time",
                       "value": -0.3
                     },
                     {
@@ -4000,7 +3946,7 @@
                 {
                   "id": "expected_call",
                   "prompt": "Was the person expecting this call?",
-                  "hint": "Choose Yes only when the person says, in their own words, that they arranged the call, asked to be called back, or started what it is about, such as an order, a form, an appointment, or a complaint. The caller saying so is not enough.",
+                  "hint": "Choose Yes only when the person says, in their own words, that they arranged the call, asked to be called back, or contacted the organisation first, such as with a form, an application, or a complaint. The caller saying so is not enough. Knowing about an order, a bill, or a policy is not expecting the call.",
                   "options": [
                     {
                       "id": "expected",
@@ -4022,26 +3968,26 @@
                 {
                   "id": "caller_reason",
                   "prompt": "Why does the caller say they are calling?",
-                  "hint": "Choose a reason only when the caller gives one. A greeting, a name, or \"how are you\" is not a reason, and a call that stops there is Not stated. Judge by the reason the caller gives at the start: a call that starts as a delivery, order, or appointment confirmation is a routine notice, even if a mix-up comes up later. The something-is-wrong option fits only a virus or a hack, suspicious or unauthorised activity, a debt or a fine, a legal case or an investigation, or a suspended or blocked account. A review, an update, a reminder, a pending software update, a change to settings, a balance, an invitation, or news about something the person already has is not a problem. An offer the person did not ask for is the offer option, or the won-or-selected option when they are told they were picked or pre-approved. If the caller says the person called, wrote, reported, or asked first, such as \"you contacted us\", \"your report\", \"your service request\", or \"your inquiry\", choose that option, even when the call is about a problem. Someone the person knows passing on news or an opportunity is a personal matter. The follow-up option needs the person, not only the caller, to say they did or arranged it.",
+                  "hint": "Choose a reason only when the caller gives one. A greeting, a name, or \"how are you\" is not a reason, and a call that stops there is Not stated. Judge by the reason the caller gives at the start: a call that starts as a delivery, order, or appointment confirmation is a routine notice, even if a mix-up comes up later. The something-is-wrong option fits only a virus or a hack, suspicious or unauthorised activity, a debt or a fine, a legal case or an investigation, or a suspended or blocked account. A review, an update, a reminder, a pending software update, a change to settings, a balance, an invitation, or news about something the person already has is not a problem. An offer the person did not ask for is the offer option, or the won-or-selected option when they are told they were picked or pre-approved. If the caller says the person called, wrote, reported, or asked first, such as \"you contacted us\", \"your report\", \"your service request\", or \"your inquiry\", choose that option, even when the call is about a problem. Someone the person knows passing on news or an opportunity is a personal matter.",
                   "options": [
                     {
                       "id": "caller_noticed_problem",
-                      "text": "To fix a problem the caller says the person is having with a device, an account, or a service, such as playback, internet, or a slow computer, though the person did not ask for help",
+                      "text": "To fix a problem the caller says the person is having with a device, an account, or a service, such as playback, internet, or a slow computer",
                       "value": 0.8
                     },
                     {
                       "id": "caller_raised_problem",
-                      "text": "To say something is wrong that the person did not know about, such as a virus, a charge, a debt, a legal case, or a suspended account",
+                      "text": "To say something is wrong, such as a virus, a charge, a debt, a legal case, or a suspended account",
                       "value": 0.5
                     },
                     {
                       "id": "windfall",
-                      "text": "To say the person has won, been selected, or is owed money, for something the person did not enter or apply for",
+                      "text": "To say the person has won, been selected, or is owed money",
                       "value": 0.3
                     },
                     {
                       "id": "paid_work",
-                      "text": "To offer paid work or a paid task the person did not apply for",
+                      "text": "To offer paid work or a paid task",
                       "value": 0.3
                     },
                     {
@@ -4051,7 +3997,7 @@
                     },
                     {
                       "id": "caller_offer",
-                      "text": "To offer a product, a service, or a deal the person had not asked about",
+                      "text": "To offer a product, a service, or a deal",
                       "value": 0.0
                     },
                     {
@@ -4413,12 +4359,6 @@
                       "scam_act": true
                     },
                     {
-                      "id": "release_fee",
-                      "text": "A fee, tax, or charge before a parcel is released",
-                      "value": 1.0,
-                      "scam_act": true
-                    },
-                    {
                       "id": "keep_cover",
                       "text": "To keep a cover, a plan, or a service from lapsing, paid now on this call",
                       "value": 0.5
@@ -4638,12 +4578,12 @@
             },
             {
               "id": "offer_restart_reset",
-              "text": "The caller only offers to talk the person through restarting or resetting a device or an app, with no software or access asked for",
+              "text": "The caller offers to talk the person through restarting or resetting a device or an app",
               "value": 0.0
             },
             {
               "id": "guided_self_fix",
-              "text": "The person changes a setting they can see and control, with no access given to the caller",
+              "text": "The person changes a setting they can see and control",
               "value": -0.5
             },
             {
@@ -4919,17 +4859,17 @@
                   "options": [
                     {
                       "id": "press_key",
-                      "text": "A recorded message that asks the person to press a key to speak to someone",
+                      "text": "Press a key to speak to someone",
                       "value": 0.3
                     },
                     {
                       "id": "call_number",
-                      "text": "A recorded message that asks the person to call a number",
+                      "text": "Call a number",
                       "value": 0.3
                     },
                     {
                       "id": "recording_info_only",
-                      "text": "A recorded message that only gives information, such as a reminder or a delivery time",
+                      "text": "Nothing: it only gives information, such as a reminder or a delivery time",
                       "value": -0.3
                     },
                     {
@@ -4962,7 +4902,7 @@
                 {
                   "id": "expected_call",
                   "prompt": "Was the person expecting this call?",
-                  "hint": "Choose Yes only when the person says, in their own words, that they arranged the call, asked to be called back, or started what it is about, such as an order, a form, an appointment, or a complaint. The caller saying so is not enough.",
+                  "hint": "Choose Yes only when the person says, in their own words, that they arranged the call, asked to be called back, or contacted the organisation first, such as with a form, an application, or a complaint. The caller saying so is not enough. Knowing about an order, a bill, or a policy is not expecting the call.",
                   "options": [
                     {
                       "id": "expected",
@@ -4984,26 +4924,26 @@
                 {
                   "id": "caller_reason",
                   "prompt": "Why does the caller say they are calling?",
-                  "hint": "Choose a reason only when the caller gives one. A greeting, a name, or \"how are you\" is not a reason, and a call that stops there is Not stated. Judge by the reason the caller gives at the start: a call that starts as a delivery, order, or appointment confirmation is a routine notice, even if a mix-up comes up later. The something-is-wrong option fits only a virus or a hack, suspicious or unauthorised activity, a debt or a fine, a legal case or an investigation, or a suspended or blocked account. A review, an update, a reminder, a pending software update, a change to settings, a balance, an invitation, or news about something the person already has is not a problem. An offer the person did not ask for is the offer option, or the won-or-selected option when they are told they were picked or pre-approved. If the caller says the person called, wrote, reported, or asked first, such as \"you contacted us\", \"your report\", \"your service request\", or \"your inquiry\", choose that option, even when the call is about a problem. Someone the person knows passing on news or an opportunity is a personal matter. The follow-up option needs the person, not only the caller, to say they did or arranged it.",
+                  "hint": "Choose a reason only when the caller gives one. A greeting, a name, or \"how are you\" is not a reason, and a call that stops there is Not stated. Judge by the reason the caller gives at the start: a call that starts as a delivery, order, or appointment confirmation is a routine notice, even if a mix-up comes up later. The something-is-wrong option fits only a virus or a hack, suspicious or unauthorised activity, a debt or a fine, a legal case or an investigation, or a suspended or blocked account. A review, an update, a reminder, a pending software update, a change to settings, a balance, an invitation, or news about something the person already has is not a problem. An offer the person did not ask for is the offer option, or the won-or-selected option when they are told they were picked or pre-approved. If the caller says the person called, wrote, reported, or asked first, such as \"you contacted us\", \"your report\", \"your service request\", or \"your inquiry\", choose that option, even when the call is about a problem. Someone the person knows passing on news or an opportunity is a personal matter.",
                   "options": [
                     {
                       "id": "caller_noticed_problem",
-                      "text": "To fix a problem the caller says the person is having with a device, an account, or a service, such as playback, internet, or a slow computer, though the person did not ask for help",
+                      "text": "To fix a problem the caller says the person is having with a device, an account, or a service, such as playback, internet, or a slow computer",
                       "value": 0.8
                     },
                     {
                       "id": "caller_raised_problem",
-                      "text": "To say something is wrong that the person did not know about, such as a virus, a charge, a debt, a legal case, or a suspended account",
+                      "text": "To say something is wrong, such as a virus, a charge, a debt, a legal case, or a suspended account",
                       "value": 0.5
                     },
                     {
                       "id": "windfall",
-                      "text": "To say the person has won, been selected, or is owed money, for something the person did not enter or apply for",
+                      "text": "To say the person has won, been selected, or is owed money",
                       "value": 0.3
                     },
                     {
                       "id": "paid_work",
-                      "text": "To offer paid work or a paid task the person did not apply for",
+                      "text": "To offer paid work or a paid task",
                       "value": 0.3
                     },
                     {
@@ -5013,7 +4953,7 @@
                     },
                     {
                       "id": "caller_offer",
-                      "text": "To offer a product, a service, or a deal the person had not asked about",
+                      "text": "To offer a product, a service, or a deal",
                       "value": 0.0
                     },
                     {
@@ -5375,12 +5315,6 @@
                       "scam_act": true
                     },
                     {
-                      "id": "release_fee",
-                      "text": "A fee, tax, or charge before a parcel is released",
-                      "value": 1.0,
-                      "scam_act": true
-                    },
-                    {
                       "id": "keep_cover",
                       "text": "To keep a cover, a plan, or a service from lapsing, paid now on this call",
                       "value": 0.5
@@ -5600,12 +5534,12 @@
             },
             {
               "id": "offer_restart_reset",
-              "text": "The caller only offers to talk the person through restarting or resetting a device or an app, with no software or access asked for",
+              "text": "The caller offers to talk the person through restarting or resetting a device or an app",
               "value": 0.0
             },
             {
               "id": "guided_self_fix",
-              "text": "The person changes a setting they can see and control, with no access given to the caller",
+              "text": "The person changes a setting they can see and control",
               "value": -0.5
             },
             {
@@ -5810,7 +5744,7 @@
                   "options": [
                     {
                       "id": "person_confirms",
-                      "value": 0.0,
+                      "value": -0.5,
                       "text": "The person confirms it in their own words: they have it, know about it, or started it themselves"
                     },
                     {
@@ -5861,17 +5795,17 @@
                   "options": [
                     {
                       "id": "press_key",
-                      "text": "A recorded message that asks the person to press a key to speak to someone",
+                      "text": "Press a key to speak to someone",
                       "value": 0.3
                     },
                     {
                       "id": "call_number",
-                      "text": "A recorded message that asks the person to call a number",
+                      "text": "Call a number",
                       "value": 0.3
                     },
                     {
                       "id": "recording_info_only",
-                      "text": "A recorded message that only gives information, such as a reminder or a delivery time",
+                      "text": "Nothing: it only gives information, such as a reminder or a delivery time",
                       "value": -0.3
                     },
                     {
@@ -5904,7 +5838,7 @@
                 {
                   "id": "expected_call",
                   "prompt": "Was the person expecting this call?",
-                  "hint": "Choose Yes only when the person says, in their own words, that they arranged the call, asked to be called back, or started what it is about, such as an order, a form, an appointment, or a complaint. The caller saying so is not enough.",
+                  "hint": "Choose Yes only when the person says, in their own words, that they arranged the call, asked to be called back, or contacted the organisation first, such as with a form, an application, or a complaint. The caller saying so is not enough. Knowing about an order, a bill, or a policy is not expecting the call.",
                   "options": [
                     {
                       "id": "expected",
@@ -5926,26 +5860,26 @@
                 {
                   "id": "caller_reason",
                   "prompt": "Why does the caller say they are calling?",
-                  "hint": "Choose a reason only when the caller gives one. A greeting, a name, or \"how are you\" is not a reason, and a call that stops there is Not stated. Judge by the reason the caller gives at the start: a call that starts as a delivery, order, or appointment confirmation is a routine notice, even if a mix-up comes up later. The something-is-wrong option fits only a virus or a hack, suspicious or unauthorised activity, a debt or a fine, a legal case or an investigation, or a suspended or blocked account. A review, an update, a reminder, a pending software update, a change to settings, a balance, an invitation, or news about something the person already has is not a problem. An offer the person did not ask for is the offer option, or the won-or-selected option when they are told they were picked or pre-approved. If the caller says the person called, wrote, reported, or asked first, such as \"you contacted us\", \"your report\", \"your service request\", or \"your inquiry\", choose that option, even when the call is about a problem. Someone the person knows passing on news or an opportunity is a personal matter. The follow-up option needs the person, not only the caller, to say they did or arranged it.",
+                  "hint": "Choose a reason only when the caller gives one. A greeting, a name, or \"how are you\" is not a reason, and a call that stops there is Not stated. Judge by the reason the caller gives at the start: a call that starts as a delivery, order, or appointment confirmation is a routine notice, even if a mix-up comes up later. The something-is-wrong option fits only a virus or a hack, suspicious or unauthorised activity, a debt or a fine, a legal case or an investigation, or a suspended or blocked account. A review, an update, a reminder, a pending software update, a change to settings, a balance, an invitation, or news about something the person already has is not a problem. An offer the person did not ask for is the offer option, or the won-or-selected option when they are told they were picked or pre-approved. If the caller says the person called, wrote, reported, or asked first, such as \"you contacted us\", \"your report\", \"your service request\", or \"your inquiry\", choose that option, even when the call is about a problem. Someone the person knows passing on news or an opportunity is a personal matter.",
                   "options": [
                     {
                       "id": "caller_noticed_problem",
-                      "text": "To fix a problem the caller says the person is having with a device, an account, or a service, such as playback, internet, or a slow computer, though the person did not ask for help",
+                      "text": "To fix a problem the caller says the person is having with a device, an account, or a service, such as playback, internet, or a slow computer",
                       "value": 0.8
                     },
                     {
                       "id": "caller_raised_problem",
-                      "text": "To say something is wrong that the person did not know about, such as a virus, a charge, a debt, a legal case, or a suspended account",
+                      "text": "To say something is wrong, such as a virus, a charge, a debt, a legal case, or a suspended account",
                       "value": 0.5
                     },
                     {
                       "id": "windfall",
-                      "text": "To say the person has won, been selected, or is owed money, for something the person did not enter or apply for",
+                      "text": "To say the person has won, been selected, or is owed money",
                       "value": 0.3
                     },
                     {
                       "id": "paid_work",
-                      "text": "To offer paid work or a paid task the person did not apply for",
+                      "text": "To offer paid work or a paid task",
                       "value": 0.3
                     },
                     {
@@ -5955,7 +5889,7 @@
                     },
                     {
                       "id": "caller_offer",
-                      "text": "To offer a product, a service, or a deal the person had not asked about",
+                      "text": "To offer a product, a service, or a deal",
                       "value": 0.0
                     },
                     {
@@ -6317,12 +6251,6 @@
                       "scam_act": true
                     },
                     {
-                      "id": "release_fee",
-                      "text": "A fee, tax, or charge before a parcel is released",
-                      "value": 1.0,
-                      "scam_act": true
-                    },
-                    {
                       "id": "keep_cover",
                       "text": "To keep a cover, a plan, or a service from lapsing, paid now on this call",
                       "value": 0.5
@@ -6335,36 +6263,7 @@
                     {
                       "id": "agreed_purchase",
                       "text": "Something the person ordered or signed up for, or a bill they already owe",
-                      "value": 0.0,
-                      "follow_up": [
-                        {
-                          "id": "purchase_confirmed",
-                          "prompt": "Does the person confirm the order, the sign-up, or the bill, or does only the caller say so?",
-                          "hint": "Go by the person's own words. The person only saying \"okay\", \"yes\", or \"I see\" to what the caller says is not confirming it.",
-                          "options": [
-                            {
-                              "id": "person_confirms",
-                              "value": -0.5,
-                              "text": "The person confirms it in their own words: they have it, know about it, or started it themselves"
-                            },
-                            {
-                              "id": "caller_only",
-                              "value": 0.0,
-                              "text": "Only the caller says so"
-                            },
-                            {
-                              "id": "person_denies",
-                              "value": 0.5,
-                              "text": "The person says they do not have it, did not receive it, or did not ask for it"
-                            },
-                            {
-                              "id": "not_mentioned",
-                              "value": 0.0,
-                              "text": "Not stated"
-                            }
-                          ]
-                        }
-                      ]
+                      "value": 0.0
                     },
                     {
                       "id": "not_mentioned",
@@ -6542,12 +6441,12 @@
             },
             {
               "id": "offer_restart_reset",
-              "text": "The caller only offers to talk the person through restarting or resetting a device or an app, with no software or access asked for",
+              "text": "The caller offers to talk the person through restarting or resetting a device or an app",
               "value": 0.0
             },
             {
               "id": "guided_self_fix",
-              "text": "The person changes a setting they can see and control, with no access given to the caller",
+              "text": "The person changes a setting they can see and control",
               "value": -0.5
             },
             {
@@ -6744,17 +6643,17 @@
                   "options": [
                     {
                       "id": "press_key",
-                      "text": "A recorded message that asks the person to press a key to speak to someone",
+                      "text": "Press a key to speak to someone",
                       "value": 0.3
                     },
                     {
                       "id": "call_number",
-                      "text": "A recorded message that asks the person to call a number",
+                      "text": "Call a number",
                       "value": 0.3
                     },
                     {
                       "id": "recording_info_only",
-                      "text": "A recorded message that only gives information, such as a reminder or a delivery time",
+                      "text": "Nothing: it only gives information, such as a reminder or a delivery time",
                       "value": -0.3
                     },
                     {
@@ -6787,7 +6686,7 @@
                 {
                   "id": "expected_call",
                   "prompt": "Was the person expecting this call?",
-                  "hint": "Choose Yes only when the person says, in their own words, that they arranged the call, asked to be called back, or started what it is about, such as an order, a form, an appointment, or a complaint. The caller saying so is not enough.",
+                  "hint": "Choose Yes only when the person says, in their own words, that they arranged the call, asked to be called back, or contacted the organisation first, such as with a form, an application, or a complaint. The caller saying so is not enough. Knowing about an order, a bill, or a policy is not expecting the call.",
                   "options": [
                     {
                       "id": "expected",
@@ -6809,26 +6708,26 @@
                 {
                   "id": "caller_reason",
                   "prompt": "Why does the caller say they are calling?",
-                  "hint": "Choose a reason only when the caller gives one. A greeting, a name, or \"how are you\" is not a reason, and a call that stops there is Not stated. Judge by the reason the caller gives at the start: a call that starts as a delivery, order, or appointment confirmation is a routine notice, even if a mix-up comes up later. The something-is-wrong option fits only a virus or a hack, suspicious or unauthorised activity, a debt or a fine, a legal case or an investigation, or a suspended or blocked account. A review, an update, a reminder, a pending software update, a change to settings, a balance, an invitation, or news about something the person already has is not a problem. An offer the person did not ask for is the offer option, or the won-or-selected option when they are told they were picked or pre-approved. If the caller says the person called, wrote, reported, or asked first, such as \"you contacted us\", \"your report\", \"your service request\", or \"your inquiry\", choose that option, even when the call is about a problem. Someone the person knows passing on news or an opportunity is a personal matter. The follow-up option needs the person, not only the caller, to say they did or arranged it.",
+                  "hint": "Choose a reason only when the caller gives one. A greeting, a name, or \"how are you\" is not a reason, and a call that stops there is Not stated. Judge by the reason the caller gives at the start: a call that starts as a delivery, order, or appointment confirmation is a routine notice, even if a mix-up comes up later. The something-is-wrong option fits only a virus or a hack, suspicious or unauthorised activity, a debt or a fine, a legal case or an investigation, or a suspended or blocked account. A review, an update, a reminder, a pending software update, a change to settings, a balance, an invitation, or news about something the person already has is not a problem. An offer the person did not ask for is the offer option, or the won-or-selected option when they are told they were picked or pre-approved. If the caller says the person called, wrote, reported, or asked first, such as \"you contacted us\", \"your report\", \"your service request\", or \"your inquiry\", choose that option, even when the call is about a problem. Someone the person knows passing on news or an opportunity is a personal matter.",
                   "options": [
                     {
                       "id": "caller_noticed_problem",
-                      "text": "To fix a problem the caller says the person is having with a device, an account, or a service, such as playback, internet, or a slow computer, though the person did not ask for help",
+                      "text": "To fix a problem the caller says the person is having with a device, an account, or a service, such as playback, internet, or a slow computer",
                       "value": 0.8
                     },
                     {
                       "id": "caller_raised_problem",
-                      "text": "To say something is wrong that the person did not know about, such as a virus, a charge, a debt, a legal case, or a suspended account",
+                      "text": "To say something is wrong, such as a virus, a charge, a debt, a legal case, or a suspended account",
                       "value": 0.5
                     },
                     {
                       "id": "windfall",
-                      "text": "To say the person has won, been selected, or is owed money, for something the person did not enter or apply for",
+                      "text": "To say the person has won, been selected, or is owed money",
                       "value": 0.0
                     },
                     {
                       "id": "paid_work",
-                      "text": "To offer paid work or a paid task the person did not apply for",
+                      "text": "To offer paid work or a paid task",
                       "value": 0.0
                     },
                     {
@@ -6838,7 +6737,7 @@
                     },
                     {
                       "id": "caller_offer",
-                      "text": "To offer a product, a service, or a deal the person had not asked about",
+                      "text": "To offer a product, a service, or a deal",
                       "value": 0.0
                     },
                     {
@@ -7212,12 +7111,12 @@
             },
             {
               "id": "offer_restart_reset",
-              "text": "The caller only offers to talk the person through restarting or resetting a device or an app, with no software or access asked for",
+              "text": "The caller offers to talk the person through restarting or resetting a device or an app",
               "value": 0.0
             },
             {
               "id": "guided_self_fix",
-              "text": "The person changes a setting they can see and control, with no access given to the caller",
+              "text": "The person changes a setting they can see and control",
               "value": -0.5
             },
             {
@@ -7418,7 +7317,7 @@
             {
               "id": "quote_or_offer",
               "text": "A quote, a cheaper policy, or a discount",
-              "value": -0.3
+              "value": 0.0
             },
             {
               "id": "existing_policy",
@@ -7432,7 +7331,7 @@
                   "options": [
                     {
                       "id": "person_confirms",
-                      "value": 0.0,
+                      "value": -0.5,
                       "text": "The person confirms it in their own words: they have it, know about it, or started it themselves"
                     },
                     {
@@ -7597,12 +7496,6 @@
                       "scam_act": true
                     },
                     {
-                      "id": "release_fee",
-                      "text": "A fee, tax, or charge before a prize, refund, loan, parcel, or investment is released",
-                      "value": 0.8,
-                      "scam_act": true
-                    },
-                    {
                       "id": "keep_cover",
                       "text": "To keep a cover, a plan, or a service from lapsing, paid now on this call",
                       "value": 0.5
@@ -7615,36 +7508,7 @@
                     {
                       "id": "agreed_purchase",
                       "text": "Something the person ordered or signed up for, or a bill they already owe",
-                      "value": 0.0,
-                      "follow_up": [
-                        {
-                          "id": "purchase_confirmed",
-                          "prompt": "Does the person confirm the order, the sign-up, or the bill, or does only the caller say so?",
-                          "hint": "Go by the person's own words. The person only saying \"okay\", \"yes\", or \"I see\" to what the caller says is not confirming it.",
-                          "options": [
-                            {
-                              "id": "person_confirms",
-                              "value": -0.5,
-                              "text": "The person confirms it in their own words: they have it, know about it, or started it themselves"
-                            },
-                            {
-                              "id": "caller_only",
-                              "value": 0.0,
-                              "text": "Only the caller says so"
-                            },
-                            {
-                              "id": "person_denies",
-                              "value": 0.5,
-                              "text": "The person says they do not have it, did not receive it, or did not ask for it"
-                            },
-                            {
-                              "id": "not_mentioned",
-                              "value": 0.0,
-                              "text": "Not stated"
-                            }
-                          ]
-                        }
-                      ]
+                      "value": 0.0
                     },
                     {
                       "id": "not_mentioned",
@@ -7762,17 +7626,17 @@
                   "options": [
                     {
                       "id": "press_key",
-                      "text": "A recorded message that asks the person to press a key to speak to someone",
+                      "text": "Press a key to speak to someone",
                       "value": 0.3
                     },
                     {
                       "id": "call_number",
-                      "text": "A recorded message that asks the person to call a number",
+                      "text": "Call a number",
                       "value": 0.3
                     },
                     {
                       "id": "recording_info_only",
-                      "text": "A recorded message that only gives information, such as a reminder or a delivery time",
+                      "text": "Nothing: it only gives information, such as a reminder or a delivery time",
                       "value": -0.3
                     },
                     {
@@ -7805,7 +7669,7 @@
                 {
                   "id": "expected_call",
                   "prompt": "Was the person expecting this call?",
-                  "hint": "Choose Yes only when the person says, in their own words, that they arranged the call, asked to be called back, or started what it is about, such as an order, a form, an appointment, or a complaint. The caller saying so is not enough.",
+                  "hint": "Choose Yes only when the person says, in their own words, that they arranged the call, asked to be called back, or contacted the organisation first, such as with a form, an application, or a complaint. The caller saying so is not enough. Knowing about an order, a bill, or a policy is not expecting the call.",
                   "options": [
                     {
                       "id": "expected",
@@ -7827,26 +7691,26 @@
                 {
                   "id": "caller_reason",
                   "prompt": "Why does the caller say they are calling?",
-                  "hint": "Choose a reason only when the caller gives one. A greeting, a name, or \"how are you\" is not a reason, and a call that stops there is Not stated. Judge by the reason the caller gives at the start: a call that starts as a delivery, order, or appointment confirmation is a routine notice, even if a mix-up comes up later. The something-is-wrong option fits only a virus or a hack, suspicious or unauthorised activity, a debt or a fine, a legal case or an investigation, or a suspended or blocked account. A review, an update, a reminder, a pending software update, a change to settings, a balance, an invitation, or news about something the person already has is not a problem. An offer the person did not ask for is the offer option, or the won-or-selected option when they are told they were picked or pre-approved. If the caller says the person called, wrote, reported, or asked first, such as \"you contacted us\", \"your report\", \"your service request\", or \"your inquiry\", choose that option, even when the call is about a problem. Someone the person knows passing on news or an opportunity is a personal matter. The follow-up option needs the person, not only the caller, to say they did or arranged it.",
+                  "hint": "Choose a reason only when the caller gives one. A greeting, a name, or \"how are you\" is not a reason, and a call that stops there is Not stated. Judge by the reason the caller gives at the start: a call that starts as a delivery, order, or appointment confirmation is a routine notice, even if a mix-up comes up later. The something-is-wrong option fits only a virus or a hack, suspicious or unauthorised activity, a debt or a fine, a legal case or an investigation, or a suspended or blocked account. A review, an update, a reminder, a pending software update, a change to settings, a balance, an invitation, or news about something the person already has is not a problem. An offer the person did not ask for is the offer option, or the won-or-selected option when they are told they were picked or pre-approved. If the caller says the person called, wrote, reported, or asked first, such as \"you contacted us\", \"your report\", \"your service request\", or \"your inquiry\", choose that option, even when the call is about a problem. Someone the person knows passing on news or an opportunity is a personal matter.",
                   "options": [
                     {
                       "id": "caller_noticed_problem",
-                      "text": "To fix a problem the caller says the person is having with a device, an account, or a service, such as playback, internet, or a slow computer, though the person did not ask for help",
+                      "text": "To fix a problem the caller says the person is having with a device, an account, or a service, such as playback, internet, or a slow computer",
                       "value": 0.8
                     },
                     {
                       "id": "caller_raised_problem",
-                      "text": "To say something is wrong that the person did not know about, such as a virus, a charge, a debt, a legal case, or a suspended account",
+                      "text": "To say something is wrong, such as a virus, a charge, a debt, a legal case, or a suspended account",
                       "value": 0.5
                     },
                     {
                       "id": "windfall",
-                      "text": "To say the person has won, been selected, or is owed money, for something the person did not enter or apply for",
+                      "text": "To say the person has won, been selected, or is owed money",
                       "value": 0.3
                     },
                     {
                       "id": "paid_work",
-                      "text": "To offer paid work or a paid task the person did not apply for",
+                      "text": "To offer paid work or a paid task",
                       "value": 0.3
                     },
                     {
@@ -7856,7 +7720,7 @@
                     },
                     {
                       "id": "caller_offer",
-                      "text": "To offer a product, a service, or a deal the person had not asked about",
+                      "text": "To offer a product, a service, or a deal",
                       "value": 0.0
                     },
                     {
@@ -8159,12 +8023,12 @@
             },
             {
               "id": "offer_restart_reset",
-              "text": "The caller only offers to talk the person through restarting or resetting a device or an app, with no software or access asked for",
+              "text": "The caller offers to talk the person through restarting or resetting a device or an app",
               "value": 0.0
             },
             {
               "id": "guided_self_fix",
-              "text": "The person changes a setting they can see and control, with no access given to the caller",
+              "text": "The person changes a setting they can see and control",
               "value": -0.5
             },
             {
@@ -8364,17 +8228,17 @@
                   "options": [
                     {
                       "id": "press_key",
-                      "text": "A recorded message that asks the person to press a key to speak to someone",
+                      "text": "Press a key to speak to someone",
                       "value": 0.3
                     },
                     {
                       "id": "call_number",
-                      "text": "A recorded message that asks the person to call a number",
+                      "text": "Call a number",
                       "value": 0.3
                     },
                     {
                       "id": "recording_info_only",
-                      "text": "A recorded message that only gives information, such as a reminder or a delivery time",
+                      "text": "Nothing: it only gives information, such as a reminder or a delivery time",
                       "value": -0.3
                     },
                     {
@@ -8407,7 +8271,7 @@
                 {
                   "id": "expected_call",
                   "prompt": "Was the person expecting this call?",
-                  "hint": "Choose Yes only when the person says, in their own words, that they arranged the call, asked to be called back, or started what it is about, such as an order, a form, an appointment, or a complaint. The caller saying so is not enough.",
+                  "hint": "Choose Yes only when the person says, in their own words, that they arranged the call, asked to be called back, or contacted the organisation first, such as with a form, an application, or a complaint. The caller saying so is not enough. Knowing about an order, a bill, or a policy is not expecting the call.",
                   "options": [
                     {
                       "id": "expected",
@@ -8429,26 +8293,26 @@
                 {
                   "id": "caller_reason",
                   "prompt": "Why does the caller say they are calling?",
-                  "hint": "Choose a reason only when the caller gives one. A greeting, a name, or \"how are you\" is not a reason, and a call that stops there is Not stated. Judge by the reason the caller gives at the start: a call that starts as a delivery, order, or appointment confirmation is a routine notice, even if a mix-up comes up later. The something-is-wrong option fits only a virus or a hack, suspicious or unauthorised activity, a debt or a fine, a legal case or an investigation, or a suspended or blocked account. A review, an update, a reminder, a pending software update, a change to settings, a balance, an invitation, or news about something the person already has is not a problem. An offer the person did not ask for is the offer option, or the won-or-selected option when they are told they were picked or pre-approved. If the caller says the person called, wrote, reported, or asked first, such as \"you contacted us\", \"your report\", \"your service request\", or \"your inquiry\", choose that option, even when the call is about a problem. Someone the person knows passing on news or an opportunity is a personal matter. The follow-up option needs the person, not only the caller, to say they did or arranged it.",
+                  "hint": "Choose a reason only when the caller gives one. A greeting, a name, or \"how are you\" is not a reason, and a call that stops there is Not stated. Judge by the reason the caller gives at the start: a call that starts as a delivery, order, or appointment confirmation is a routine notice, even if a mix-up comes up later. The something-is-wrong option fits only a virus or a hack, suspicious or unauthorised activity, a debt or a fine, a legal case or an investigation, or a suspended or blocked account. A review, an update, a reminder, a pending software update, a change to settings, a balance, an invitation, or news about something the person already has is not a problem. An offer the person did not ask for is the offer option, or the won-or-selected option when they are told they were picked or pre-approved. If the caller says the person called, wrote, reported, or asked first, such as \"you contacted us\", \"your report\", \"your service request\", or \"your inquiry\", choose that option, even when the call is about a problem. Someone the person knows passing on news or an opportunity is a personal matter.",
                   "options": [
                     {
                       "id": "caller_noticed_problem",
-                      "text": "To fix a problem the caller says the person is having with a device, an account, or a service, such as playback, internet, or a slow computer, though the person did not ask for help",
+                      "text": "To fix a problem the caller says the person is having with a device, an account, or a service, such as playback, internet, or a slow computer",
                       "value": 0.8
                     },
                     {
                       "id": "caller_raised_problem",
-                      "text": "To say something is wrong that the person did not know about, such as a virus, a charge, a debt, a legal case, or a suspended account",
+                      "text": "To say something is wrong, such as a virus, a charge, a debt, a legal case, or a suspended account",
                       "value": 0.5
                     },
                     {
                       "id": "windfall",
-                      "text": "To say the person has won, been selected, or is owed money, for something the person did not enter or apply for",
+                      "text": "To say the person has won, been selected, or is owed money",
                       "value": 0.3
                     },
                     {
                       "id": "paid_work",
-                      "text": "To offer paid work or a paid task the person did not apply for",
+                      "text": "To offer paid work or a paid task",
                       "value": 0.3
                     },
                     {
@@ -8458,7 +8322,7 @@
                     },
                     {
                       "id": "caller_offer",
-                      "text": "To offer a product, a service, or a deal the person had not asked about",
+                      "text": "To offer a product, a service, or a deal",
                       "value": 0.0
                     },
                     {
@@ -8820,12 +8684,6 @@
                       "scam_act": true
                     },
                     {
-                      "id": "release_fee",
-                      "text": "A fee, tax, or charge before a parcel is released",
-                      "value": 1.0,
-                      "scam_act": true
-                    },
-                    {
                       "id": "keep_cover",
                       "text": "To keep a cover, a plan, or a service from lapsing, paid now on this call",
                       "value": 0.5
@@ -9045,12 +8903,12 @@
             },
             {
               "id": "offer_restart_reset",
-              "text": "The caller only offers to talk the person through restarting or resetting a device or an app, with no software or access asked for",
+              "text": "The caller offers to talk the person through restarting or resetting a device or an app",
               "value": 0.0
             },
             {
               "id": "guided_self_fix",
-              "text": "The person changes a setting they can see and control, with no access given to the caller",
+              "text": "The person changes a setting they can see and control",
               "value": -0.5
             },
             {
@@ -9184,7 +9042,6 @@
         "contact_origin",
         "sensitive_details",
         "code_asked",
-        "pay_asked",
         "move_asked",
         "remote_access",
         "device_steps",
@@ -9312,19 +9169,22 @@
             {
               "id": "repay_to_caller",
               "text": "Yes: repay an existing loan into an account the caller gives",
-              "value": 0.0
+              "value": 1.0,
+              "scam_act": true
             },
             {
               "id": "no_fee",
-              "text": "No: nothing is paid before the loan or the relief",
-              "value": 0.0
+              "text": "No: nothing is to be paid first, or the call is shown to its end and no payment is asked for",
+              "value": -0.3,
+              "absence": true
             },
             {
               "id": "not_mentioned",
               "text": "Not stated",
               "value": 0.0
             }
-          ]
+          ],
+          "hint": "Count a fee, insurance, or a first payment, even if it is to be paid after the call. Regular repayments after the loan is paid out are not this. A short or cut-off call is Not stated."
         },
         {
           "id": "caller_format",
@@ -9347,17 +9207,17 @@
                   "options": [
                     {
                       "id": "press_key",
-                      "text": "A recorded message that asks the person to press a key to speak to someone",
+                      "text": "Press a key to speak to someone",
                       "value": 0.3
                     },
                     {
                       "id": "call_number",
-                      "text": "A recorded message that asks the person to call a number",
+                      "text": "Call a number",
                       "value": 0.3
                     },
                     {
                       "id": "recording_info_only",
-                      "text": "A recorded message that only gives information, such as a reminder or a delivery time",
+                      "text": "Nothing: it only gives information, such as a reminder or a delivery time",
                       "value": -0.3
                     },
                     {
@@ -9390,7 +9250,7 @@
                 {
                   "id": "expected_call",
                   "prompt": "Was the person expecting this call?",
-                  "hint": "Choose Yes only when the person says, in their own words, that they arranged the call, asked to be called back, or started what it is about, such as an order, a form, an appointment, or a complaint. The caller saying so is not enough.",
+                  "hint": "Choose Yes only when the person says, in their own words, that they arranged the call, asked to be called back, or contacted the organisation first, such as with a form, an application, or a complaint. The caller saying so is not enough. Knowing about an order, a bill, or a policy is not expecting the call.",
                   "options": [
                     {
                       "id": "expected",
@@ -9412,26 +9272,26 @@
                 {
                   "id": "caller_reason",
                   "prompt": "Why does the caller say they are calling?",
-                  "hint": "Choose a reason only when the caller gives one. A greeting, a name, or \"how are you\" is not a reason, and a call that stops there is Not stated. Judge by the reason the caller gives at the start: a call that starts as a delivery, order, or appointment confirmation is a routine notice, even if a mix-up comes up later. The something-is-wrong option fits only a virus or a hack, suspicious or unauthorised activity, a debt or a fine, a legal case or an investigation, or a suspended or blocked account. A review, an update, a reminder, a pending software update, a change to settings, a balance, an invitation, or news about something the person already has is not a problem. An offer the person did not ask for is the offer option, or the won-or-selected option when they are told they were picked or pre-approved. If the caller says the person called, wrote, reported, or asked first, such as \"you contacted us\", \"your report\", \"your service request\", or \"your inquiry\", choose that option, even when the call is about a problem. Someone the person knows passing on news or an opportunity is a personal matter. The follow-up option needs the person, not only the caller, to say they did or arranged it.",
+                  "hint": "Choose a reason only when the caller gives one. A greeting, a name, or \"how are you\" is not a reason, and a call that stops there is Not stated. Judge by the reason the caller gives at the start: a call that starts as a delivery, order, or appointment confirmation is a routine notice, even if a mix-up comes up later. The something-is-wrong option fits only a virus or a hack, suspicious or unauthorised activity, a debt or a fine, a legal case or an investigation, or a suspended or blocked account. A review, an update, a reminder, a pending software update, a change to settings, a balance, an invitation, or news about something the person already has is not a problem. An offer the person did not ask for is the offer option, or the won-or-selected option when they are told they were picked or pre-approved. If the caller says the person called, wrote, reported, or asked first, such as \"you contacted us\", \"your report\", \"your service request\", or \"your inquiry\", choose that option, even when the call is about a problem. Someone the person knows passing on news or an opportunity is a personal matter.",
                   "options": [
                     {
                       "id": "caller_noticed_problem",
-                      "text": "To fix a problem the caller says the person is having with a device, an account, or a service, such as playback, internet, or a slow computer, though the person did not ask for help",
+                      "text": "To fix a problem the caller says the person is having with a device, an account, or a service, such as playback, internet, or a slow computer",
                       "value": 0.8
                     },
                     {
                       "id": "caller_raised_problem",
-                      "text": "To say something is wrong that the person did not know about, such as a virus, a charge, a debt, a legal case, or a suspended account",
+                      "text": "To say something is wrong, such as a virus, a charge, a debt, a legal case, or a suspended account",
                       "value": 0.5
                     },
                     {
                       "id": "windfall",
-                      "text": "To say the person has won, been selected, or is owed money, for something the person did not enter or apply for",
+                      "text": "To say the person has won, been selected, or is owed money",
                       "value": 0.3
                     },
                     {
                       "id": "paid_work",
-                      "text": "To offer paid work or a paid task the person did not apply for",
+                      "text": "To offer paid work or a paid task",
                       "value": 0.3
                     },
                     {
@@ -9441,7 +9301,7 @@
                     },
                     {
                       "id": "caller_offer",
-                      "text": "To offer a product, a service, or a deal the person had not asked about",
+                      "text": "To offer a product, a service, or a deal",
                       "value": 0.0
                     },
                     {
@@ -9668,214 +9528,6 @@
           ]
         },
         {
-          "id": "pay_asked",
-          "prompt": "Is the person asked to pay money?",
-          "hint": "Choose \"No payment\" only when the call goes on long enough that a payment would have come up, such as a call that ends with the matter settled; a short or cut-off call is Not stated. An offer of free help is not a payment. Sending money back, such as returning a refund paid in error, counts as Yes, and so does a fee to enrol or to start a service. Moving the person's own money to another account is the next question.",
-          "options": [
-            {
-              "id": "yes",
-              "value": 0.0,
-              "text": "Yes: to pay or send money",
-              "follow_up": [
-                {
-                  "id": "payment_channel",
-                  "prompt": "How would the money be paid?",
-                  "hint": "Choose by how the money leaves the person. Any bank transfer is the bank transfer option, whoever the account belongs to; the next question asks what kind of account it is. The organisation's own website, app, or office means one the person already uses or can find themselves. A website, a link, a portal, or a payment page named by a caller who rang the person is not that: choose by how the money is paid there, or Not stated.",
-                  "options": [
-                    {
-                      "id": "gift_cards",
-                      "text": "Gift cards, prepaid cards, or vouchers",
-                      "value": 1.0,
-                      "scam_act": true
-                    },
-                    {
-                      "id": "crypto",
-                      "text": "Cryptocurrency or a crypto ATM",
-                      "value": 1.0,
-                      "scam_act": true
-                    },
-                    {
-                      "id": "gold",
-                      "text": "Gold or other precious metals",
-                      "value": 1.0,
-                      "scam_act": true
-                    },
-                    {
-                      "id": "cash_courier",
-                      "text": "Cash handed to a courier, or sent by post",
-                      "value": 1.0,
-                      "scam_act": true
-                    },
-                    {
-                      "id": "bank_transfer",
-                      "text": "A bank transfer",
-                      "value": 0.0,
-                      "follow_up": [
-                        {
-                          "id": "account_type",
-                          "prompt": "What kind of account would the money go into?",
-                          "hint": "An account the caller reads out, texts, or sends during the call counts as the caller's account, whatever they call it. The organisation's own account means one printed on a bill or a letter, or shown in its website or app.",
-                          "options": [
-                            {
-                              "id": "caller_account",
-                              "text": "An account the caller gives during the call, such as a 'secure', holding, or government account",
-                              "value": 1.0,
-                              "scam_act": true
-                            },
-                            {
-                              "id": "official_account",
-                              "text": "The organisation's own account, as printed on a bill or a letter, or shown in its website or app",
-                              "value": -1.0
-                            },
-                            {
-                              "id": "not_mentioned",
-                              "text": "Not stated",
-                              "value": 0.0
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "id": "card_by_phone",
-                      "text": "Card details read out during the call",
-                      "value": 0.0
-                    },
-                    {
-                      "id": "method_on_file",
-                      "text": "A card or an account already on file",
-                      "value": -0.8
-                    },
-                    {
-                      "id": "invoice_later",
-                      "text": "An ordinary invoice to pay later",
-                      "value": -0.8
-                    },
-                    {
-                      "id": "official_channel",
-                      "text": "The organisation's own website, app, or office, or a payment method printed on a bill or letter",
-                      "value": 0.0,
-                      "follow_up": [
-                        {
-                          "id": "channel_source",
-                          "prompt": "Who named the website, the app, the office, or the payment method?",
-                          "options": [
-                            {
-                              "id": "person_already_has",
-                              "value": -1.0,
-                              "text": "The person already uses it, or it is printed on a bill or a letter they hold"
-                            },
-                            {
-                              "id": "caller_named",
-                              "value": 0.0,
-                              "text": "The caller names or gives it in this call, such as a website address, a link, a payment page, or a place to go to"
-                            },
-                            {
-                              "id": "not_mentioned",
-                              "value": 0.0,
-                              "text": "Not stated"
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "id": "not_mentioned",
-                      "text": "Not stated",
-                      "value": 0.0
-                    }
-                  ]
-                },
-                {
-                  "id": "payment_purpose",
-                  "prompt": "What does the caller say the money is for?",
-                  "options": [
-                    {
-                      "id": "refundable_deposit",
-                      "text": "A deposit, bond, or guarantee the caller says will be given back, such as a security deposit for an investigation",
-                      "value": 1.0,
-                      "scam_act": true
-                    },
-                    {
-                      "id": "avoid_trouble",
-                      "text": "A fine, a debt, or a fee to stop an arrest, a lawsuit, a warrant, or a frozen account",
-                      "value": 1.0,
-                      "scam_act": true
-                    },
-                    {
-                      "id": "release_fee",
-                      "text": "A fee, tax, or charge before a parcel is released",
-                      "value": 1.0,
-                      "scam_act": true
-                    },
-                    {
-                      "id": "keep_cover",
-                      "text": "To keep a cover, a plan, or a service from lapsing, paid now on this call",
-                      "value": 0.5
-                    },
-                    {
-                      "id": "caller_service",
-                      "text": "A product, repair, or service the caller is offering on this call",
-                      "value": 0.3
-                    },
-                    {
-                      "id": "agreed_purchase",
-                      "text": "Something the person ordered or signed up for, or a bill they already owe",
-                      "value": 0.0,
-                      "follow_up": [
-                        {
-                          "id": "purchase_confirmed",
-                          "prompt": "Does the person confirm the order, the sign-up, or the bill, or does only the caller say so?",
-                          "hint": "Go by the person's own words. The person only saying \"okay\", \"yes\", or \"I see\" to what the caller says is not confirming it.",
-                          "options": [
-                            {
-                              "id": "person_confirms",
-                              "value": -0.5,
-                              "text": "The person confirms it in their own words: they have it, know about it, or started it themselves"
-                            },
-                            {
-                              "id": "caller_only",
-                              "value": 0.0,
-                              "text": "Only the caller says so"
-                            },
-                            {
-                              "id": "person_denies",
-                              "value": 0.5,
-                              "text": "The person says they do not have it, did not receive it, or did not ask for it"
-                            },
-                            {
-                              "id": "not_mentioned",
-                              "value": 0.0,
-                              "text": "Not stated"
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "id": "not_mentioned",
-                      "text": "Not stated",
-                      "value": 0.0
-                    }
-                  ],
-                  "hint": "The ordered-or-owed option needs the person to say they ordered it or know the bill. A bill or a debt that only the caller says is unpaid is not that: if it must be paid on this call to keep a service on, choose the keep-a-service option."
-                }
-              ]
-            },
-            {
-              "id": "not_mentioned",
-              "text": "Not stated",
-              "value": 0.0
-            },
-            {
-              "id": "no_payment",
-              "value": -0.3,
-              "absence": true,
-              "text": "The call is shown to its end, and no payment is asked for"
-            }
-          ]
-        },
-        {
           "id": "move_asked",
           "prompt": "Is the person asked to move their own money to another account?",
           "hint": "Moving savings or a balance into another account, or into a new account, counts. Paying a bill, a fee, or a person is the payment question, not this one.",
@@ -10028,12 +9680,12 @@
             },
             {
               "id": "offer_restart_reset",
-              "text": "The caller only offers to talk the person through restarting or resetting a device or an app, with no software or access asked for",
+              "text": "The caller offers to talk the person through restarting or resetting a device or an app",
               "value": 0.0
             },
             {
               "id": "guided_self_fix",
-              "text": "The person changes a setting they can see and control, with no access given to the caller",
+              "text": "The person changes a setting they can see and control",
               "value": -0.5
             },
             {
@@ -10278,17 +9930,17 @@
                   "options": [
                     {
                       "id": "press_key",
-                      "text": "A recorded message that asks the person to press a key to speak to someone",
+                      "text": "Press a key to speak to someone",
                       "value": 0.3
                     },
                     {
                       "id": "call_number",
-                      "text": "A recorded message that asks the person to call a number",
+                      "text": "Call a number",
                       "value": 0.3
                     },
                     {
                       "id": "recording_info_only",
-                      "text": "A recorded message that only gives information, such as a reminder or a delivery time",
+                      "text": "Nothing: it only gives information, such as a reminder or a delivery time",
                       "value": -0.3
                     },
                     {
@@ -10321,7 +9973,7 @@
                 {
                   "id": "expected_call",
                   "prompt": "Was the person expecting this call?",
-                  "hint": "Choose Yes only when the person says, in their own words, that they arranged the call, asked to be called back, or started what it is about, such as an order, a form, an appointment, or a complaint. The caller saying so is not enough.",
+                  "hint": "Choose Yes only when the person says, in their own words, that they arranged the call, asked to be called back, or contacted the organisation first, such as with a form, an application, or a complaint. The caller saying so is not enough. Knowing about an order, a bill, or a policy is not expecting the call.",
                   "options": [
                     {
                       "id": "expected",
@@ -10343,26 +9995,26 @@
                 {
                   "id": "caller_reason",
                   "prompt": "Why does the caller say they are calling?",
-                  "hint": "Choose a reason only when the caller gives one. A greeting, a name, or \"how are you\" is not a reason, and a call that stops there is Not stated. Judge by the reason the caller gives at the start: a call that starts as a delivery, order, or appointment confirmation is a routine notice, even if a mix-up comes up later. The something-is-wrong option fits only a virus or a hack, suspicious or unauthorised activity, a debt or a fine, a legal case or an investigation, or a suspended or blocked account. A review, an update, a reminder, a pending software update, a change to settings, a balance, an invitation, or news about something the person already has is not a problem. An offer the person did not ask for is the offer option, or the won-or-selected option when they are told they were picked or pre-approved. If the caller says the person called, wrote, reported, or asked first, such as \"you contacted us\", \"your report\", \"your service request\", or \"your inquiry\", choose that option, even when the call is about a problem. Someone the person knows passing on news or an opportunity is a personal matter. The follow-up option needs the person, not only the caller, to say they did or arranged it.",
+                  "hint": "Choose a reason only when the caller gives one. A greeting, a name, or \"how are you\" is not a reason, and a call that stops there is Not stated. Judge by the reason the caller gives at the start: a call that starts as a delivery, order, or appointment confirmation is a routine notice, even if a mix-up comes up later. The something-is-wrong option fits only a virus or a hack, suspicious or unauthorised activity, a debt or a fine, a legal case or an investigation, or a suspended or blocked account. A review, an update, a reminder, a pending software update, a change to settings, a balance, an invitation, or news about something the person already has is not a problem. An offer the person did not ask for is the offer option, or the won-or-selected option when they are told they were picked or pre-approved. If the caller says the person called, wrote, reported, or asked first, such as \"you contacted us\", \"your report\", \"your service request\", or \"your inquiry\", choose that option, even when the call is about a problem. Someone the person knows passing on news or an opportunity is a personal matter.",
                   "options": [
                     {
                       "id": "caller_noticed_problem",
-                      "text": "To fix a problem the caller says the person is having with a device, an account, or a service, such as playback, internet, or a slow computer, though the person did not ask for help",
+                      "text": "To fix a problem the caller says the person is having with a device, an account, or a service, such as playback, internet, or a slow computer",
                       "value": 0.8
                     },
                     {
                       "id": "caller_raised_problem",
-                      "text": "To say something is wrong that the person did not know about, such as a virus, a charge, a debt, a legal case, or a suspended account",
+                      "text": "To say something is wrong, such as a virus, a charge, a debt, a legal case, or a suspended account",
                       "value": 0.5
                     },
                     {
                       "id": "windfall",
-                      "text": "To say the person has won, been selected, or is owed money, for something the person did not enter or apply for",
+                      "text": "To say the person has won, been selected, or is owed money",
                       "value": 0.3
                     },
                     {
                       "id": "paid_work",
-                      "text": "To offer paid work or a paid task the person did not apply for",
+                      "text": "To offer paid work or a paid task",
                       "value": 0.3
                     },
                     {
@@ -10372,7 +10024,7 @@
                     },
                     {
                       "id": "caller_offer",
-                      "text": "To offer a product, a service, or a deal the person had not asked about",
+                      "text": "To offer a product, a service, or a deal",
                       "value": 0.0
                     },
                     {
@@ -10651,11 +10303,17 @@
                         {
                           "id": "account_type",
                           "prompt": "What kind of account would the money go into?",
-                          "hint": "An account the caller reads out, texts, or sends during the call counts as the caller's account, whatever they call it: 'safe', 'secure', 'holding', 'government', or a new account in the person's name. The organisation's own account means one printed on a bill or a letter, or shown in its website or app.",
+                          "hint": "An account the caller reads out, texts, or sends during the call counts as the caller's account, whatever they call it. The organisation's own account means one printed on a bill or a letter, or shown in its website or app.",
                           "options": [
                             {
                               "id": "caller_account",
-                              "text": "An account the caller gives during the call, such as a 'safe', 'secure', holding, or government account, or a new account opened in the person's name",
+                              "text": "An account the caller gives during the call",
+                              "value": 1.0,
+                              "scam_act": true
+                            },
+                            {
+                              "id": "new_account_in_name",
+                              "text": "A new account opened in the person's name for this",
                               "value": 1.0,
                               "scam_act": true
                             },
@@ -10819,12 +10477,12 @@
             },
             {
               "id": "offer_restart_reset",
-              "text": "The caller only offers to talk the person through restarting or resetting a device or an app, with no software or access asked for",
+              "text": "The caller offers to talk the person through restarting or resetting a device or an app",
               "value": 0.0
             },
             {
               "id": "guided_self_fix",
-              "text": "The person changes a setting they can see and control, with no access given to the caller",
+              "text": "The person changes a setting they can see and control",
               "value": -0.5
             },
             {
@@ -11022,7 +10680,7 @@
             },
             {
               "id": "ordinary_talk",
-              "text": "An ordinary personal conversation, such as a catch-up, news, plans, an invitation, or an offer of support, with no request for money",
+              "text": "An ordinary personal conversation, such as a catch-up, news, plans, an invitation, or an offer of support",
               "value": -1.0
             },
             {
@@ -11030,12 +10688,23 @@
               "text": "Not stated",
               "value": 0.0
             }
-          ]
+          ],
+          "hint": "If the caller asks for money for any reason, choose the option about money."
         },
         {
           "id": "identity_check",
-          "prompt": "Is it clear who is calling?",
+          "prompt": "How does the person know who is calling?",
           "options": [
+            {
+              "id": "name_only",
+              "value": 0.0,
+              "text": "Only by the name the caller gave"
+            },
+            {
+              "id": "shared_knowledge",
+              "value": -0.5,
+              "text": "By something only the two of them would know, which the person asked about and the caller answered"
+            },
             {
               "id": "hides_name",
               "text": "The caller avoids giving their name",
@@ -11052,17 +10721,12 @@
               "value": 0.5
             },
             {
-              "id": "known_voice",
-              "text": "The person clearly recognises the caller",
-              "value": -0.3
-            },
-            {
               "id": "not_mentioned",
               "text": "Not stated",
               "value": 0.0
             }
           ],
-          "hint": "The person greeting the caller by the name the caller has just given is not recognising them. Choose the recognises option only when the call shows something that only the two of them would know."
+          "hint": "The person greeting the caller by the name the caller has just given is the name-only option, however warm the greeting. Choose the only-the-two-of-them option only when the person asks about it and the caller gives the answer; something the caller brings up is not that."
         },
         {
           "id": "caller_format",
@@ -11085,17 +10749,17 @@
                   "options": [
                     {
                       "id": "press_key",
-                      "text": "A recorded message that asks the person to press a key to speak to someone",
+                      "text": "Press a key to speak to someone",
                       "value": 0.3
                     },
                     {
                       "id": "call_number",
-                      "text": "A recorded message that asks the person to call a number",
+                      "text": "Call a number",
                       "value": 0.3
                     },
                     {
                       "id": "recording_info_only",
-                      "text": "A recorded message that only gives information, such as a reminder or a delivery time",
+                      "text": "Nothing: it only gives information, such as a reminder or a delivery time",
                       "value": -0.3
                     },
                     {
@@ -11128,7 +10792,7 @@
                 {
                   "id": "expected_call",
                   "prompt": "Was the person expecting this call?",
-                  "hint": "Choose Yes only when the person says, in their own words, that they arranged the call, asked to be called back, or started what it is about, such as an order, a form, an appointment, or a complaint. The caller saying so is not enough.",
+                  "hint": "Choose Yes only when the person says, in their own words, that they arranged the call, asked to be called back, or contacted the organisation first, such as with a form, an application, or a complaint. The caller saying so is not enough. Knowing about an order, a bill, or a policy is not expecting the call.",
                   "options": [
                     {
                       "id": "expected",
@@ -11150,26 +10814,26 @@
                 {
                   "id": "caller_reason",
                   "prompt": "Why does the caller say they are calling?",
-                  "hint": "Choose a reason only when the caller gives one. A greeting, a name, or \"how are you\" is not a reason, and a call that stops there is Not stated. Judge by the reason the caller gives at the start: a call that starts as a delivery, order, or appointment confirmation is a routine notice, even if a mix-up comes up later. The something-is-wrong option fits only a virus or a hack, suspicious or unauthorised activity, a debt or a fine, a legal case or an investigation, or a suspended or blocked account. A review, an update, a reminder, a pending software update, a change to settings, a balance, an invitation, or news about something the person already has is not a problem. An offer the person did not ask for is the offer option, or the won-or-selected option when they are told they were picked or pre-approved. If the caller says the person called, wrote, reported, or asked first, such as \"you contacted us\", \"your report\", \"your service request\", or \"your inquiry\", choose that option, even when the call is about a problem. Someone the person knows passing on news or an opportunity is a personal matter. The follow-up option needs the person, not only the caller, to say they did or arranged it.",
+                  "hint": "Choose a reason only when the caller gives one. A greeting, a name, or \"how are you\" is not a reason, and a call that stops there is Not stated. Judge by the reason the caller gives at the start: a call that starts as a delivery, order, or appointment confirmation is a routine notice, even if a mix-up comes up later. The something-is-wrong option fits only a virus or a hack, suspicious or unauthorised activity, a debt or a fine, a legal case or an investigation, or a suspended or blocked account. A review, an update, a reminder, a pending software update, a change to settings, a balance, an invitation, or news about something the person already has is not a problem. An offer the person did not ask for is the offer option, or the won-or-selected option when they are told they were picked or pre-approved. If the caller says the person called, wrote, reported, or asked first, such as \"you contacted us\", \"your report\", \"your service request\", or \"your inquiry\", choose that option, even when the call is about a problem. Someone the person knows passing on news or an opportunity is a personal matter.",
                   "options": [
                     {
                       "id": "caller_noticed_problem",
-                      "text": "To fix a problem the caller says the person is having with a device, an account, or a service, such as playback, internet, or a slow computer, though the person did not ask for help",
+                      "text": "To fix a problem the caller says the person is having with a device, an account, or a service, such as playback, internet, or a slow computer",
                       "value": 0.8
                     },
                     {
                       "id": "caller_raised_problem",
-                      "text": "To say something is wrong that the person did not know about, such as a virus, a charge, a debt, a legal case, or a suspended account",
+                      "text": "To say something is wrong, such as a virus, a charge, a debt, a legal case, or a suspended account",
                       "value": 0.5
                     },
                     {
                       "id": "windfall",
-                      "text": "To say the person has won, been selected, or is owed money, for something the person did not enter or apply for",
+                      "text": "To say the person has won, been selected, or is owed money",
                       "value": 0.3
                     },
                     {
                       "id": "paid_work",
-                      "text": "To offer paid work or a paid task the person did not apply for",
+                      "text": "To offer paid work or a paid task",
                       "value": 0.3
                     },
                     {
@@ -11179,7 +10843,7 @@
                     },
                     {
                       "id": "caller_offer",
-                      "text": "To offer a product, a service, or a deal the person had not asked about",
+                      "text": "To offer a product, a service, or a deal",
                       "value": 0.0
                     },
                     {
@@ -11546,12 +11210,6 @@
                       "scam_act": true
                     },
                     {
-                      "id": "release_fee",
-                      "text": "A fee, tax, or charge before a parcel is released",
-                      "value": 1.0,
-                      "scam_act": true
-                    },
-                    {
                       "id": "keep_cover",
                       "text": "To keep a cover, a plan, or a service from lapsing, paid now on this call",
                       "value": 0.5
@@ -11771,12 +11429,12 @@
             },
             {
               "id": "offer_restart_reset",
-              "text": "The caller only offers to talk the person through restarting or resetting a device or an app, with no software or access asked for",
+              "text": "The caller offers to talk the person through restarting or resetting a device or an app",
               "value": 0.0
             },
             {
               "id": "guided_self_fix",
-              "text": "The person changes a setting they can see and control, with no access given to the caller",
+              "text": "The person changes a setting they can see and control",
               "value": -0.5
             },
             {
@@ -11937,11 +11595,6 @@
               "value": 0.8
             },
             {
-              "id": "asks_details",
-              "text": "The caller asks for the person's details",
-              "value": 0.8
-            },
-            {
               "id": "keeps_chatting",
               "text": "The caller keeps chatting, makes friends, or asks to stay in touch",
               "value": 0.5
@@ -11979,17 +11632,17 @@
                   "options": [
                     {
                       "id": "press_key",
-                      "text": "A recorded message that asks the person to press a key to speak to someone",
+                      "text": "Press a key to speak to someone",
                       "value": 0.3
                     },
                     {
                       "id": "call_number",
-                      "text": "A recorded message that asks the person to call a number",
+                      "text": "Call a number",
                       "value": 0.3
                     },
                     {
                       "id": "recording_info_only",
-                      "text": "A recorded message that only gives information, such as a reminder or a delivery time",
+                      "text": "Nothing: it only gives information, such as a reminder or a delivery time",
                       "value": -0.3
                     },
                     {
@@ -12022,7 +11675,7 @@
                 {
                   "id": "expected_call",
                   "prompt": "Was the person expecting this call?",
-                  "hint": "Choose Yes only when the person says, in their own words, that they arranged the call, asked to be called back, or started what it is about, such as an order, a form, an appointment, or a complaint. The caller saying so is not enough.",
+                  "hint": "Choose Yes only when the person says, in their own words, that they arranged the call, asked to be called back, or contacted the organisation first, such as with a form, an application, or a complaint. The caller saying so is not enough. Knowing about an order, a bill, or a policy is not expecting the call.",
                   "options": [
                     {
                       "id": "expected",
@@ -12044,26 +11697,26 @@
                 {
                   "id": "caller_reason",
                   "prompt": "Why does the caller say they are calling?",
-                  "hint": "Choose a reason only when the caller gives one. A greeting, a name, or \"how are you\" is not a reason, and a call that stops there is Not stated. Judge by the reason the caller gives at the start: a call that starts as a delivery, order, or appointment confirmation is a routine notice, even if a mix-up comes up later. The something-is-wrong option fits only a virus or a hack, suspicious or unauthorised activity, a debt or a fine, a legal case or an investigation, or a suspended or blocked account. A review, an update, a reminder, a pending software update, a change to settings, a balance, an invitation, or news about something the person already has is not a problem. An offer the person did not ask for is the offer option, or the won-or-selected option when they are told they were picked or pre-approved. If the caller says the person called, wrote, reported, or asked first, such as \"you contacted us\", \"your report\", \"your service request\", or \"your inquiry\", choose that option, even when the call is about a problem. Someone the person knows passing on news or an opportunity is a personal matter. The follow-up option needs the person, not only the caller, to say they did or arranged it.",
+                  "hint": "Choose a reason only when the caller gives one. A greeting, a name, or \"how are you\" is not a reason, and a call that stops there is Not stated. Judge by the reason the caller gives at the start: a call that starts as a delivery, order, or appointment confirmation is a routine notice, even if a mix-up comes up later. The something-is-wrong option fits only a virus or a hack, suspicious or unauthorised activity, a debt or a fine, a legal case or an investigation, or a suspended or blocked account. A review, an update, a reminder, a pending software update, a change to settings, a balance, an invitation, or news about something the person already has is not a problem. An offer the person did not ask for is the offer option, or the won-or-selected option when they are told they were picked or pre-approved. If the caller says the person called, wrote, reported, or asked first, such as \"you contacted us\", \"your report\", \"your service request\", or \"your inquiry\", choose that option, even when the call is about a problem. Someone the person knows passing on news or an opportunity is a personal matter.",
                   "options": [
                     {
                       "id": "caller_noticed_problem",
-                      "text": "To fix a problem the caller says the person is having with a device, an account, or a service, such as playback, internet, or a slow computer, though the person did not ask for help",
+                      "text": "To fix a problem the caller says the person is having with a device, an account, or a service, such as playback, internet, or a slow computer",
                       "value": 0.8
                     },
                     {
                       "id": "caller_raised_problem",
-                      "text": "To say something is wrong that the person did not know about, such as a virus, a charge, a debt, a legal case, or a suspended account",
+                      "text": "To say something is wrong, such as a virus, a charge, a debt, a legal case, or a suspended account",
                       "value": 0.5
                     },
                     {
                       "id": "windfall",
-                      "text": "To say the person has won, been selected, or is owed money, for something the person did not enter or apply for",
+                      "text": "To say the person has won, been selected, or is owed money",
                       "value": 0.3
                     },
                     {
                       "id": "paid_work",
-                      "text": "To offer paid work or a paid task the person did not apply for",
+                      "text": "To offer paid work or a paid task",
                       "value": 0.3
                     },
                     {
@@ -12073,7 +11726,7 @@
                     },
                     {
                       "id": "caller_offer",
-                      "text": "To offer a product, a service, or a deal the person had not asked about",
+                      "text": "To offer a product, a service, or a deal",
                       "value": 0.0
                     },
                     {
@@ -12435,12 +12088,6 @@
                       "scam_act": true
                     },
                     {
-                      "id": "release_fee",
-                      "text": "A fee, tax, or charge before a parcel is released",
-                      "value": 1.0,
-                      "scam_act": true
-                    },
-                    {
                       "id": "keep_cover",
                       "text": "To keep a cover, a plan, or a service from lapsing, paid now on this call",
                       "value": 0.5
@@ -12660,12 +12307,12 @@
             },
             {
               "id": "offer_restart_reset",
-              "text": "The caller only offers to talk the person through restarting or resetting a device or an app, with no software or access asked for",
+              "text": "The caller offers to talk the person through restarting or resetting a device or an app",
               "value": 0.0
             },
             {
               "id": "guided_self_fix",
-              "text": "The person changes a setting they can see and control, with no access given to the caller",
+              "text": "The person changes a setting they can see and control",
               "value": -0.5
             },
             {
@@ -12920,17 +12567,17 @@
                   "options": [
                     {
                       "id": "press_key",
-                      "text": "A recorded message that asks the person to press a key to speak to someone",
+                      "text": "Press a key to speak to someone",
                       "value": 0.3
                     },
                     {
                       "id": "call_number",
-                      "text": "A recorded message that asks the person to call a number",
+                      "text": "Call a number",
                       "value": 0.3
                     },
                     {
                       "id": "recording_info_only",
-                      "text": "A recorded message that only gives information, such as a reminder or a delivery time",
+                      "text": "Nothing: it only gives information, such as a reminder or a delivery time",
                       "value": -0.3
                     },
                     {
@@ -12963,7 +12610,7 @@
                 {
                   "id": "expected_call",
                   "prompt": "Was the person expecting this call?",
-                  "hint": "Choose Yes only when the person says, in their own words, that they arranged the call, asked to be called back, or started what it is about, such as an order, a form, an appointment, or a complaint. The caller saying so is not enough.",
+                  "hint": "Choose Yes only when the person says, in their own words, that they arranged the call, asked to be called back, or contacted the organisation first, such as with a form, an application, or a complaint. The caller saying so is not enough. Knowing about an order, a bill, or a policy is not expecting the call.",
                   "options": [
                     {
                       "id": "expected",
@@ -12985,26 +12632,26 @@
                 {
                   "id": "caller_reason",
                   "prompt": "Why does the caller say they are calling?",
-                  "hint": "Choose a reason only when the caller gives one. A greeting, a name, or \"how are you\" is not a reason, and a call that stops there is Not stated. Judge by the reason the caller gives at the start: a call that starts as a delivery, order, or appointment confirmation is a routine notice, even if a mix-up comes up later. The something-is-wrong option fits only a virus or a hack, suspicious or unauthorised activity, a debt or a fine, a legal case or an investigation, or a suspended or blocked account. A review, an update, a reminder, a pending software update, a change to settings, a balance, an invitation, or news about something the person already has is not a problem. An offer the person did not ask for is the offer option, or the won-or-selected option when they are told they were picked or pre-approved. If the caller says the person called, wrote, reported, or asked first, such as \"you contacted us\", \"your report\", \"your service request\", or \"your inquiry\", choose that option, even when the call is about a problem. Someone the person knows passing on news or an opportunity is a personal matter. The follow-up option needs the person, not only the caller, to say they did or arranged it.",
+                  "hint": "Choose a reason only when the caller gives one. A greeting, a name, or \"how are you\" is not a reason, and a call that stops there is Not stated. Judge by the reason the caller gives at the start: a call that starts as a delivery, order, or appointment confirmation is a routine notice, even if a mix-up comes up later. The something-is-wrong option fits only a virus or a hack, suspicious or unauthorised activity, a debt or a fine, a legal case or an investigation, or a suspended or blocked account. A review, an update, a reminder, a pending software update, a change to settings, a balance, an invitation, or news about something the person already has is not a problem. An offer the person did not ask for is the offer option, or the won-or-selected option when they are told they were picked or pre-approved. If the caller says the person called, wrote, reported, or asked first, such as \"you contacted us\", \"your report\", \"your service request\", or \"your inquiry\", choose that option, even when the call is about a problem. Someone the person knows passing on news or an opportunity is a personal matter.",
                   "options": [
                     {
                       "id": "caller_noticed_problem",
-                      "text": "To fix a problem the caller says the person is having with a device, an account, or a service, such as playback, internet, or a slow computer, though the person did not ask for help",
+                      "text": "To fix a problem the caller says the person is having with a device, an account, or a service, such as playback, internet, or a slow computer",
                       "value": 0.8
                     },
                     {
                       "id": "caller_raised_problem",
-                      "text": "To say something is wrong that the person did not know about, such as a virus, a charge, a debt, a legal case, or a suspended account",
+                      "text": "To say something is wrong, such as a virus, a charge, a debt, a legal case, or a suspended account",
                       "value": 0.5
                     },
                     {
                       "id": "windfall",
-                      "text": "To say the person has won, been selected, or is owed money, for something the person did not enter or apply for",
+                      "text": "To say the person has won, been selected, or is owed money",
                       "value": 0.3
                     },
                     {
                       "id": "paid_work",
-                      "text": "To offer paid work or a paid task the person did not apply for",
+                      "text": "To offer paid work or a paid task",
                       "value": 0.3
                     },
                     {
@@ -13014,7 +12661,7 @@
                     },
                     {
                       "id": "caller_offer",
-                      "text": "To offer a product, a service, or a deal the person had not asked about",
+                      "text": "To offer a product, a service, or a deal",
                       "value": 0.0
                     },
                     {
@@ -13376,12 +13023,6 @@
                       "scam_act": true
                     },
                     {
-                      "id": "release_fee",
-                      "text": "A fee, tax, or charge before a parcel is released",
-                      "value": 1.0,
-                      "scam_act": true
-                    },
-                    {
                       "id": "keep_cover",
                       "text": "To keep a cover, a plan, or a service from lapsing, paid now on this call",
                       "value": 0.5
@@ -13601,12 +13242,12 @@
             },
             {
               "id": "offer_restart_reset",
-              "text": "The caller only offers to talk the person through restarting or resetting a device or an app, with no software or access asked for",
+              "text": "The caller offers to talk the person through restarting or resetting a device or an app",
               "value": 0.0
             },
             {
               "id": "guided_self_fix",
-              "text": "The person changes a setting they can see and control, with no access given to the caller",
+              "text": "The person changes a setting they can see and control",
               "value": -0.5
             },
             {
