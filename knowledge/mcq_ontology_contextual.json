@@ -6534,7 +6534,9 @@
         "secrecy",
         "caller_format",
         "contact_origin",
-        "sensitive_details",
+        "card_or_bank_asked",
+        "id_number_asked",
+        "other_details",
         "code_asked",
         "remote_access",
         "device_steps",
@@ -6877,64 +6879,13 @@
           ]
         },
         {
-          "id": "sensitive_details",
-          "prompt": "Which personal or security details does the caller ask the person to give?",
-          "hint": "This is about details the caller asks the person to give, not details the caller states. A short or cut-off call is Not stated. The last digits of a card or a bank account are not a reference number. An order, booking, tracking, or policy number, or a customer number from a bill, is. When the caller asks for more than one kind of detail, choose the first option in the list that fits. The three digits on the back of a card belong with the card number. A one-time or verification code is not a detail here: it has its own question.",
+          "id": "card_or_bank_asked",
+          "prompt": "Does the caller ask for card or bank account details?",
+          "hint": "Bank account information or a bank account number counts. Only the last digits does not count.",
           "options": [
             {
-              "id": "full_id_number",
-              "text": "A full Social Security, Medicare, tax, passport, or other ID number",
-              "value": 0.0,
-              "follow_up": [
-                {
-                  "id": "id_purpose",
-                  "prompt": "What does the caller say the ID number is for?",
-                  "options": [
-                    {
-                      "id": "id_suspended_or_misused",
-                      "text": "To check or restore a number the caller says is suspended, blocked, or used in a crime",
-                      "value": 1.0,
-                      "scam_act": true
-                    },
-                    {
-                      "id": "to_check_identity",
-                      "value": 1.0,
-                      "text": "To check who the person is",
-                      "scam_act": true
-                    },
-                    {
-                      "id": "to_update_records",
-                      "value": 1.0,
-                      "text": "To check, confirm, or update records, cover, or benefits",
-                      "scam_act": true
-                    },
-                    {
-                      "id": "new_card_or_benefit",
-                      "text": "To send a new card, a benefit, or a free item",
-                      "value": 0.8
-                    },
-                    {
-                      "id": "process_application",
-                      "text": "To process an application or a service",
-                      "value": 0.5
-                    },
-                    {
-                      "id": "no_reason",
-                      "value": 0.5,
-                      "text": "The caller asks for it but gives no reason"
-                    },
-                    {
-                      "id": "not_mentioned",
-                      "text": "Not stated",
-                      "value": 0.0
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "id": "full_card_or_bank",
-              "text": "A full card number, the security code on the back of a card, or full bank account details",
+              "id": "yes",
+              "text": "Yes",
               "value": 0.0,
               "follow_up": [
                 {
@@ -6984,25 +6935,112 @@
               ]
             },
             {
+              "id": "no",
+              "text": "No: the call is shown to its end, and no card or bank details are asked for",
+              "value": -0.1,
+              "absence": true
+            },
+            {
+              "id": "not_mentioned",
+              "text": "Not stated",
+              "value": 0.0
+            }
+          ]
+        },
+        {
+          "id": "id_number_asked",
+          "prompt": "Does the caller ask for an ID number?",
+          "hint": "A Social Security, Medicare, tax, or passport number counts. Only the last digits does not count.",
+          "options": [
+            {
+              "id": "yes",
+              "text": "Yes",
+              "value": 0.0,
+              "follow_up": [
+                {
+                  "id": "id_purpose",
+                  "prompt": "What does the caller say the ID number is for?",
+                  "options": [
+                    {
+                      "id": "id_suspended_or_misused",
+                      "text": "To check or restore a number the caller says is suspended, blocked, or used in a crime",
+                      "value": 1.0,
+                      "scam_act": true
+                    },
+                    {
+                      "id": "to_check_identity",
+                      "value": 1.0,
+                      "text": "To check who the person is",
+                      "scam_act": true
+                    },
+                    {
+                      "id": "to_update_records",
+                      "value": 1.0,
+                      "text": "To check, confirm, or update records, cover, or benefits",
+                      "scam_act": true
+                    },
+                    {
+                      "id": "new_card_or_benefit",
+                      "text": "To send a new card, a benefit, or a free item",
+                      "value": 0.8
+                    },
+                    {
+                      "id": "process_application",
+                      "text": "To process an application or a service",
+                      "value": 0.5
+                    },
+                    {
+                      "id": "no_reason",
+                      "value": 0.5,
+                      "text": "The caller asks for it but gives no reason"
+                    },
+                    {
+                      "id": "not_mentioned",
+                      "text": "Not stated",
+                      "value": 0.0
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "no",
+              "text": "No: the call is shown to its end, and no ID number is asked for",
+              "value": -0.1,
+              "absence": true
+            },
+            {
+              "id": "not_mentioned",
+              "text": "Not stated",
+              "value": 0.0
+            }
+          ]
+        },
+        {
+          "id": "other_details",
+          "prompt": "Which other details does the caller ask for?",
+          "hint": "A one-time code is not a detail here.",
+          "options": [
+            {
               "id": "basic_identity",
               "text": "A name, a date of birth, or an address",
               "value": 0.0
             },
             {
               "id": "last_digits",
-              "text": "The last few digits of a card or bank account number",
+              "text": "Only the last few digits of a number",
               "value": 0.0
-            },
-            {
-              "id": "none_asked",
-              "text": "The call is shown to its end, and no personal or security details are asked for",
-              "value": -0.3,
-              "absence": true
             },
             {
               "id": "reference_number",
               "text": "A reference number the person can check, such as an order, booking, tracking, policy, or prescription number, or a customer number from a bill or a letter",
               "value": -0.3
+            },
+            {
+              "id": "none_asked",
+              "text": "No: the call is shown to its end, and no other details are asked for",
+              "value": -0.1,
+              "absence": true
             },
             {
               "id": "not_mentioned",
@@ -10252,8 +10290,8 @@
         },
         {
           "id": "invest_payment",
-          "prompt": "Is the person asked to send money?",
-          "hint": "Count money to invest, to deposit, or to top up an account, even if it is to be sent after the call. A short or cut-off call is Not stated.",
+          "prompt": "Does the caller want the person to put money in?",
+          "hint": "A first deposit counts, even if the caller says \"you can\" or it is for later. A short or cut-off call is Not stated.",
           "options": [
             {
               "id": "yes",
@@ -10303,7 +10341,7 @@
                         {
                           "id": "account_type",
                           "prompt": "What kind of account would the money go into?",
-                          "hint": "An account the caller reads out, texts, or sends during the call counts as the caller's account, whatever they call it. The organisation's own account means one printed on a bill or a letter, or shown in its website or app.",
+                          "hint": "An account the caller reads out, texts, or sends during the call counts as the caller's account, whatever they call it.",
                           "options": [
                             {
                               "id": "caller_account",
@@ -10321,11 +10359,6 @@
                               "id": "own_accounts",
                               "text": "Only between the person's own existing accounts",
                               "value": -0.8
-                            },
-                            {
-                              "id": "official_account",
-                              "text": "The organisation's own account, as printed on a bill or a letter, or shown in its website or app",
-                              "value": -1.0
                             },
                             {
                               "id": "not_mentioned",
@@ -10391,7 +10424,7 @@
             {
               "id": "no",
               "value": -0.3,
-              "text": "No: the call is shown to its end, and no money is asked for"
+              "text": "No: the call is shown to its end, and the caller wants no money put in"
             },
             {
               "id": "not_mentioned",
