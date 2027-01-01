@@ -34,4 +34,13 @@ assert seen["body"]["messages"][0]["content"].endswith("/no_think")
 assert text == "B" and how == "logprobs" and 0.9 < probs[1] < 0.92
 assert bedrock_llm.from_reply({"choices": [{"message": {
     "content": "<think>\n\n</think>\n\nA"}}]})["response"] == "A"
+# a tie goes to the letter that was written
+LP = {"token": "A", "logprob": -0.7, "top_logprobs": [
+    {"token": "B", "logprob": -0.69999}, {"token": "A", "logprob": -0.7}]}
+M.generate = lambda *a, **k: ("A", [(LP["token"], [
+    (x["token"], x["logprob"]) for x in LP["top_logprobs"]])])
+Q = {"id": "q", "prompt": "?", "options": [
+    {"id": "yes", "text": "Yes", "value": 0.0, "absence": True},
+    {"id": "no", "text": "No", "value": 0.0, "absence": True}]}
+assert M.ask("call", Q, {})["choice"] == 0
 print("bedrock_llm: all good")

@@ -621,6 +621,11 @@ def ask(transcript, q, onto, root=False, quotes=True, timeout=300):
     probs, how = read_letter(text, steps, n)
     choice = None if how == "unreadable" else max(range(n),
                                                   key=lambda i: probs[i])
+    # a tie goes to the letter the model wrote: its quote backs that one
+    wrote = next((k for k in (answer_letter(tok, n) for tok, _ in steps) if k),
+                 None)
+    if wrote and probs[LETTERS.index(wrote)] > probs[choice] - 0.001:
+        choice = LETTERS.index(wrote)
     effective, quote, quoted = choice, None, None
     if choice is not None:
         o = q["options"][choice]
