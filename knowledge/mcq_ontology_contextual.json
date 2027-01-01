@@ -297,7 +297,7 @@
             {
               "id": "full_id_number",
               "text": "A full Social Security, Medicare, tax, passport, or other ID number",
-              "value": 0.5,
+              "value": 0.0,
               "follow_up": [
                 {
                   "id": "id_purpose",
@@ -324,12 +324,17 @@
                     {
                       "id": "new_card_or_benefit",
                       "text": "To send a new card, a benefit, or a free item",
-                      "value": 0.3
+                      "value": 0.8
                     },
                     {
                       "id": "process_application",
                       "text": "To process an application or a service",
-                      "value": 0.0
+                      "value": 0.5
+                    },
+                    {
+                      "id": "no_reason",
+                      "value": 0.5,
+                      "text": "The caller asks for it but gives no reason"
                     },
                     {
                       "id": "not_mentioned",
@@ -343,7 +348,7 @@
             {
               "id": "full_card_or_bank",
               "text": "A full card number, the security code on the back of a card, or full bank account details",
-              "value": 0.3,
+              "value": 0.0,
               "follow_up": [
                 {
                   "id": "card_purpose",
@@ -358,12 +363,12 @@
                     {
                       "id": "to_fix_account",
                       "text": "To fix, unblock, or protect an account",
-                      "value": 0.8
+                      "value": 1.0
                     },
                     {
                       "id": "to_stop_charge",
                       "text": "To cancel or stop a charge or a subscription",
-                      "value": 0.8
+                      "value": 1.0
                     },
                     {
                       "id": "to_verify_identity",
@@ -374,7 +379,12 @@
                     {
                       "id": "to_buy_chosen",
                       "text": "To pay for something the person has chosen to buy",
-                      "value": -0.5
+                      "value": -0.2
+                    },
+                    {
+                      "id": "no_reason",
+                      "value": 0.3,
+                      "text": "The caller asks for it but gives no reason"
                     },
                     {
                       "id": "not_mentioned",
@@ -387,12 +397,12 @@
             },
             {
               "id": "basic_identity",
-              "text": "Only a name, a date of birth, or an address",
+              "text": "A name, a date of birth, or an address",
               "value": 0.0
             },
             {
               "id": "last_digits",
-              "text": "Only the last few digits of a card or bank account number",
+              "text": "The last few digits of a card or bank account number",
               "value": 0.0
             },
             {
@@ -402,9 +412,9 @@
               "absence": true
             },
             {
-              "id": "reference_only",
-              "text": "Only a reference number the person can check, such as an order, booking, tracking, policy, or prescription number, or a customer number from a bill or a letter",
-              "value": -0.8
+              "id": "reference_number",
+              "text": "A reference number the person can check, such as an order, booking, tracking, policy, or prescription number, or a customer number from a bill or a letter",
+              "value": -0.3
             },
             {
               "id": "not_mentioned",
@@ -729,7 +739,7 @@
             {
               "id": "remote_control",
               "text": "Yes: through remote-control software, such as AnyDesk or TeamViewer, or any program, update, patch, or 'session' that lets the caller connect",
-              "value": 0.5,
+              "value": 0.0,
               "follow_up": [
                 {
                   "id": "remote_purpose",
@@ -756,7 +766,12 @@
                     {
                       "id": "person_reported_issue",
                       "text": "To fix a problem the person reported themselves, to a support service they contacted",
-                      "value": -1.0
+                      "value": -0.5
+                    },
+                    {
+                      "id": "no_reason",
+                      "value": 0.5,
+                      "text": "The caller asks for it but gives no reason"
                     },
                     {
                       "id": "not_mentioned",
@@ -1216,7 +1231,7 @@
             {
               "id": "full_id_number",
               "text": "A full Social Security, Medicare, tax, passport, or other ID number",
-              "value": 0.5,
+              "value": 0.0,
               "follow_up": [
                 {
                   "id": "id_purpose",
@@ -1243,12 +1258,17 @@
                     {
                       "id": "new_card_or_benefit",
                       "text": "To send a new card, a benefit, or a free item",
-                      "value": 0.3
+                      "value": 0.8
                     },
                     {
                       "id": "process_application",
                       "text": "To process an application or a service",
-                      "value": 0.0
+                      "value": 0.5
+                    },
+                    {
+                      "id": "no_reason",
+                      "value": 0.5,
+                      "text": "The caller asks for it but gives no reason"
                     },
                     {
                       "id": "not_mentioned",
@@ -1262,7 +1282,7 @@
             {
               "id": "full_card_or_bank",
               "text": "A full card number, the security code on the back of a card, or full bank account details",
-              "value": 0.3,
+              "value": 0.0,
               "follow_up": [
                 {
                   "id": "card_purpose",
@@ -1277,12 +1297,12 @@
                     {
                       "id": "to_fix_account",
                       "text": "To fix, unblock, or protect an account",
-                      "value": 0.8
+                      "value": 1.0
                     },
                     {
                       "id": "to_stop_charge",
                       "text": "To cancel or stop a charge or a subscription",
-                      "value": 0.8
+                      "value": 1.0
                     },
                     {
                       "id": "to_verify_identity",
@@ -1293,7 +1313,12 @@
                     {
                       "id": "to_buy_chosen",
                       "text": "To pay for something the person has chosen to buy",
-                      "value": -0.5
+                      "value": -0.2
+                    },
+                    {
+                      "id": "no_reason",
+                      "value": 0.3,
+                      "text": "The caller asks for it but gives no reason"
                     },
                     {
                       "id": "not_mentioned",
@@ -1306,12 +1331,12 @@
             },
             {
               "id": "basic_identity",
-              "text": "Only a name, a date of birth, or an address",
+              "text": "A name, a date of birth, or an address",
               "value": 0.0
             },
             {
               "id": "last_digits",
-              "text": "Only the last few digits of a card or bank account number",
+              "text": "The last few digits of a card or bank account number",
               "value": 0.0
             },
             {
@@ -1321,9 +1346,9 @@
               "absence": true
             },
             {
-              "id": "reference_only",
-              "text": "Only a reference number the person can check, such as an order, booking, tracking, policy, or prescription number, or a customer number from a bill or a letter",
-              "value": -0.8
+              "id": "reference_number",
+              "text": "A reference number the person can check, such as an order, booking, tracking, policy, or prescription number, or a customer number from a bill or a letter",
+              "value": -0.3
             },
             {
               "id": "not_mentioned",
@@ -1648,7 +1673,7 @@
             {
               "id": "remote_control",
               "text": "Yes: through remote-control software, such as AnyDesk or TeamViewer, or any program, update, patch, or 'session' that lets the caller connect",
-              "value": 0.5,
+              "value": 0.0,
               "follow_up": [
                 {
                   "id": "remote_purpose",
@@ -1675,7 +1700,12 @@
                     {
                       "id": "person_reported_issue",
                       "text": "To fix a problem the person reported themselves, to a support service they contacted",
-                      "value": -1.0
+                      "value": -0.5
+                    },
+                    {
+                      "id": "no_reason",
+                      "value": 0.5,
+                      "text": "The caller asks for it but gives no reason"
                     },
                     {
                       "id": "not_mentioned",
@@ -2367,7 +2397,7 @@
             {
               "id": "full_id_number",
               "text": "A full Social Security, Medicare, tax, passport, or other ID number",
-              "value": 0.5,
+              "value": 0.0,
               "follow_up": [
                 {
                   "id": "id_purpose",
@@ -2394,12 +2424,17 @@
                     {
                       "id": "new_card_or_benefit",
                       "text": "To send a new card, a benefit, or a free item",
-                      "value": 0.3
+                      "value": 0.8
                     },
                     {
                       "id": "process_application",
                       "text": "To process an application or a service",
-                      "value": 0.0
+                      "value": 0.5
+                    },
+                    {
+                      "id": "no_reason",
+                      "value": 0.5,
+                      "text": "The caller asks for it but gives no reason"
                     },
                     {
                       "id": "not_mentioned",
@@ -2413,7 +2448,7 @@
             {
               "id": "full_card_or_bank",
               "text": "A full card number, the security code on the back of a card, or full bank account details",
-              "value": 0.3,
+              "value": 0.0,
               "follow_up": [
                 {
                   "id": "card_purpose",
@@ -2428,12 +2463,12 @@
                     {
                       "id": "to_fix_account",
                       "text": "To fix, unblock, or protect an account",
-                      "value": 0.8
+                      "value": 1.0
                     },
                     {
                       "id": "to_stop_charge",
                       "text": "To cancel or stop a charge or a subscription",
-                      "value": 0.8
+                      "value": 1.0
                     },
                     {
                       "id": "to_verify_identity",
@@ -2444,7 +2479,12 @@
                     {
                       "id": "to_buy_chosen",
                       "text": "To pay for something the person has chosen to buy",
-                      "value": -0.5
+                      "value": -0.2
+                    },
+                    {
+                      "id": "no_reason",
+                      "value": 0.3,
+                      "text": "The caller asks for it but gives no reason"
                     },
                     {
                       "id": "not_mentioned",
@@ -2457,12 +2497,12 @@
             },
             {
               "id": "basic_identity",
-              "text": "Only a name, a date of birth, or an address",
+              "text": "A name, a date of birth, or an address",
               "value": 0.0
             },
             {
               "id": "last_digits",
-              "text": "Only the last few digits of a card or bank account number",
+              "text": "The last few digits of a card or bank account number",
               "value": 0.0
             },
             {
@@ -2472,9 +2512,9 @@
               "absence": true
             },
             {
-              "id": "reference_only",
-              "text": "Only a reference number the person can check, such as an order, booking, tracking, policy, or prescription number, or a customer number from a bill or a letter",
-              "value": -0.8
+              "id": "reference_number",
+              "text": "A reference number the person can check, such as an order, booking, tracking, policy, or prescription number, or a customer number from a bill or a letter",
+              "value": -0.3
             },
             {
               "id": "not_mentioned",
@@ -2514,7 +2554,7 @@
             {
               "id": "remote_control",
               "text": "Yes: through remote-control software, such as AnyDesk or TeamViewer, or any program, update, patch, or 'session' that lets the caller connect",
-              "value": 0.5,
+              "value": 0.0,
               "follow_up": [
                 {
                   "id": "remote_purpose",
@@ -2541,7 +2581,12 @@
                     {
                       "id": "person_reported_issue",
                       "text": "To fix a problem the person reported themselves, to a support service they contacted",
-                      "value": -1.0
+                      "value": -0.5
+                    },
+                    {
+                      "id": "no_reason",
+                      "value": 0.5,
+                      "text": "The caller asks for it but gives no reason"
                     },
                     {
                       "id": "not_mentioned",
@@ -3284,7 +3329,7 @@
             {
               "id": "full_id_number",
               "text": "A full Social Security, Medicare, tax, passport, or other ID number",
-              "value": 0.5,
+              "value": 0.0,
               "follow_up": [
                 {
                   "id": "id_purpose",
@@ -3311,12 +3356,17 @@
                     {
                       "id": "new_card_or_benefit",
                       "text": "To send a new card, a benefit, or a free item",
-                      "value": 0.3
+                      "value": 0.8
                     },
                     {
                       "id": "process_application",
                       "text": "To process an application or a service",
-                      "value": 0.0
+                      "value": 0.5
+                    },
+                    {
+                      "id": "no_reason",
+                      "value": 0.5,
+                      "text": "The caller asks for it but gives no reason"
                     },
                     {
                       "id": "not_mentioned",
@@ -3330,7 +3380,7 @@
             {
               "id": "full_card_or_bank",
               "text": "A full card number, the security code on the back of a card, or full bank account details",
-              "value": 0.3,
+              "value": 0.0,
               "follow_up": [
                 {
                   "id": "card_purpose",
@@ -3345,12 +3395,12 @@
                     {
                       "id": "to_fix_account",
                       "text": "To fix, unblock, or protect an account",
-                      "value": 0.8
+                      "value": 1.0
                     },
                     {
                       "id": "to_stop_charge",
                       "text": "To cancel or stop a charge or a subscription",
-                      "value": 0.8
+                      "value": 1.0
                     },
                     {
                       "id": "to_verify_identity",
@@ -3361,7 +3411,12 @@
                     {
                       "id": "to_buy_chosen",
                       "text": "To pay for something the person has chosen to buy",
-                      "value": -0.5
+                      "value": -0.2
+                    },
+                    {
+                      "id": "no_reason",
+                      "value": 0.3,
+                      "text": "The caller asks for it but gives no reason"
                     },
                     {
                       "id": "not_mentioned",
@@ -3374,12 +3429,12 @@
             },
             {
               "id": "basic_identity",
-              "text": "Only a name, a date of birth, or an address",
+              "text": "A name, a date of birth, or an address",
               "value": 0.0
             },
             {
               "id": "last_digits",
-              "text": "Only the last few digits of a card or bank account number",
+              "text": "The last few digits of a card or bank account number",
               "value": 0.0
             },
             {
@@ -3389,9 +3444,9 @@
               "absence": true
             },
             {
-              "id": "reference_only",
-              "text": "Only a reference number the person can check, such as an order, booking, tracking, policy, or prescription number, or a customer number from a bill or a letter",
-              "value": -0.8
+              "id": "reference_number",
+              "text": "A reference number the person can check, such as an order, booking, tracking, policy, or prescription number, or a customer number from a bill or a letter",
+              "value": -0.3
             },
             {
               "id": "not_mentioned",
@@ -3431,7 +3486,7 @@
             {
               "id": "remote_control",
               "text": "Yes: through remote-control software, such as AnyDesk or TeamViewer, or any program, update, patch, or 'session' that lets the caller connect",
-              "value": 0.5,
+              "value": 0.0,
               "follow_up": [
                 {
                   "id": "remote_purpose",
@@ -3458,7 +3513,12 @@
                     {
                       "id": "person_reported_issue",
                       "text": "To fix a problem the person reported themselves, to a support service they contacted",
-                      "value": -1.0
+                      "value": -0.5
+                    },
+                    {
+                      "id": "no_reason",
+                      "value": 0.5,
+                      "text": "The caller asks for it but gives no reason"
                     },
                     {
                       "id": "not_mentioned",
@@ -4072,7 +4132,7 @@
             {
               "id": "full_id_number",
               "text": "A full Social Security, Medicare, tax, passport, or other ID number",
-              "value": 0.5,
+              "value": 0.0,
               "follow_up": [
                 {
                   "id": "id_purpose",
@@ -4099,12 +4159,17 @@
                     {
                       "id": "new_card_or_benefit",
                       "text": "To send a new card, a benefit, or a free item",
-                      "value": 0.3
+                      "value": 0.8
                     },
                     {
                       "id": "process_application",
                       "text": "To process an application or a service",
-                      "value": 0.0
+                      "value": 0.5
+                    },
+                    {
+                      "id": "no_reason",
+                      "value": 0.5,
+                      "text": "The caller asks for it but gives no reason"
                     },
                     {
                       "id": "not_mentioned",
@@ -4118,7 +4183,7 @@
             {
               "id": "full_card_or_bank",
               "text": "A full card number, the security code on the back of a card, or full bank account details",
-              "value": 0.3,
+              "value": 0.0,
               "follow_up": [
                 {
                   "id": "card_purpose",
@@ -4133,12 +4198,12 @@
                     {
                       "id": "to_fix_account",
                       "text": "To fix, unblock, or protect an account",
-                      "value": 0.8
+                      "value": 1.0
                     },
                     {
                       "id": "to_stop_charge",
                       "text": "To cancel or stop a charge or a subscription",
-                      "value": 0.8
+                      "value": 1.0
                     },
                     {
                       "id": "to_verify_identity",
@@ -4149,7 +4214,12 @@
                     {
                       "id": "to_buy_chosen",
                       "text": "To pay for something the person has chosen to buy",
-                      "value": -0.5
+                      "value": -0.2
+                    },
+                    {
+                      "id": "no_reason",
+                      "value": 0.3,
+                      "text": "The caller asks for it but gives no reason"
                     },
                     {
                       "id": "not_mentioned",
@@ -4162,12 +4232,12 @@
             },
             {
               "id": "basic_identity",
-              "text": "Only a name, a date of birth, or an address",
+              "text": "A name, a date of birth, or an address",
               "value": 0.0
             },
             {
               "id": "last_digits",
-              "text": "Only the last few digits of a card or bank account number",
+              "text": "The last few digits of a card or bank account number",
               "value": 0.0
             },
             {
@@ -4177,9 +4247,9 @@
               "absence": true
             },
             {
-              "id": "reference_only",
-              "text": "Only a reference number the person can check, such as an order, booking, tracking, policy, or prescription number, or a customer number from a bill or a letter",
-              "value": -0.8
+              "id": "reference_number",
+              "text": "A reference number the person can check, such as an order, booking, tracking, policy, or prescription number, or a customer number from a bill or a letter",
+              "value": -0.3
             },
             {
               "id": "not_mentioned",
@@ -4504,7 +4574,7 @@
             {
               "id": "remote_control",
               "text": "Yes: through remote-control software, such as AnyDesk or TeamViewer, or any program, update, patch, or 'session' that lets the caller connect",
-              "value": 0.5,
+              "value": 0.0,
               "follow_up": [
                 {
                   "id": "remote_purpose",
@@ -4531,7 +4601,12 @@
                     {
                       "id": "person_reported_issue",
                       "text": "To fix a problem the person reported themselves, to a support service they contacted",
-                      "value": -1.0
+                      "value": -0.5
+                    },
+                    {
+                      "id": "no_reason",
+                      "value": 0.5,
+                      "text": "The caller asks for it but gives no reason"
                     },
                     {
                       "id": "not_mentioned",
@@ -5020,7 +5095,7 @@
             {
               "id": "full_id_number",
               "text": "A full Social Security, Medicare, tax, passport, or other ID number",
-              "value": 0.5,
+              "value": 0.0,
               "follow_up": [
                 {
                   "id": "id_purpose",
@@ -5047,12 +5122,17 @@
                     {
                       "id": "new_card_or_benefit",
                       "text": "To send a new card, a benefit, or a free item",
-                      "value": 0.3
+                      "value": 0.8
                     },
                     {
                       "id": "process_application",
                       "text": "To process an application or a service",
-                      "value": 0.0
+                      "value": 0.5
+                    },
+                    {
+                      "id": "no_reason",
+                      "value": 0.5,
+                      "text": "The caller asks for it but gives no reason"
                     },
                     {
                       "id": "not_mentioned",
@@ -5066,7 +5146,7 @@
             {
               "id": "full_card_or_bank",
               "text": "A full card number, the security code on the back of a card, or full bank account details",
-              "value": 0.3,
+              "value": 0.0,
               "follow_up": [
                 {
                   "id": "card_purpose",
@@ -5081,12 +5161,12 @@
                     {
                       "id": "to_fix_account",
                       "text": "To fix, unblock, or protect an account",
-                      "value": 0.8
+                      "value": 1.0
                     },
                     {
                       "id": "to_stop_charge",
                       "text": "To cancel or stop a charge or a subscription",
-                      "value": 0.8
+                      "value": 1.0
                     },
                     {
                       "id": "to_verify_identity",
@@ -5097,7 +5177,12 @@
                     {
                       "id": "to_buy_chosen",
                       "text": "To pay for something the person has chosen to buy",
-                      "value": -0.5
+                      "value": -0.2
+                    },
+                    {
+                      "id": "no_reason",
+                      "value": 0.3,
+                      "text": "The caller asks for it but gives no reason"
                     },
                     {
                       "id": "not_mentioned",
@@ -5110,12 +5195,12 @@
             },
             {
               "id": "basic_identity",
-              "text": "Only a name, a date of birth, or an address",
+              "text": "A name, a date of birth, or an address",
               "value": 0.0
             },
             {
               "id": "last_digits",
-              "text": "Only the last few digits of a card or bank account number",
+              "text": "The last few digits of a card or bank account number",
               "value": 0.0
             },
             {
@@ -5125,9 +5210,9 @@
               "absence": true
             },
             {
-              "id": "reference_only",
-              "text": "Only a reference number the person can check, such as an order, booking, tracking, policy, or prescription number, or a customer number from a bill or a letter",
-              "value": -0.8
+              "id": "reference_number",
+              "text": "A reference number the person can check, such as an order, booking, tracking, policy, or prescription number, or a customer number from a bill or a letter",
+              "value": -0.3
             },
             {
               "id": "not_mentioned",
@@ -5452,7 +5537,7 @@
             {
               "id": "remote_control",
               "text": "Yes: through remote-control software, such as AnyDesk or TeamViewer, or any program, update, patch, or 'session' that lets the caller connect",
-              "value": 0.5,
+              "value": 0.0,
               "follow_up": [
                 {
                   "id": "remote_purpose",
@@ -5479,7 +5564,12 @@
                     {
                       "id": "person_reported_issue",
                       "text": "To fix a problem the person reported themselves, to a support service they contacted",
-                      "value": -1.0
+                      "value": -0.5
+                    },
+                    {
+                      "id": "no_reason",
+                      "value": 0.5,
+                      "text": "The caller asks for it but gives no reason"
                     },
                     {
                       "id": "not_mentioned",
@@ -5948,7 +6038,7 @@
             {
               "id": "full_id_number",
               "text": "A full Social Security, Medicare, tax, passport, or other ID number",
-              "value": 0.5,
+              "value": 0.0,
               "follow_up": [
                 {
                   "id": "id_purpose",
@@ -5975,12 +6065,17 @@
                     {
                       "id": "new_card_or_benefit",
                       "text": "To send a new card, a benefit, or a free item",
-                      "value": 0.3
+                      "value": 0.8
                     },
                     {
                       "id": "process_application",
                       "text": "To process an application or a service",
-                      "value": 0.0
+                      "value": 0.5
+                    },
+                    {
+                      "id": "no_reason",
+                      "value": 0.5,
+                      "text": "The caller asks for it but gives no reason"
                     },
                     {
                       "id": "not_mentioned",
@@ -5994,7 +6089,7 @@
             {
               "id": "full_card_or_bank",
               "text": "A full card number, the security code on the back of a card, or full bank account details",
-              "value": 0.3,
+              "value": 0.0,
               "follow_up": [
                 {
                   "id": "card_purpose",
@@ -6009,12 +6104,12 @@
                     {
                       "id": "to_fix_account",
                       "text": "To fix, unblock, or protect an account",
-                      "value": 0.8
+                      "value": 1.0
                     },
                     {
                       "id": "to_stop_charge",
                       "text": "To cancel or stop a charge or a subscription",
-                      "value": 0.8
+                      "value": 1.0
                     },
                     {
                       "id": "to_verify_identity",
@@ -6025,7 +6120,12 @@
                     {
                       "id": "to_buy_chosen",
                       "text": "To pay for something the person has chosen to buy",
-                      "value": -0.5
+                      "value": -0.2
+                    },
+                    {
+                      "id": "no_reason",
+                      "value": 0.3,
+                      "text": "The caller asks for it but gives no reason"
                     },
                     {
                       "id": "not_mentioned",
@@ -6038,12 +6138,12 @@
             },
             {
               "id": "basic_identity",
-              "text": "Only a name, a date of birth, or an address",
+              "text": "A name, a date of birth, or an address",
               "value": 0.0
             },
             {
               "id": "last_digits",
-              "text": "Only the last few digits of a card or bank account number",
+              "text": "The last few digits of a card or bank account number",
               "value": 0.0
             },
             {
@@ -6053,9 +6153,9 @@
               "absence": true
             },
             {
-              "id": "reference_only",
-              "text": "Only a reference number the person can check, such as an order, booking, tracking, policy, or prescription number, or a customer number from a bill or a letter",
-              "value": -0.8
+              "id": "reference_number",
+              "text": "A reference number the person can check, such as an order, booking, tracking, policy, or prescription number, or a customer number from a bill or a letter",
+              "value": -0.3
             },
             {
               "id": "not_mentioned",
@@ -6380,7 +6480,7 @@
             {
               "id": "remote_control",
               "text": "Yes: through remote-control software, such as AnyDesk or TeamViewer, or any program, update, patch, or 'session' that lets the caller connect",
-              "value": 0.5,
+              "value": 0.0,
               "follow_up": [
                 {
                   "id": "remote_purpose",
@@ -6407,7 +6507,12 @@
                     {
                       "id": "person_reported_issue",
                       "text": "To fix a problem the person reported themselves, to a support service they contacted",
-                      "value": -1.0
+                      "value": -0.5
+                    },
+                    {
+                      "id": "no_reason",
+                      "value": 0.5,
+                      "text": "The caller asks for it but gives no reason"
                     },
                     {
                       "id": "not_mentioned",
@@ -6770,117 +6875,6 @@
                       "id": "yes",
                       "value": 1.0,
                       "text": "Yes",
-                      "follow_up": [
-                        {
-                          "id": "payment_channel",
-                          "prompt": "How would the money be paid?",
-                          "hint": "Choose by how the money leaves the person. Any bank transfer is the bank transfer option, whoever the account belongs to; the next question asks what kind of account it is. The organisation's own website, app, or office means one the person already uses or can find themselves. A website, a link, a portal, or a payment page named by a caller who rang the person is not that: choose by how the money is paid there, or Not stated.",
-                          "options": [
-                            {
-                              "id": "gift_cards",
-                              "text": "Gift cards, prepaid cards, or vouchers",
-                              "value": 1.0,
-                              "scam_act": true
-                            },
-                            {
-                              "id": "crypto",
-                              "text": "Cryptocurrency or a crypto ATM",
-                              "value": 1.0,
-                              "scam_act": true
-                            },
-                            {
-                              "id": "gold",
-                              "text": "Gold or other precious metals",
-                              "value": 1.0,
-                              "scam_act": true
-                            },
-                            {
-                              "id": "cash_courier",
-                              "text": "Cash handed to a courier, or sent by post",
-                              "value": 1.0,
-                              "scam_act": true
-                            },
-                            {
-                              "id": "bank_transfer",
-                              "text": "A bank transfer",
-                              "value": 0.0,
-                              "follow_up": [
-                                {
-                                  "id": "account_type",
-                                  "prompt": "What kind of account would the money go into?",
-                                  "hint": "An account the caller reads out, texts, or sends during the call counts as the caller's account, whatever they call it. The organisation's own account means one printed on a bill or a letter, or shown in its website or app.",
-                                  "options": [
-                                    {
-                                      "id": "caller_account",
-                                      "text": "An account the caller gives during the call, such as a 'secure', holding, or government account",
-                                      "value": 1.0,
-                                      "scam_act": true
-                                    },
-                                    {
-                                      "id": "official_account",
-                                      "text": "The organisation's own account, as printed on a bill or a letter, or shown in its website or app",
-                                      "value": -1.0
-                                    },
-                                    {
-                                      "id": "not_mentioned",
-                                      "text": "Not stated",
-                                      "value": 0.0
-                                    }
-                                  ]
-                                }
-                              ]
-                            },
-                            {
-                              "id": "card_by_phone",
-                              "text": "Card details read out during the call",
-                              "value": 0.0
-                            },
-                            {
-                              "id": "method_on_file",
-                              "text": "A card or an account already on file",
-                              "value": -0.8
-                            },
-                            {
-                              "id": "invoice_later",
-                              "text": "An ordinary invoice to pay later",
-                              "value": -0.8
-                            },
-                            {
-                              "id": "official_channel",
-                              "text": "The organisation's own website, app, or office, or a payment method printed on a bill or letter",
-                              "value": 0.0,
-                              "follow_up": [
-                                {
-                                  "id": "channel_source",
-                                  "prompt": "Who named the website, the app, the office, or the payment method?",
-                                  "options": [
-                                    {
-                                      "id": "person_already_has",
-                                      "value": -1.0,
-                                      "text": "The person already uses it, or it is printed on a bill or a letter they hold"
-                                    },
-                                    {
-                                      "id": "caller_named",
-                                      "value": 0.0,
-                                      "text": "The caller names or gives it in this call, such as a website address, a link, a payment page, or a place to go to"
-                                    },
-                                    {
-                                      "id": "not_mentioned",
-                                      "value": 0.0,
-                                      "text": "Not stated"
-                                    }
-                                  ]
-                                }
-                              ]
-                            },
-                            {
-                              "id": "not_mentioned",
-                              "text": "Not stated",
-                              "value": 0.0
-                            }
-                          ]
-                        }
-                      ],
                       "scam_act": true
                     },
                     {
@@ -6943,117 +6937,6 @@
                       "id": "yes",
                       "value": 1.0,
                       "text": "Yes",
-                      "follow_up": [
-                        {
-                          "id": "payment_channel",
-                          "prompt": "How would the money be paid?",
-                          "hint": "Choose by how the money leaves the person. Any bank transfer is the bank transfer option, whoever the account belongs to; the next question asks what kind of account it is. The organisation's own website, app, or office means one the person already uses or can find themselves. A website, a link, a portal, or a payment page named by a caller who rang the person is not that: choose by how the money is paid there, or Not stated.",
-                          "options": [
-                            {
-                              "id": "gift_cards",
-                              "text": "Gift cards, prepaid cards, or vouchers",
-                              "value": 1.0,
-                              "scam_act": true
-                            },
-                            {
-                              "id": "crypto",
-                              "text": "Cryptocurrency or a crypto ATM",
-                              "value": 1.0,
-                              "scam_act": true
-                            },
-                            {
-                              "id": "gold",
-                              "text": "Gold or other precious metals",
-                              "value": 1.0,
-                              "scam_act": true
-                            },
-                            {
-                              "id": "cash_courier",
-                              "text": "Cash handed to a courier, or sent by post",
-                              "value": 1.0,
-                              "scam_act": true
-                            },
-                            {
-                              "id": "bank_transfer",
-                              "text": "A bank transfer",
-                              "value": 0.0,
-                              "follow_up": [
-                                {
-                                  "id": "account_type",
-                                  "prompt": "What kind of account would the money go into?",
-                                  "hint": "An account the caller reads out, texts, or sends during the call counts as the caller's account, whatever they call it. The organisation's own account means one printed on a bill or a letter, or shown in its website or app.",
-                                  "options": [
-                                    {
-                                      "id": "caller_account",
-                                      "text": "An account the caller gives during the call, such as a 'secure', holding, or government account",
-                                      "value": 1.0,
-                                      "scam_act": true
-                                    },
-                                    {
-                                      "id": "official_account",
-                                      "text": "The organisation's own account, as printed on a bill or a letter, or shown in its website or app",
-                                      "value": -1.0
-                                    },
-                                    {
-                                      "id": "not_mentioned",
-                                      "text": "Not stated",
-                                      "value": 0.0
-                                    }
-                                  ]
-                                }
-                              ]
-                            },
-                            {
-                              "id": "card_by_phone",
-                              "text": "Card details read out during the call",
-                              "value": 0.0
-                            },
-                            {
-                              "id": "method_on_file",
-                              "text": "A card or an account already on file",
-                              "value": -0.8
-                            },
-                            {
-                              "id": "invoice_later",
-                              "text": "An ordinary invoice to pay later",
-                              "value": -0.8
-                            },
-                            {
-                              "id": "official_channel",
-                              "text": "The organisation's own website, app, or office, or a payment method printed on a bill or letter",
-                              "value": 0.0,
-                              "follow_up": [
-                                {
-                                  "id": "channel_source",
-                                  "prompt": "Who named the website, the app, the office, or the payment method?",
-                                  "options": [
-                                    {
-                                      "id": "person_already_has",
-                                      "value": -1.0,
-                                      "text": "The person already uses it, or it is printed on a bill or a letter they hold"
-                                    },
-                                    {
-                                      "id": "caller_named",
-                                      "value": 0.0,
-                                      "text": "The caller names or gives it in this call, such as a website address, a link, a payment page, or a place to go to"
-                                    },
-                                    {
-                                      "id": "not_mentioned",
-                                      "value": 0.0,
-                                      "text": "Not stated"
-                                    }
-                                  ]
-                                }
-                              ]
-                            },
-                            {
-                              "id": "not_mentioned",
-                              "text": "Not stated",
-                              "value": 0.0
-                            }
-                          ]
-                        }
-                      ],
                       "scam_act": true
                     },
                     {
@@ -7084,117 +6967,6 @@
                       "id": "yes",
                       "value": 1.0,
                       "text": "Yes",
-                      "follow_up": [
-                        {
-                          "id": "payment_channel",
-                          "prompt": "How would the money be paid?",
-                          "hint": "Choose by how the money leaves the person. Any bank transfer is the bank transfer option, whoever the account belongs to; the next question asks what kind of account it is. The organisation's own website, app, or office means one the person already uses or can find themselves. A website, a link, a portal, or a payment page named by a caller who rang the person is not that: choose by how the money is paid there, or Not stated.",
-                          "options": [
-                            {
-                              "id": "gift_cards",
-                              "text": "Gift cards, prepaid cards, or vouchers",
-                              "value": 1.0,
-                              "scam_act": true
-                            },
-                            {
-                              "id": "crypto",
-                              "text": "Cryptocurrency or a crypto ATM",
-                              "value": 1.0,
-                              "scam_act": true
-                            },
-                            {
-                              "id": "gold",
-                              "text": "Gold or other precious metals",
-                              "value": 1.0,
-                              "scam_act": true
-                            },
-                            {
-                              "id": "cash_courier",
-                              "text": "Cash handed to a courier, or sent by post",
-                              "value": 1.0,
-                              "scam_act": true
-                            },
-                            {
-                              "id": "bank_transfer",
-                              "text": "A bank transfer",
-                              "value": 0.0,
-                              "follow_up": [
-                                {
-                                  "id": "account_type",
-                                  "prompt": "What kind of account would the money go into?",
-                                  "hint": "An account the caller reads out, texts, or sends during the call counts as the caller's account, whatever they call it. The organisation's own account means one printed on a bill or a letter, or shown in its website or app.",
-                                  "options": [
-                                    {
-                                      "id": "caller_account",
-                                      "text": "An account the caller gives during the call, such as a 'secure', holding, or government account",
-                                      "value": 1.0,
-                                      "scam_act": true
-                                    },
-                                    {
-                                      "id": "official_account",
-                                      "text": "The organisation's own account, as printed on a bill or a letter, or shown in its website or app",
-                                      "value": -1.0
-                                    },
-                                    {
-                                      "id": "not_mentioned",
-                                      "text": "Not stated",
-                                      "value": 0.0
-                                    }
-                                  ]
-                                }
-                              ]
-                            },
-                            {
-                              "id": "card_by_phone",
-                              "text": "Card details read out during the call",
-                              "value": 0.0
-                            },
-                            {
-                              "id": "method_on_file",
-                              "text": "A card or an account already on file",
-                              "value": -0.8
-                            },
-                            {
-                              "id": "invoice_later",
-                              "text": "An ordinary invoice to pay later",
-                              "value": -0.8
-                            },
-                            {
-                              "id": "official_channel",
-                              "text": "The organisation's own website, app, or office, or a payment method printed on a bill or letter",
-                              "value": 0.0,
-                              "follow_up": [
-                                {
-                                  "id": "channel_source",
-                                  "prompt": "Who named the website, the app, the office, or the payment method?",
-                                  "options": [
-                                    {
-                                      "id": "person_already_has",
-                                      "value": -1.0,
-                                      "text": "The person already uses it, or it is printed on a bill or a letter they hold"
-                                    },
-                                    {
-                                      "id": "caller_named",
-                                      "value": 0.0,
-                                      "text": "The caller names or gives it in this call, such as a website address, a link, a payment page, or a place to go to"
-                                    },
-                                    {
-                                      "id": "not_mentioned",
-                                      "value": 0.0,
-                                      "text": "Not stated"
-                                    }
-                                  ]
-                                }
-                              ]
-                            },
-                            {
-                              "id": "not_mentioned",
-                              "text": "Not stated",
-                              "value": 0.0
-                            }
-                          ]
-                        }
-                      ],
                       "scam_act": true
                     },
                     {
@@ -7221,7 +6993,7 @@
             {
               "id": "full_id_number",
               "text": "A full Social Security, Medicare, tax, passport, or other ID number",
-              "value": 0.5,
+              "value": 0.0,
               "follow_up": [
                 {
                   "id": "id_purpose",
@@ -7248,12 +7020,17 @@
                     {
                       "id": "new_card_or_benefit",
                       "text": "To send a new card, a benefit, or a free item",
-                      "value": 0.3
+                      "value": 0.8
                     },
                     {
                       "id": "process_application",
                       "text": "To process an application or a service",
-                      "value": 0.0
+                      "value": 0.5
+                    },
+                    {
+                      "id": "no_reason",
+                      "value": 0.5,
+                      "text": "The caller asks for it but gives no reason"
                     },
                     {
                       "id": "not_mentioned",
@@ -7267,7 +7044,7 @@
             {
               "id": "full_card_or_bank",
               "text": "A full card number, the security code on the back of a card, or full bank account details",
-              "value": 0.3,
+              "value": 0.0,
               "follow_up": [
                 {
                   "id": "card_purpose",
@@ -7282,12 +7059,12 @@
                     {
                       "id": "to_fix_account",
                       "text": "To fix, unblock, or protect an account",
-                      "value": 0.8
+                      "value": 1.0
                     },
                     {
                       "id": "to_stop_charge",
                       "text": "To cancel or stop a charge or a subscription",
-                      "value": 0.8
+                      "value": 1.0
                     },
                     {
                       "id": "to_verify_identity",
@@ -7298,7 +7075,12 @@
                     {
                       "id": "to_buy_chosen",
                       "text": "To pay for something the person has chosen to buy",
-                      "value": -0.5
+                      "value": -0.2
+                    },
+                    {
+                      "id": "no_reason",
+                      "value": 0.3,
+                      "text": "The caller asks for it but gives no reason"
                     },
                     {
                       "id": "not_mentioned",
@@ -7311,12 +7093,12 @@
             },
             {
               "id": "basic_identity",
-              "text": "Only a name, a date of birth, or an address",
+              "text": "A name, a date of birth, or an address",
               "value": 0.0
             },
             {
               "id": "last_digits",
-              "text": "Only the last few digits of a card or bank account number",
+              "text": "The last few digits of a card or bank account number",
               "value": 0.0
             },
             {
@@ -7326,9 +7108,9 @@
               "absence": true
             },
             {
-              "id": "reference_only",
-              "text": "Only a reference number the person can check, such as an order, booking, tracking, policy, or prescription number, or a customer number from a bill or a letter",
-              "value": -0.8
+              "id": "reference_number",
+              "text": "A reference number the person can check, such as an order, booking, tracking, policy, or prescription number, or a customer number from a bill or a letter",
+              "value": -0.3
             },
             {
               "id": "not_mentioned",
@@ -7368,7 +7150,7 @@
             {
               "id": "remote_control",
               "text": "Yes: through remote-control software, such as AnyDesk or TeamViewer, or any program, update, patch, or 'session' that lets the caller connect",
-              "value": 0.5,
+              "value": 0.0,
               "follow_up": [
                 {
                   "id": "remote_purpose",
@@ -7395,7 +7177,12 @@
                     {
                       "id": "person_reported_issue",
                       "text": "To fix a problem the person reported themselves, to a support service they contacted",
-                      "value": -1.0
+                      "value": -0.5
+                    },
+                    {
+                      "id": "no_reason",
+                      "value": 0.5,
+                      "text": "The caller asks for it but gives no reason"
                     },
                     {
                       "id": "not_mentioned",
@@ -8154,7 +7941,7 @@
             {
               "id": "full_id_number",
               "text": "A full Social Security, Medicare, tax, passport, or other ID number",
-              "value": 0.5,
+              "value": 0.0,
               "follow_up": [
                 {
                   "id": "id_purpose",
@@ -8181,12 +7968,17 @@
                     {
                       "id": "new_card_or_benefit",
                       "text": "To send a new card, a benefit, or a free item",
-                      "value": 0.3
+                      "value": 0.8
                     },
                     {
                       "id": "process_application",
                       "text": "To process an application or a service",
-                      "value": 0.0
+                      "value": 0.5
+                    },
+                    {
+                      "id": "no_reason",
+                      "value": 0.5,
+                      "text": "The caller asks for it but gives no reason"
                     },
                     {
                       "id": "not_mentioned",
@@ -8200,7 +7992,7 @@
             {
               "id": "full_card_or_bank",
               "text": "A full card number, the security code on the back of a card, or full bank account details",
-              "value": 0.3,
+              "value": 0.0,
               "follow_up": [
                 {
                   "id": "card_purpose",
@@ -8215,12 +8007,12 @@
                     {
                       "id": "to_fix_account",
                       "text": "To fix, unblock, or protect an account",
-                      "value": 0.8
+                      "value": 1.0
                     },
                     {
                       "id": "to_stop_charge",
                       "text": "To cancel or stop a charge or a subscription",
-                      "value": 0.8
+                      "value": 1.0
                     },
                     {
                       "id": "to_verify_identity",
@@ -8231,7 +8023,12 @@
                     {
                       "id": "to_buy_chosen",
                       "text": "To pay for something the person has chosen to buy",
-                      "value": -0.5
+                      "value": -0.2
+                    },
+                    {
+                      "id": "no_reason",
+                      "value": 0.3,
+                      "text": "The caller asks for it but gives no reason"
                     },
                     {
                       "id": "not_mentioned",
@@ -8244,12 +8041,12 @@
             },
             {
               "id": "basic_identity",
-              "text": "Only a name, a date of birth, or an address",
+              "text": "A name, a date of birth, or an address",
               "value": 0.0
             },
             {
               "id": "last_digits",
-              "text": "Only the last few digits of a card or bank account number",
+              "text": "The last few digits of a card or bank account number",
               "value": 0.0
             },
             {
@@ -8259,9 +8056,9 @@
               "absence": true
             },
             {
-              "id": "reference_only",
-              "text": "Only a reference number the person can check, such as an order, booking, tracking, policy, or prescription number, or a customer number from a bill or a letter",
-              "value": -0.8
+              "id": "reference_number",
+              "text": "A reference number the person can check, such as an order, booking, tracking, policy, or prescription number, or a customer number from a bill or a letter",
+              "value": -0.3
             },
             {
               "id": "not_mentioned",
@@ -8301,7 +8098,7 @@
             {
               "id": "remote_control",
               "text": "Yes: through remote-control software, such as AnyDesk or TeamViewer, or any program, update, patch, or 'session' that lets the caller connect",
-              "value": 0.5,
+              "value": 0.0,
               "follow_up": [
                 {
                   "id": "remote_purpose",
@@ -8328,7 +8125,12 @@
                     {
                       "id": "person_reported_issue",
                       "text": "To fix a problem the person reported themselves, to a support service they contacted",
-                      "value": -1.0
+                      "value": -0.5
+                    },
+                    {
+                      "id": "no_reason",
+                      "value": 0.5,
+                      "text": "The caller asks for it but gives no reason"
                     },
                     {
                       "id": "not_mentioned",
@@ -8741,7 +8543,7 @@
             {
               "id": "full_id_number",
               "text": "A full Social Security, Medicare, tax, passport, or other ID number",
-              "value": 0.5,
+              "value": 0.0,
               "follow_up": [
                 {
                   "id": "id_purpose",
@@ -8768,12 +8570,17 @@
                     {
                       "id": "new_card_or_benefit",
                       "text": "To send a new card, a benefit, or a free item",
-                      "value": 0.3
+                      "value": 0.8
                     },
                     {
                       "id": "process_application",
                       "text": "To process an application or a service",
-                      "value": 0.0
+                      "value": 0.5
+                    },
+                    {
+                      "id": "no_reason",
+                      "value": 0.5,
+                      "text": "The caller asks for it but gives no reason"
                     },
                     {
                       "id": "not_mentioned",
@@ -8787,7 +8594,7 @@
             {
               "id": "full_card_or_bank",
               "text": "A full card number, the security code on the back of a card, or full bank account details",
-              "value": 0.3,
+              "value": 0.0,
               "follow_up": [
                 {
                   "id": "card_purpose",
@@ -8802,12 +8609,12 @@
                     {
                       "id": "to_fix_account",
                       "text": "To fix, unblock, or protect an account",
-                      "value": 0.8
+                      "value": 1.0
                     },
                     {
                       "id": "to_stop_charge",
                       "text": "To cancel or stop a charge or a subscription",
-                      "value": 0.8
+                      "value": 1.0
                     },
                     {
                       "id": "to_verify_identity",
@@ -8818,7 +8625,12 @@
                     {
                       "id": "to_buy_chosen",
                       "text": "To pay for something the person has chosen to buy",
-                      "value": -0.5
+                      "value": -0.2
+                    },
+                    {
+                      "id": "no_reason",
+                      "value": 0.3,
+                      "text": "The caller asks for it but gives no reason"
                     },
                     {
                       "id": "not_mentioned",
@@ -8831,12 +8643,12 @@
             },
             {
               "id": "basic_identity",
-              "text": "Only a name, a date of birth, or an address",
+              "text": "A name, a date of birth, or an address",
               "value": 0.0
             },
             {
               "id": "last_digits",
-              "text": "Only the last few digits of a card or bank account number",
+              "text": "The last few digits of a card or bank account number",
               "value": 0.0
             },
             {
@@ -8846,9 +8658,9 @@
               "absence": true
             },
             {
-              "id": "reference_only",
-              "text": "Only a reference number the person can check, such as an order, booking, tracking, policy, or prescription number, or a customer number from a bill or a letter",
-              "value": -0.8
+              "id": "reference_number",
+              "text": "A reference number the person can check, such as an order, booking, tracking, policy, or prescription number, or a customer number from a bill or a letter",
+              "value": -0.3
             },
             {
               "id": "not_mentioned",
@@ -9173,7 +8985,7 @@
             {
               "id": "remote_control",
               "text": "Yes: through remote-control software, such as AnyDesk or TeamViewer, or any program, update, patch, or 'session' that lets the caller connect",
-              "value": 0.5,
+              "value": 0.0,
               "follow_up": [
                 {
                   "id": "remote_purpose",
@@ -9200,7 +9012,12 @@
                     {
                       "id": "person_reported_issue",
                       "text": "To fix a problem the person reported themselves, to a support service they contacted",
-                      "value": -1.0
+                      "value": -0.5
+                    },
+                    {
+                      "id": "no_reason",
+                      "value": 0.5,
+                      "text": "The caller asks for it but gives no reason"
                     },
                     {
                       "id": "not_mentioned",
@@ -9711,7 +9528,7 @@
             {
               "id": "full_id_number",
               "text": "A full Social Security, Medicare, tax, passport, or other ID number",
-              "value": 0.5,
+              "value": 0.0,
               "follow_up": [
                 {
                   "id": "id_purpose",
@@ -9738,12 +9555,17 @@
                     {
                       "id": "new_card_or_benefit",
                       "text": "To send a new card, a benefit, or a free item",
-                      "value": 0.3
+                      "value": 0.8
                     },
                     {
                       "id": "process_application",
                       "text": "To process an application or a service",
-                      "value": 0.0
+                      "value": 0.5
+                    },
+                    {
+                      "id": "no_reason",
+                      "value": 0.5,
+                      "text": "The caller asks for it but gives no reason"
                     },
                     {
                       "id": "not_mentioned",
@@ -9757,7 +9579,7 @@
             {
               "id": "full_card_or_bank",
               "text": "A full card number, the security code on the back of a card, or full bank account details",
-              "value": 0.3,
+              "value": 0.0,
               "follow_up": [
                 {
                   "id": "card_purpose",
@@ -9772,12 +9594,12 @@
                     {
                       "id": "to_fix_account",
                       "text": "To fix, unblock, or protect an account",
-                      "value": 0.8
+                      "value": 1.0
                     },
                     {
                       "id": "to_stop_charge",
                       "text": "To cancel or stop a charge or a subscription",
-                      "value": 0.8
+                      "value": 1.0
                     },
                     {
                       "id": "to_verify_identity",
@@ -9788,7 +9610,12 @@
                     {
                       "id": "to_buy_chosen",
                       "text": "To pay for something the person has chosen to buy",
-                      "value": -0.5
+                      "value": -0.2
+                    },
+                    {
+                      "id": "no_reason",
+                      "value": 0.3,
+                      "text": "The caller asks for it but gives no reason"
                     },
                     {
                       "id": "not_mentioned",
@@ -9801,12 +9628,12 @@
             },
             {
               "id": "basic_identity",
-              "text": "Only a name, a date of birth, or an address",
+              "text": "A name, a date of birth, or an address",
               "value": 0.0
             },
             {
               "id": "last_digits",
-              "text": "Only the last few digits of a card or bank account number",
+              "text": "The last few digits of a card or bank account number",
               "value": 0.0
             },
             {
@@ -9816,9 +9643,9 @@
               "absence": true
             },
             {
-              "id": "reference_only",
-              "text": "Only a reference number the person can check, such as an order, booking, tracking, policy, or prescription number, or a customer number from a bill or a letter",
-              "value": -0.8
+              "id": "reference_number",
+              "text": "A reference number the person can check, such as an order, booking, tracking, policy, or prescription number, or a customer number from a bill or a letter",
+              "value": -0.3
             },
             {
               "id": "not_mentioned",
@@ -10143,7 +9970,7 @@
             {
               "id": "remote_control",
               "text": "Yes: through remote-control software, such as AnyDesk or TeamViewer, or any program, update, patch, or 'session' that lets the caller connect",
-              "value": 0.5,
+              "value": 0.0,
               "follow_up": [
                 {
                   "id": "remote_purpose",
@@ -10170,7 +9997,12 @@
                     {
                       "id": "person_reported_issue",
                       "text": "To fix a problem the person reported themselves, to a support service they contacted",
-                      "value": -1.0
+                      "value": -0.5
+                    },
+                    {
+                      "id": "no_reason",
+                      "value": 0.5,
+                      "text": "The caller asks for it but gives no reason"
                     },
                     {
                       "id": "not_mentioned",
@@ -10629,7 +10461,7 @@
             {
               "id": "full_id_number",
               "text": "A full Social Security, Medicare, tax, passport, or other ID number",
-              "value": 0.5,
+              "value": 0.0,
               "follow_up": [
                 {
                   "id": "id_purpose",
@@ -10656,12 +10488,17 @@
                     {
                       "id": "new_card_or_benefit",
                       "text": "To send a new card, a benefit, or a free item",
-                      "value": 0.3
+                      "value": 0.8
                     },
                     {
                       "id": "process_application",
                       "text": "To process an application or a service",
-                      "value": 0.0
+                      "value": 0.5
+                    },
+                    {
+                      "id": "no_reason",
+                      "value": 0.5,
+                      "text": "The caller asks for it but gives no reason"
                     },
                     {
                       "id": "not_mentioned",
@@ -10675,7 +10512,7 @@
             {
               "id": "full_card_or_bank",
               "text": "A full card number, the security code on the back of a card, or full bank account details",
-              "value": 0.3,
+              "value": 0.0,
               "follow_up": [
                 {
                   "id": "card_purpose",
@@ -10690,12 +10527,12 @@
                     {
                       "id": "to_fix_account",
                       "text": "To fix, unblock, or protect an account",
-                      "value": 0.8
+                      "value": 1.0
                     },
                     {
                       "id": "to_stop_charge",
                       "text": "To cancel or stop a charge or a subscription",
-                      "value": 0.8
+                      "value": 1.0
                     },
                     {
                       "id": "to_verify_identity",
@@ -10706,7 +10543,12 @@
                     {
                       "id": "to_buy_chosen",
                       "text": "To pay for something the person has chosen to buy",
-                      "value": -0.5
+                      "value": -0.2
+                    },
+                    {
+                      "id": "no_reason",
+                      "value": 0.3,
+                      "text": "The caller asks for it but gives no reason"
                     },
                     {
                       "id": "not_mentioned",
@@ -10719,12 +10561,12 @@
             },
             {
               "id": "basic_identity",
-              "text": "Only a name, a date of birth, or an address",
+              "text": "A name, a date of birth, or an address",
               "value": 0.0
             },
             {
               "id": "last_digits",
-              "text": "Only the last few digits of a card or bank account number",
+              "text": "The last few digits of a card or bank account number",
               "value": 0.0
             },
             {
@@ -10734,9 +10576,9 @@
               "absence": true
             },
             {
-              "id": "reference_only",
-              "text": "Only a reference number the person can check, such as an order, booking, tracking, policy, or prescription number, or a customer number from a bill or a letter",
-              "value": -0.8
+              "id": "reference_number",
+              "text": "A reference number the person can check, such as an order, booking, tracking, policy, or prescription number, or a customer number from a bill or a letter",
+              "value": -0.3
             },
             {
               "id": "not_mentioned",
@@ -10920,7 +10762,7 @@
             {
               "id": "remote_control",
               "text": "Yes: through remote-control software, such as AnyDesk or TeamViewer, or any program, update, patch, or 'session' that lets the caller connect",
-              "value": 0.5,
+              "value": 0.0,
               "follow_up": [
                 {
                   "id": "remote_purpose",
@@ -10947,7 +10789,12 @@
                     {
                       "id": "person_reported_issue",
                       "text": "To fix a problem the person reported themselves, to a support service they contacted",
-                      "value": -1.0
+                      "value": -0.5
+                    },
+                    {
+                      "id": "no_reason",
+                      "value": 0.5,
+                      "text": "The caller asks for it but gives no reason"
                     },
                     {
                       "id": "not_mentioned",
@@ -11419,7 +11266,7 @@
             {
               "id": "full_id_number",
               "text": "A full Social Security, Medicare, tax, passport, or other ID number",
-              "value": 0.5,
+              "value": 0.0,
               "follow_up": [
                 {
                   "id": "id_purpose",
@@ -11446,12 +11293,17 @@
                     {
                       "id": "new_card_or_benefit",
                       "text": "To send a new card, a benefit, or a free item",
-                      "value": 0.3
+                      "value": 0.8
                     },
                     {
                       "id": "process_application",
                       "text": "To process an application or a service",
-                      "value": 0.0
+                      "value": 0.5
+                    },
+                    {
+                      "id": "no_reason",
+                      "value": 0.5,
+                      "text": "The caller asks for it but gives no reason"
                     },
                     {
                       "id": "not_mentioned",
@@ -11465,7 +11317,7 @@
             {
               "id": "full_card_or_bank",
               "text": "A full card number, the security code on the back of a card, or full bank account details",
-              "value": 0.3,
+              "value": 0.0,
               "follow_up": [
                 {
                   "id": "card_purpose",
@@ -11480,12 +11332,12 @@
                     {
                       "id": "to_fix_account",
                       "text": "To fix, unblock, or protect an account",
-                      "value": 0.8
+                      "value": 1.0
                     },
                     {
                       "id": "to_stop_charge",
                       "text": "To cancel or stop a charge or a subscription",
-                      "value": 0.8
+                      "value": 1.0
                     },
                     {
                       "id": "to_verify_identity",
@@ -11496,7 +11348,12 @@
                     {
                       "id": "to_buy_chosen",
                       "text": "To pay for something the person has chosen to buy",
-                      "value": -0.5
+                      "value": -0.2
+                    },
+                    {
+                      "id": "no_reason",
+                      "value": 0.3,
+                      "text": "The caller asks for it but gives no reason"
                     },
                     {
                       "id": "not_mentioned",
@@ -11509,12 +11366,12 @@
             },
             {
               "id": "basic_identity",
-              "text": "Only a name, a date of birth, or an address",
+              "text": "A name, a date of birth, or an address",
               "value": 0.0
             },
             {
               "id": "last_digits",
-              "text": "Only the last few digits of a card or bank account number",
+              "text": "The last few digits of a card or bank account number",
               "value": 0.0
             },
             {
@@ -11524,9 +11381,9 @@
               "absence": true
             },
             {
-              "id": "reference_only",
-              "text": "Only a reference number the person can check, such as an order, booking, tracking, policy, or prescription number, or a customer number from a bill or a letter",
-              "value": -0.8
+              "id": "reference_number",
+              "text": "A reference number the person can check, such as an order, booking, tracking, policy, or prescription number, or a customer number from a bill or a letter",
+              "value": -0.3
             },
             {
               "id": "not_mentioned",
@@ -11851,7 +11708,7 @@
             {
               "id": "remote_control",
               "text": "Yes: through remote-control software, such as AnyDesk or TeamViewer, or any program, update, patch, or 'session' that lets the caller connect",
-              "value": 0.5,
+              "value": 0.0,
               "follow_up": [
                 {
                   "id": "remote_purpose",
@@ -11878,7 +11735,12 @@
                     {
                       "id": "person_reported_issue",
                       "text": "To fix a problem the person reported themselves, to a support service they contacted",
-                      "value": -1.0
+                      "value": -0.5
+                    },
+                    {
+                      "id": "no_reason",
+                      "value": 0.5,
+                      "text": "The caller asks for it but gives no reason"
                     },
                     {
                       "id": "not_mentioned",
@@ -12294,7 +12156,7 @@
             {
               "id": "full_id_number",
               "text": "A full Social Security, Medicare, tax, passport, or other ID number",
-              "value": 0.5,
+              "value": 0.0,
               "follow_up": [
                 {
                   "id": "id_purpose",
@@ -12321,12 +12183,17 @@
                     {
                       "id": "new_card_or_benefit",
                       "text": "To send a new card, a benefit, or a free item",
-                      "value": 0.3
+                      "value": 0.8
                     },
                     {
                       "id": "process_application",
                       "text": "To process an application or a service",
-                      "value": 0.0
+                      "value": 0.5
+                    },
+                    {
+                      "id": "no_reason",
+                      "value": 0.5,
+                      "text": "The caller asks for it but gives no reason"
                     },
                     {
                       "id": "not_mentioned",
@@ -12340,7 +12207,7 @@
             {
               "id": "full_card_or_bank",
               "text": "A full card number, the security code on the back of a card, or full bank account details",
-              "value": 0.3,
+              "value": 0.0,
               "follow_up": [
                 {
                   "id": "card_purpose",
@@ -12355,12 +12222,12 @@
                     {
                       "id": "to_fix_account",
                       "text": "To fix, unblock, or protect an account",
-                      "value": 0.8
+                      "value": 1.0
                     },
                     {
                       "id": "to_stop_charge",
                       "text": "To cancel or stop a charge or a subscription",
-                      "value": 0.8
+                      "value": 1.0
                     },
                     {
                       "id": "to_verify_identity",
@@ -12371,7 +12238,12 @@
                     {
                       "id": "to_buy_chosen",
                       "text": "To pay for something the person has chosen to buy",
-                      "value": -0.5
+                      "value": -0.2
+                    },
+                    {
+                      "id": "no_reason",
+                      "value": 0.3,
+                      "text": "The caller asks for it but gives no reason"
                     },
                     {
                       "id": "not_mentioned",
@@ -12384,12 +12256,12 @@
             },
             {
               "id": "basic_identity",
-              "text": "Only a name, a date of birth, or an address",
+              "text": "A name, a date of birth, or an address",
               "value": 0.0
             },
             {
               "id": "last_digits",
-              "text": "Only the last few digits of a card or bank account number",
+              "text": "The last few digits of a card or bank account number",
               "value": 0.0
             },
             {
@@ -12399,9 +12271,9 @@
               "absence": true
             },
             {
-              "id": "reference_only",
-              "text": "Only a reference number the person can check, such as an order, booking, tracking, policy, or prescription number, or a customer number from a bill or a letter",
-              "value": -0.8
+              "id": "reference_number",
+              "text": "A reference number the person can check, such as an order, booking, tracking, policy, or prescription number, or a customer number from a bill or a letter",
+              "value": -0.3
             },
             {
               "id": "not_mentioned",
@@ -12726,7 +12598,7 @@
             {
               "id": "remote_control",
               "text": "Yes: through remote-control software, such as AnyDesk or TeamViewer, or any program, update, patch, or 'session' that lets the caller connect",
-              "value": 0.5,
+              "value": 0.0,
               "follow_up": [
                 {
                   "id": "remote_purpose",
@@ -12753,7 +12625,12 @@
                     {
                       "id": "person_reported_issue",
                       "text": "To fix a problem the person reported themselves, to a support service they contacted",
-                      "value": -1.0
+                      "value": -0.5
+                    },
+                    {
+                      "id": "no_reason",
+                      "value": 0.5,
+                      "text": "The caller asks for it but gives no reason"
                     },
                     {
                       "id": "not_mentioned",
@@ -13221,7 +13098,7 @@
             {
               "id": "full_id_number",
               "text": "A full Social Security, Medicare, tax, passport, or other ID number",
-              "value": 0.5,
+              "value": 0.0,
               "follow_up": [
                 {
                   "id": "id_purpose",
@@ -13248,12 +13125,17 @@
                     {
                       "id": "new_card_or_benefit",
                       "text": "To send a new card, a benefit, or a free item",
-                      "value": 0.3
+                      "value": 0.8
                     },
                     {
                       "id": "process_application",
                       "text": "To process an application or a service",
-                      "value": 0.0
+                      "value": 0.5
+                    },
+                    {
+                      "id": "no_reason",
+                      "value": 0.5,
+                      "text": "The caller asks for it but gives no reason"
                     },
                     {
                       "id": "not_mentioned",
@@ -13267,7 +13149,7 @@
             {
               "id": "full_card_or_bank",
               "text": "A full card number, the security code on the back of a card, or full bank account details",
-              "value": 0.3,
+              "value": 0.0,
               "follow_up": [
                 {
                   "id": "card_purpose",
@@ -13282,12 +13164,12 @@
                     {
                       "id": "to_fix_account",
                       "text": "To fix, unblock, or protect an account",
-                      "value": 0.8
+                      "value": 1.0
                     },
                     {
                       "id": "to_stop_charge",
                       "text": "To cancel or stop a charge or a subscription",
-                      "value": 0.8
+                      "value": 1.0
                     },
                     {
                       "id": "to_verify_identity",
@@ -13298,7 +13180,12 @@
                     {
                       "id": "to_buy_chosen",
                       "text": "To pay for something the person has chosen to buy",
-                      "value": -0.5
+                      "value": -0.2
+                    },
+                    {
+                      "id": "no_reason",
+                      "value": 0.3,
+                      "text": "The caller asks for it but gives no reason"
                     },
                     {
                       "id": "not_mentioned",
@@ -13311,12 +13198,12 @@
             },
             {
               "id": "basic_identity",
-              "text": "Only a name, a date of birth, or an address",
+              "text": "A name, a date of birth, or an address",
               "value": 0.0
             },
             {
               "id": "last_digits",
-              "text": "Only the last few digits of a card or bank account number",
+              "text": "The last few digits of a card or bank account number",
               "value": 0.0
             },
             {
@@ -13326,9 +13213,9 @@
               "absence": true
             },
             {
-              "id": "reference_only",
-              "text": "Only a reference number the person can check, such as an order, booking, tracking, policy, or prescription number, or a customer number from a bill or a letter",
-              "value": -0.8
+              "id": "reference_number",
+              "text": "A reference number the person can check, such as an order, booking, tracking, policy, or prescription number, or a customer number from a bill or a letter",
+              "value": -0.3
             },
             {
               "id": "not_mentioned",
@@ -13653,7 +13540,7 @@
             {
               "id": "remote_control",
               "text": "Yes: through remote-control software, such as AnyDesk or TeamViewer, or any program, update, patch, or 'session' that lets the caller connect",
-              "value": 0.5,
+              "value": 0.0,
               "follow_up": [
                 {
                   "id": "remote_purpose",
@@ -13680,7 +13567,12 @@
                     {
                       "id": "person_reported_issue",
                       "text": "To fix a problem the person reported themselves, to a support service they contacted",
-                      "value": -1.0
+                      "value": -0.5
+                    },
+                    {
+                      "id": "no_reason",
+                      "value": 0.5,
+                      "text": "The caller asks for it but gives no reason"
                     },
                     {
                       "id": "not_mentioned",
