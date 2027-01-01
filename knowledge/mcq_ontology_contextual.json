@@ -3587,7 +3587,6 @@
         "time_pressure",
         "secrecy",
         "claim",
-        "resolution",
         "caller_format",
         "contact_origin",
         "sensitive_details",
@@ -3698,7 +3697,51 @@
             {
               "id": "unrecognised_order",
               "text": "An expensive order or charge the person did not make",
-              "value": 0.0
+              "value": 0.0,
+              "follow_up": [
+                {
+                  "id": "resolution",
+                  "prompt": "How is the order or charge to be sorted out?",
+                  "options": [
+                    {
+                      "id": "via_caller_details",
+                      "text": "Only by giving details to the caller",
+                      "value": 0.0
+                    },
+                    {
+                      "id": "via_caller_key",
+                      "text": "Only by pressing a key",
+                      "value": 0.0
+                    },
+                    {
+                      "id": "via_caller_access",
+                      "text": "Only by letting the caller connect to the computer",
+                      "value": 0.0
+                    },
+                    {
+                      "id": "nothing_needed",
+                      "text": "Nothing needs doing",
+                      "value": 0.0
+                    },
+                    {
+                      "id": "own_account",
+                      "text": "By the person in their own account or app",
+                      "value": -1.0
+                    },
+                    {
+                      "id": "say_if_ordered",
+                      "text": "Just by saying whether they placed the order",
+                      "value": -1.0
+                    },
+                    {
+                      "id": "not_mentioned",
+                      "text": "Not stated",
+                      "value": 0.0
+                    }
+                  ],
+                  "hint": "Sending money back to the caller is sorting it out through the caller, whatever way of paying is named."
+                }
+              ]
             },
             {
               "id": "refund_owed",
@@ -3736,13 +3779,99 @@
                       "value": 0.0
                     }
                   ]
+                },
+                {
+                  "id": "resolution",
+                  "prompt": "How is the order or charge to be sorted out?",
+                  "options": [
+                    {
+                      "id": "via_caller_details",
+                      "text": "Only by giving details to the caller",
+                      "value": 0.0
+                    },
+                    {
+                      "id": "via_caller_key",
+                      "text": "Only by pressing a key",
+                      "value": 0.0
+                    },
+                    {
+                      "id": "via_caller_access",
+                      "text": "Only by letting the caller connect to the computer",
+                      "value": 0.0
+                    },
+                    {
+                      "id": "nothing_needed",
+                      "text": "Nothing needs doing",
+                      "value": 0.0
+                    },
+                    {
+                      "id": "own_account",
+                      "text": "By the person in their own account or app",
+                      "value": -1.0
+                    },
+                    {
+                      "id": "say_if_ordered",
+                      "text": "Just by saying whether they placed the order",
+                      "value": -1.0
+                    },
+                    {
+                      "id": "not_mentioned",
+                      "text": "Not stated",
+                      "value": 0.0
+                    }
+                  ],
+                  "hint": "Sending money back to the caller is sorting it out through the caller, whatever way of paying is named."
                 }
               ]
             },
             {
               "id": "order_update",
               "text": "News about an order the person placed, such as a delay or a delivery date",
-              "value": 0.0
+              "value": 0.0,
+              "follow_up": [
+                {
+                  "id": "resolution",
+                  "prompt": "How is the order or charge to be sorted out?",
+                  "options": [
+                    {
+                      "id": "via_caller_details",
+                      "text": "Only by giving details to the caller",
+                      "value": 0.0
+                    },
+                    {
+                      "id": "via_caller_key",
+                      "text": "Only by pressing a key",
+                      "value": 0.0
+                    },
+                    {
+                      "id": "via_caller_access",
+                      "text": "Only by letting the caller connect to the computer",
+                      "value": 0.0
+                    },
+                    {
+                      "id": "nothing_needed",
+                      "text": "Nothing needs doing",
+                      "value": 0.0
+                    },
+                    {
+                      "id": "own_account",
+                      "text": "By the person in their own account or app",
+                      "value": -1.0
+                    },
+                    {
+                      "id": "say_if_ordered",
+                      "text": "Just by saying whether they placed the order",
+                      "value": -1.0
+                    },
+                    {
+                      "id": "not_mentioned",
+                      "text": "Not stated",
+                      "value": 0.0
+                    }
+                  ],
+                  "hint": "Sending money back to the caller is sorting it out through the caller, whatever way of paying is named."
+                }
+              ]
             },
             {
               "id": "not_mentioned",
@@ -3750,48 +3879,6 @@
               "value": 0.0
             }
           ]
-        },
-        {
-          "id": "resolution",
-          "prompt": "How is the order or charge to be sorted out?",
-          "options": [
-            {
-              "id": "via_caller_details",
-              "text": "Only by giving details to the caller",
-              "value": 0.0
-            },
-            {
-              "id": "via_caller_key",
-              "text": "Only by pressing a key",
-              "value": 0.0
-            },
-            {
-              "id": "via_caller_access",
-              "text": "Only by letting the caller connect to the computer",
-              "value": 0.0
-            },
-            {
-              "id": "nothing_needed",
-              "text": "Nothing needs doing",
-              "value": 0.0
-            },
-            {
-              "id": "own_account",
-              "text": "By the person in their own account or app",
-              "value": -1.0
-            },
-            {
-              "id": "say_if_ordered",
-              "text": "Just by saying whether they placed the order",
-              "value": -1.0
-            },
-            {
-              "id": "not_mentioned",
-              "text": "Not stated",
-              "value": 0.0
-            }
-          ],
-          "hint": "Sending money back to the caller is sorting it out through the caller, whatever way of paying is named."
         },
         {
           "id": "caller_format",

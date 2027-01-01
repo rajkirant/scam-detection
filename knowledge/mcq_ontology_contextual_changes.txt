@@ -406,3 +406,6 @@ step 14: the ID purpose says only the purpose (15 topics)
   id_purpose: 'in a call the person did not ask for' removed from two options
   id_purpose: application_by_person (-0.5) becomes process_application (0)
   sensitive_details: stale hint about codes being the first option fixed
+
+step 15: order resolution asked in context (1 change)
+  order_refund: resolution becomes a follow-up of claim=unrecognised_order, refund_owed, order_update, not of overpaid_refund
