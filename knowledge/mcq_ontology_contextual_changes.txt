@@ -384,3 +384,25 @@ step 12: one thing per question and per option (161 changes)
   other: card_purpose=to_fix_or_unblock split into to_fix_account, to_stop_charge
   other: payment_channel=crypto_or_gold split into crypto, gold
   other: payment_channel=existing_method split into method_on_file, invoice_later
+
+step 13: was the person expecting the call (15 changes)
+  bank_account: caller_rang asks expected_call first; caller_reason loses known_earlier_contact and person_knew
+  tech_support: caller_rang asks expected_call first; caller_reason loses known_earlier_contact and person_knew
+  government: caller_rang asks expected_call first; caller_reason loses known_earlier_contact and person_knew
+  delivery: caller_rang asks expected_call first; caller_reason loses known_earlier_contact and person_knew
+  order_refund: caller_rang asks expected_call first; caller_reason loses known_earlier_contact and person_knew
+  billing_subscription: caller_rang asks expected_call first; caller_reason loses known_earlier_contact and person_knew
+  utility: caller_rang asks expected_call first; caller_reason loses known_earlier_contact and person_knew
+  prize_reward: caller_rang asks expected_call first; caller_reason loses known_earlier_contact and person_knew
+  insurance_health: caller_rang asks expected_call first; caller_reason loses known_earlier_contact and person_knew
+  sales_offer: caller_rang asks expected_call first; caller_reason loses known_earlier_contact and person_knew
+  loan_debt: caller_rang asks expected_call first; caller_reason loses known_earlier_contact and person_knew
+  investment: caller_rang asks expected_call first; caller_reason loses known_earlier_contact and person_knew
+  family_personal: caller_rang asks expected_call first; caller_reason loses known_earlier_contact and person_knew
+  wrong_number: caller_rang asks expected_call first; caller_reason loses known_earlier_contact and person_knew
+  other: caller_rang asks expected_call first; caller_reason loses known_earlier_contact and person_knew
+
+step 14: the ID purpose says only the purpose (15 topics)
+  id_purpose: 'in a call the person did not ask for' removed from two options
+  id_purpose: application_by_person (-0.5) becomes process_application (0)
+  sensitive_details: stale hint about codes being the first option fixed

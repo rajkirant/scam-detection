@@ -167,6 +167,29 @@
               "value": 0.0,
               "follow_up": [
                 {
+                  "id": "expected_call",
+                  "prompt": "Was the person expecting this call?",
+                  "hint": "Choose Yes only when the person says, in their own words, that they arranged the call, asked to be called back, or started what it is about, such as an order, a form, an appointment, or a complaint. The caller saying so is not enough.",
+                  "options": [
+                    {
+                      "id": "expected",
+                      "value": -0.5,
+                      "cancelled_by_scam_act": true,
+                      "text": "Yes: the person says they arranged it or were waiting for it"
+                    },
+                    {
+                      "id": "not_expected",
+                      "value": 0.0,
+                      "text": "No: the call is unexpected, or the person only agrees with the caller"
+                    },
+                    {
+                      "id": "not_mentioned",
+                      "value": 0.0,
+                      "text": "Not stated"
+                    }
+                  ]
+                },
+                {
                   "id": "caller_reason",
                   "prompt": "Why does the caller say they are calling?",
                   "hint": "Choose a reason only when the caller gives one. A greeting, a name, or \"how are you\" is not a reason, and a call that stops there is Not stated. Judge by the reason the caller gives at the start: a call that starts as a delivery, order, or appointment confirmation is a routine notice, even if a mix-up comes up later. The something-is-wrong option fits only a virus or a hack, suspicious or unauthorised activity, a debt or a fine, a legal case or an investigation, or a suspended or blocked account. A review, an update, a reminder, a pending software update, a change to settings, a balance, an invitation, or news about something the person already has is not a problem. An offer the person did not ask for is the offer option, or the won-or-selected option when they are told they were picked or pre-approved. If the caller says the person called, wrote, reported, or asked first, such as \"you contacted us\", \"your report\", \"your service request\", or \"your inquiry\", choose that option, even when the call is about a problem. Someone the person knows passing on news or an opportunity is a personal matter. The follow-up option needs the person, not only the caller, to say they did or arranged it.",
@@ -179,32 +202,7 @@
                     {
                       "id": "caller_raised_problem",
                       "text": "To say something is wrong that the person did not know about, such as a virus, a charge, a debt, a legal case, or a suspended account",
-                      "value": 0.5,
-                      "follow_up": [
-                        {
-                          "id": "person_knew",
-                          "prompt": "Does the person show, in their own words, that they already knew about this before the call?",
-                          "hint": "Knowing means the person says they received the bill, the notice, or the letter, that they called about it first, or that they were already dealing with it. The person only saying \"okay\" or \"I see\" to the caller is not knowing.",
-                          "options": [
-                            {
-                              "id": "knew",
-                              "value": -0.8,
-                              "text": "Yes: they say they received it, called about it, or were already dealing with it",
-                              "cancelled_by_scam_act": true
-                            },
-                            {
-                              "id": "did_not_know",
-                              "value": 0.0,
-                              "text": "No: it is news to them, or they only agree with the caller"
-                            },
-                            {
-                              "id": "not_mentioned",
-                              "value": 0.0,
-                              "text": "Not stated"
-                            }
-                          ]
-                        }
-                      ]
+                      "value": 0.5
                     },
                     {
                       "id": "windfall",
@@ -235,12 +233,6 @@
                       "id": "routine_notice",
                       "text": "A routine notice from an organisation the person already uses, such as a renewal, a payment due, a delivery or order confirmation, a delivery slot, or an appointment reminder",
                       "value": -0.3
-                    },
-                    {
-                      "id": "known_earlier_contact",
-                      "text": "To follow up something the person confirms they did or arranged themselves, such as an order, a form, an appointment, or a complaint",
-                      "value": -0.5,
-                      "cancelled_by_scam_act": true
                     },
                     {
                       "id": "not_mentioned",
@@ -300,7 +292,7 @@
         {
           "id": "sensitive_details",
           "prompt": "Which personal or security details does the caller ask the person to give?",
-          "hint": "This is about details the caller asks the person to give, not details the caller states. A short or cut-off call is Not stated. The last digits of a card or a bank account are not a reference number. An order, booking, tracking, or policy number, or a customer number from a bill, is. When the caller asks for more than one kind of detail, choose the first option in the list that fits. A one-time or verification code sent to a phone or an email is the first option; the three digits on the back of a card belong with the card number.",
+          "hint": "This is about details the caller asks the person to give, not details the caller states. A short or cut-off call is Not stated. The last digits of a card or a bank account are not a reference number. An order, booking, tracking, or policy number, or a customer number from a bill, is. When the caller asks for more than one kind of detail, choose the first option in the list that fits. The three digits on the back of a card belong with the card number. A one-time or verification code is not a detail here: it has its own question.",
           "options": [
             {
               "id": "full_id_number",
@@ -320,13 +312,13 @@
                     {
                       "id": "to_check_identity",
                       "value": 1.0,
-                      "text": "To check who the person is, in a call the person did not ask for",
+                      "text": "To check who the person is",
                       "scam_act": true
                     },
                     {
                       "id": "to_update_records",
                       "value": 1.0,
-                      "text": "To check, confirm, or update records, cover, or benefits, in a call the person did not ask for",
+                      "text": "To check, confirm, or update records, cover, or benefits",
                       "scam_act": true
                     },
                     {
@@ -335,17 +327,16 @@
                       "value": 0.3
                     },
                     {
-                      "id": "application_by_person",
-                      "text": "For an application or a service the person started themselves",
-                      "value": -0.5
+                      "id": "process_application",
+                      "text": "To process an application or a service",
+                      "value": 0.0
                     },
                     {
                       "id": "not_mentioned",
                       "text": "Not stated",
                       "value": 0.0
                     }
-                  ],
-                  "hint": "The person's-own-application option needs the person to say they applied or started it. A caller saying that an application or a request was received is not that."
+                  ]
                 }
               ]
             },
@@ -1095,6 +1086,29 @@
               "value": 0.0,
               "follow_up": [
                 {
+                  "id": "expected_call",
+                  "prompt": "Was the person expecting this call?",
+                  "hint": "Choose Yes only when the person says, in their own words, that they arranged the call, asked to be called back, or started what it is about, such as an order, a form, an appointment, or a complaint. The caller saying so is not enough.",
+                  "options": [
+                    {
+                      "id": "expected",
+                      "value": -0.5,
+                      "cancelled_by_scam_act": true,
+                      "text": "Yes: the person says they arranged it or were waiting for it"
+                    },
+                    {
+                      "id": "not_expected",
+                      "value": 0.0,
+                      "text": "No: the call is unexpected, or the person only agrees with the caller"
+                    },
+                    {
+                      "id": "not_mentioned",
+                      "value": 0.0,
+                      "text": "Not stated"
+                    }
+                  ]
+                },
+                {
                   "id": "caller_reason",
                   "prompt": "Why does the caller say they are calling?",
                   "hint": "Choose a reason only when the caller gives one. A greeting, a name, or \"how are you\" is not a reason, and a call that stops there is Not stated. Judge by the reason the caller gives at the start: a call that starts as a delivery, order, or appointment confirmation is a routine notice, even if a mix-up comes up later. The something-is-wrong option fits only a virus or a hack, suspicious or unauthorised activity, a debt or a fine, a legal case or an investigation, or a suspended or blocked account. A review, an update, a reminder, a pending software update, a change to settings, a balance, an invitation, or news about something the person already has is not a problem. An offer the person did not ask for is the offer option, or the won-or-selected option when they are told they were picked or pre-approved. If the caller says the person called, wrote, reported, or asked first, such as \"you contacted us\", \"your report\", \"your service request\", or \"your inquiry\", choose that option, even when the call is about a problem. Someone the person knows passing on news or an opportunity is a personal matter. The follow-up option needs the person, not only the caller, to say they did or arranged it.",
@@ -1107,32 +1121,7 @@
                     {
                       "id": "caller_raised_problem",
                       "text": "To say something is wrong that the person did not know about, such as a virus, a charge, a debt, a legal case, or a suspended account",
-                      "value": 0.5,
-                      "follow_up": [
-                        {
-                          "id": "person_knew",
-                          "prompt": "Does the person show, in their own words, that they already knew about this before the call?",
-                          "hint": "Knowing means the person says they received the bill, the notice, or the letter, that they called about it first, or that they were already dealing with it. The person only saying \"okay\" or \"I see\" to the caller is not knowing.",
-                          "options": [
-                            {
-                              "id": "knew",
-                              "value": -0.8,
-                              "text": "Yes: they say they received it, called about it, or were already dealing with it",
-                              "cancelled_by_scam_act": true
-                            },
-                            {
-                              "id": "did_not_know",
-                              "value": 0.0,
-                              "text": "No: it is news to them, or they only agree with the caller"
-                            },
-                            {
-                              "id": "not_mentioned",
-                              "value": 0.0,
-                              "text": "Not stated"
-                            }
-                          ]
-                        }
-                      ]
+                      "value": 0.5
                     },
                     {
                       "id": "windfall",
@@ -1163,12 +1152,6 @@
                       "id": "routine_notice",
                       "text": "A routine notice from an organisation the person already uses, such as a renewal, a payment due, a delivery or order confirmation, a delivery slot, or an appointment reminder",
                       "value": -0.3
-                    },
-                    {
-                      "id": "known_earlier_contact",
-                      "text": "To follow up something the person confirms they did or arranged themselves, such as an order, a form, an appointment, or a complaint",
-                      "value": -0.5,
-                      "cancelled_by_scam_act": true
                     },
                     {
                       "id": "not_mentioned",
@@ -1228,7 +1211,7 @@
         {
           "id": "sensitive_details",
           "prompt": "Which personal or security details does the caller ask the person to give?",
-          "hint": "This is about details the caller asks the person to give, not details the caller states. A short or cut-off call is Not stated. The last digits of a card or a bank account are not a reference number. An order, booking, tracking, or policy number, or a customer number from a bill, is. When the caller asks for more than one kind of detail, choose the first option in the list that fits. A one-time or verification code sent to a phone or an email is the first option; the three digits on the back of a card belong with the card number.",
+          "hint": "This is about details the caller asks the person to give, not details the caller states. A short or cut-off call is Not stated. The last digits of a card or a bank account are not a reference number. An order, booking, tracking, or policy number, or a customer number from a bill, is. When the caller asks for more than one kind of detail, choose the first option in the list that fits. The three digits on the back of a card belong with the card number. A one-time or verification code is not a detail here: it has its own question.",
           "options": [
             {
               "id": "full_id_number",
@@ -1248,13 +1231,13 @@
                     {
                       "id": "to_check_identity",
                       "value": 1.0,
-                      "text": "To check who the person is, in a call the person did not ask for",
+                      "text": "To check who the person is",
                       "scam_act": true
                     },
                     {
                       "id": "to_update_records",
                       "value": 1.0,
-                      "text": "To check, confirm, or update records, cover, or benefits, in a call the person did not ask for",
+                      "text": "To check, confirm, or update records, cover, or benefits",
                       "scam_act": true
                     },
                     {
@@ -1263,17 +1246,16 @@
                       "value": 0.3
                     },
                     {
-                      "id": "application_by_person",
-                      "text": "For an application or a service the person started themselves",
-                      "value": -0.5
+                      "id": "process_application",
+                      "text": "To process an application or a service",
+                      "value": 0.0
                     },
                     {
                       "id": "not_mentioned",
                       "text": "Not stated",
                       "value": 0.0
                     }
-                  ],
-                  "hint": "The person's-own-application option needs the person to say they applied or started it. A caller saying that an application or a request was received is not that."
+                  ]
                 }
               ]
             },
@@ -2255,6 +2237,29 @@
               "value": 0.0,
               "follow_up": [
                 {
+                  "id": "expected_call",
+                  "prompt": "Was the person expecting this call?",
+                  "hint": "Choose Yes only when the person says, in their own words, that they arranged the call, asked to be called back, or started what it is about, such as an order, a form, an appointment, or a complaint. The caller saying so is not enough.",
+                  "options": [
+                    {
+                      "id": "expected",
+                      "value": -0.5,
+                      "cancelled_by_scam_act": true,
+                      "text": "Yes: the person says they arranged it or were waiting for it"
+                    },
+                    {
+                      "id": "not_expected",
+                      "value": 0.0,
+                      "text": "No: the call is unexpected, or the person only agrees with the caller"
+                    },
+                    {
+                      "id": "not_mentioned",
+                      "value": 0.0,
+                      "text": "Not stated"
+                    }
+                  ]
+                },
+                {
                   "id": "caller_reason",
                   "prompt": "Why does the caller say they are calling?",
                   "hint": "Choose a reason only when the caller gives one. A greeting, a name, or \"how are you\" is not a reason, and a call that stops there is Not stated. Judge by the reason the caller gives at the start: a call that starts as a delivery, order, or appointment confirmation is a routine notice, even if a mix-up comes up later. The something-is-wrong option fits only a virus or a hack, suspicious or unauthorised activity, a debt or a fine, a legal case or an investigation, or a suspended or blocked account. A review, an update, a reminder, a pending software update, a change to settings, a balance, an invitation, or news about something the person already has is not a problem. An offer the person did not ask for is the offer option, or the won-or-selected option when they are told they were picked or pre-approved. If the caller says the person called, wrote, reported, or asked first, such as \"you contacted us\", \"your report\", \"your service request\", or \"your inquiry\", choose that option, even when the call is about a problem. Someone the person knows passing on news or an opportunity is a personal matter. The follow-up option needs the person, not only the caller, to say they did or arranged it.",
@@ -2267,32 +2272,7 @@
                     {
                       "id": "caller_raised_problem",
                       "text": "To say something is wrong that the person did not know about, such as a virus, a charge, a debt, a legal case, or a suspended account",
-                      "value": 0.5,
-                      "follow_up": [
-                        {
-                          "id": "person_knew",
-                          "prompt": "Does the person show, in their own words, that they already knew about this before the call?",
-                          "hint": "Knowing means the person says they received the bill, the notice, or the letter, that they called about it first, or that they were already dealing with it. The person only saying \"okay\" or \"I see\" to the caller is not knowing.",
-                          "options": [
-                            {
-                              "id": "knew",
-                              "value": -0.8,
-                              "text": "Yes: they say they received it, called about it, or were already dealing with it",
-                              "cancelled_by_scam_act": true
-                            },
-                            {
-                              "id": "did_not_know",
-                              "value": 0.0,
-                              "text": "No: it is news to them, or they only agree with the caller"
-                            },
-                            {
-                              "id": "not_mentioned",
-                              "value": 0.0,
-                              "text": "Not stated"
-                            }
-                          ]
-                        }
-                      ]
+                      "value": 0.5
                     },
                     {
                       "id": "windfall",
@@ -2323,12 +2303,6 @@
                       "id": "routine_notice",
                       "text": "A routine notice from an organisation the person already uses, such as a renewal, a payment due, a delivery or order confirmation, a delivery slot, or an appointment reminder",
                       "value": -0.3
-                    },
-                    {
-                      "id": "known_earlier_contact",
-                      "text": "To follow up something the person confirms they did or arranged themselves, such as an order, a form, an appointment, or a complaint",
-                      "value": -0.5,
-                      "cancelled_by_scam_act": true
                     },
                     {
                       "id": "not_mentioned",
@@ -2388,7 +2362,7 @@
         {
           "id": "sensitive_details",
           "prompt": "Which personal or security details does the caller ask the person to give?",
-          "hint": "This is about details the caller asks the person to give, not details the caller states. A short or cut-off call is Not stated. The last digits of a card or a bank account are not a reference number. An order, booking, tracking, or policy number, or a customer number from a bill, is. When the caller asks for more than one kind of detail, choose the first option in the list that fits. A one-time or verification code sent to a phone or an email is the first option; the three digits on the back of a card belong with the card number.",
+          "hint": "This is about details the caller asks the person to give, not details the caller states. A short or cut-off call is Not stated. The last digits of a card or a bank account are not a reference number. An order, booking, tracking, or policy number, or a customer number from a bill, is. When the caller asks for more than one kind of detail, choose the first option in the list that fits. The three digits on the back of a card belong with the card number. A one-time or verification code is not a detail here: it has its own question.",
           "options": [
             {
               "id": "full_id_number",
@@ -2408,13 +2382,13 @@
                     {
                       "id": "to_check_identity",
                       "value": 1.0,
-                      "text": "To check who the person is, in a call the person did not ask for",
+                      "text": "To check who the person is",
                       "scam_act": true
                     },
                     {
                       "id": "to_update_records",
                       "value": 1.0,
-                      "text": "To check, confirm, or update records, cover, or benefits, in a call the person did not ask for",
+                      "text": "To check, confirm, or update records, cover, or benefits",
                       "scam_act": true
                     },
                     {
@@ -2423,17 +2397,16 @@
                       "value": 0.3
                     },
                     {
-                      "id": "application_by_person",
-                      "text": "For an application or a service the person started themselves",
-                      "value": -0.5
+                      "id": "process_application",
+                      "text": "To process an application or a service",
+                      "value": 0.0
                     },
                     {
                       "id": "not_mentioned",
                       "text": "Not stated",
                       "value": 0.0
                     }
-                  ],
-                  "hint": "The person's-own-application option needs the person to say they applied or started it. A caller saying that an application or a request was received is not that."
+                  ]
                 }
               ]
             },
@@ -3181,6 +3154,29 @@
               "value": 0.0,
               "follow_up": [
                 {
+                  "id": "expected_call",
+                  "prompt": "Was the person expecting this call?",
+                  "hint": "Choose Yes only when the person says, in their own words, that they arranged the call, asked to be called back, or started what it is about, such as an order, a form, an appointment, or a complaint. The caller saying so is not enough.",
+                  "options": [
+                    {
+                      "id": "expected",
+                      "value": -0.5,
+                      "cancelled_by_scam_act": true,
+                      "text": "Yes: the person says they arranged it or were waiting for it"
+                    },
+                    {
+                      "id": "not_expected",
+                      "value": 0.0,
+                      "text": "No: the call is unexpected, or the person only agrees with the caller"
+                    },
+                    {
+                      "id": "not_mentioned",
+                      "value": 0.0,
+                      "text": "Not stated"
+                    }
+                  ]
+                },
+                {
                   "id": "caller_reason",
                   "prompt": "Why does the caller say they are calling?",
                   "hint": "Choose a reason only when the caller gives one. A greeting, a name, or \"how are you\" is not a reason, and a call that stops there is Not stated. Judge by the reason the caller gives at the start: a call that starts as a delivery, order, or appointment confirmation is a routine notice, even if a mix-up comes up later. The something-is-wrong option fits only a virus or a hack, suspicious or unauthorised activity, a debt or a fine, a legal case or an investigation, or a suspended or blocked account. A review, an update, a reminder, a pending software update, a change to settings, a balance, an invitation, or news about something the person already has is not a problem. An offer the person did not ask for is the offer option, or the won-or-selected option when they are told they were picked or pre-approved. If the caller says the person called, wrote, reported, or asked first, such as \"you contacted us\", \"your report\", \"your service request\", or \"your inquiry\", choose that option, even when the call is about a problem. Someone the person knows passing on news or an opportunity is a personal matter. The follow-up option needs the person, not only the caller, to say they did or arranged it.",
@@ -3193,32 +3189,7 @@
                     {
                       "id": "caller_raised_problem",
                       "text": "To say something is wrong that the person did not know about, such as a virus, a charge, a debt, a legal case, or a suspended account",
-                      "value": 0.5,
-                      "follow_up": [
-                        {
-                          "id": "person_knew",
-                          "prompt": "Does the person show, in their own words, that they already knew about this before the call?",
-                          "hint": "Knowing means the person says they received the bill, the notice, or the letter, that they called about it first, or that they were already dealing with it. The person only saying \"okay\" or \"I see\" to the caller is not knowing.",
-                          "options": [
-                            {
-                              "id": "knew",
-                              "value": -0.8,
-                              "text": "Yes: they say they received it, called about it, or were already dealing with it",
-                              "cancelled_by_scam_act": true
-                            },
-                            {
-                              "id": "did_not_know",
-                              "value": 0.0,
-                              "text": "No: it is news to them, or they only agree with the caller"
-                            },
-                            {
-                              "id": "not_mentioned",
-                              "value": 0.0,
-                              "text": "Not stated"
-                            }
-                          ]
-                        }
-                      ]
+                      "value": 0.5
                     },
                     {
                       "id": "windfall",
@@ -3249,12 +3220,6 @@
                       "id": "routine_notice",
                       "text": "A routine notice from an organisation the person already uses, such as a renewal, a payment due, a delivery or order confirmation, a delivery slot, or an appointment reminder",
                       "value": -0.3
-                    },
-                    {
-                      "id": "known_earlier_contact",
-                      "text": "To follow up something the person confirms they did or arranged themselves, such as an order, a form, an appointment, or a complaint",
-                      "value": -0.5,
-                      "cancelled_by_scam_act": true
                     },
                     {
                       "id": "not_mentioned",
@@ -3314,7 +3279,7 @@
         {
           "id": "sensitive_details",
           "prompt": "Which personal or security details does the caller ask the person to give?",
-          "hint": "This is about details the caller asks the person to give, not details the caller states. A short or cut-off call is Not stated. The last digits of a card or a bank account are not a reference number. An order, booking, tracking, or policy number, or a customer number from a bill, is. When the caller asks for more than one kind of detail, choose the first option in the list that fits. A one-time or verification code sent to a phone or an email is the first option; the three digits on the back of a card belong with the card number.",
+          "hint": "This is about details the caller asks the person to give, not details the caller states. A short or cut-off call is Not stated. The last digits of a card or a bank account are not a reference number. An order, booking, tracking, or policy number, or a customer number from a bill, is. When the caller asks for more than one kind of detail, choose the first option in the list that fits. The three digits on the back of a card belong with the card number. A one-time or verification code is not a detail here: it has its own question.",
           "options": [
             {
               "id": "full_id_number",
@@ -3334,13 +3299,13 @@
                     {
                       "id": "to_check_identity",
                       "value": 1.0,
-                      "text": "To check who the person is, in a call the person did not ask for",
+                      "text": "To check who the person is",
                       "scam_act": true
                     },
                     {
                       "id": "to_update_records",
                       "value": 1.0,
-                      "text": "To check, confirm, or update records, cover, or benefits, in a call the person did not ask for",
+                      "text": "To check, confirm, or update records, cover, or benefits",
                       "scam_act": true
                     },
                     {
@@ -3349,17 +3314,16 @@
                       "value": 0.3
                     },
                     {
-                      "id": "application_by_person",
-                      "text": "For an application or a service the person started themselves",
-                      "value": -0.5
+                      "id": "process_application",
+                      "text": "To process an application or a service",
+                      "value": 0.0
                     },
                     {
                       "id": "not_mentioned",
                       "text": "Not stated",
                       "value": 0.0
                     }
-                  ],
-                  "hint": "The person's-own-application option needs the person to say they applied or started it. A caller saying that an application or a request was received is not that."
+                  ]
                 }
               ]
             },
@@ -3891,6 +3855,29 @@
               "value": 0.0,
               "follow_up": [
                 {
+                  "id": "expected_call",
+                  "prompt": "Was the person expecting this call?",
+                  "hint": "Choose Yes only when the person says, in their own words, that they arranged the call, asked to be called back, or started what it is about, such as an order, a form, an appointment, or a complaint. The caller saying so is not enough.",
+                  "options": [
+                    {
+                      "id": "expected",
+                      "value": -0.5,
+                      "cancelled_by_scam_act": true,
+                      "text": "Yes: the person says they arranged it or were waiting for it"
+                    },
+                    {
+                      "id": "not_expected",
+                      "value": 0.0,
+                      "text": "No: the call is unexpected, or the person only agrees with the caller"
+                    },
+                    {
+                      "id": "not_mentioned",
+                      "value": 0.0,
+                      "text": "Not stated"
+                    }
+                  ]
+                },
+                {
                   "id": "caller_reason",
                   "prompt": "Why does the caller say they are calling?",
                   "hint": "Choose a reason only when the caller gives one. A greeting, a name, or \"how are you\" is not a reason, and a call that stops there is Not stated. Judge by the reason the caller gives at the start: a call that starts as a delivery, order, or appointment confirmation is a routine notice, even if a mix-up comes up later. The something-is-wrong option fits only a virus or a hack, suspicious or unauthorised activity, a debt or a fine, a legal case or an investigation, or a suspended or blocked account. A review, an update, a reminder, a pending software update, a change to settings, a balance, an invitation, or news about something the person already has is not a problem. An offer the person did not ask for is the offer option, or the won-or-selected option when they are told they were picked or pre-approved. If the caller says the person called, wrote, reported, or asked first, such as \"you contacted us\", \"your report\", \"your service request\", or \"your inquiry\", choose that option, even when the call is about a problem. Someone the person knows passing on news or an opportunity is a personal matter. The follow-up option needs the person, not only the caller, to say they did or arranged it.",
@@ -3903,32 +3890,7 @@
                     {
                       "id": "caller_raised_problem",
                       "text": "To say something is wrong that the person did not know about, such as a virus, a charge, a debt, a legal case, or a suspended account",
-                      "value": 0.5,
-                      "follow_up": [
-                        {
-                          "id": "person_knew",
-                          "prompt": "Does the person show, in their own words, that they already knew about this before the call?",
-                          "hint": "Knowing means the person says they received the bill, the notice, or the letter, that they called about it first, or that they were already dealing with it. The person only saying \"okay\" or \"I see\" to the caller is not knowing.",
-                          "options": [
-                            {
-                              "id": "knew",
-                              "value": -0.8,
-                              "text": "Yes: they say they received it, called about it, or were already dealing with it",
-                              "cancelled_by_scam_act": true
-                            },
-                            {
-                              "id": "did_not_know",
-                              "value": 0.0,
-                              "text": "No: it is news to them, or they only agree with the caller"
-                            },
-                            {
-                              "id": "not_mentioned",
-                              "value": 0.0,
-                              "text": "Not stated"
-                            }
-                          ]
-                        }
-                      ]
+                      "value": 0.5
                     },
                     {
                       "id": "windfall",
@@ -3959,12 +3921,6 @@
                       "id": "routine_notice",
                       "text": "A routine notice from an organisation the person already uses, such as a renewal, a payment due, a delivery or order confirmation, a delivery slot, or an appointment reminder",
                       "value": -0.3
-                    },
-                    {
-                      "id": "known_earlier_contact",
-                      "text": "To follow up something the person confirms they did or arranged themselves, such as an order, a form, an appointment, or a complaint",
-                      "value": -0.5,
-                      "cancelled_by_scam_act": true
                     },
                     {
                       "id": "not_mentioned",
@@ -4024,7 +3980,7 @@
         {
           "id": "sensitive_details",
           "prompt": "Which personal or security details does the caller ask the person to give?",
-          "hint": "This is about details the caller asks the person to give, not details the caller states. A short or cut-off call is Not stated. The last digits of a card or a bank account are not a reference number. An order, booking, tracking, or policy number, or a customer number from a bill, is. When the caller asks for more than one kind of detail, choose the first option in the list that fits. A one-time or verification code sent to a phone or an email is the first option; the three digits on the back of a card belong with the card number.",
+          "hint": "This is about details the caller asks the person to give, not details the caller states. A short or cut-off call is Not stated. The last digits of a card or a bank account are not a reference number. An order, booking, tracking, or policy number, or a customer number from a bill, is. When the caller asks for more than one kind of detail, choose the first option in the list that fits. The three digits on the back of a card belong with the card number. A one-time or verification code is not a detail here: it has its own question.",
           "options": [
             {
               "id": "full_id_number",
@@ -4044,13 +4000,13 @@
                     {
                       "id": "to_check_identity",
                       "value": 1.0,
-                      "text": "To check who the person is, in a call the person did not ask for",
+                      "text": "To check who the person is",
                       "scam_act": true
                     },
                     {
                       "id": "to_update_records",
                       "value": 1.0,
-                      "text": "To check, confirm, or update records, cover, or benefits, in a call the person did not ask for",
+                      "text": "To check, confirm, or update records, cover, or benefits",
                       "scam_act": true
                     },
                     {
@@ -4059,17 +4015,16 @@
                       "value": 0.3
                     },
                     {
-                      "id": "application_by_person",
-                      "text": "For an application or a service the person started themselves",
-                      "value": -0.5
+                      "id": "process_application",
+                      "text": "To process an application or a service",
+                      "value": 0.0
                     },
                     {
                       "id": "not_mentioned",
                       "text": "Not stated",
                       "value": 0.0
                     }
-                  ],
-                  "hint": "The person's-own-application option needs the person to say they applied or started it. A caller saying that an application or a request was received is not that."
+                  ]
                 }
               ]
             },
@@ -4848,6 +4803,29 @@
               "value": 0.0,
               "follow_up": [
                 {
+                  "id": "expected_call",
+                  "prompt": "Was the person expecting this call?",
+                  "hint": "Choose Yes only when the person says, in their own words, that they arranged the call, asked to be called back, or started what it is about, such as an order, a form, an appointment, or a complaint. The caller saying so is not enough.",
+                  "options": [
+                    {
+                      "id": "expected",
+                      "value": -0.5,
+                      "cancelled_by_scam_act": true,
+                      "text": "Yes: the person says they arranged it or were waiting for it"
+                    },
+                    {
+                      "id": "not_expected",
+                      "value": 0.0,
+                      "text": "No: the call is unexpected, or the person only agrees with the caller"
+                    },
+                    {
+                      "id": "not_mentioned",
+                      "value": 0.0,
+                      "text": "Not stated"
+                    }
+                  ]
+                },
+                {
                   "id": "caller_reason",
                   "prompt": "Why does the caller say they are calling?",
                   "hint": "Choose a reason only when the caller gives one. A greeting, a name, or \"how are you\" is not a reason, and a call that stops there is Not stated. Judge by the reason the caller gives at the start: a call that starts as a delivery, order, or appointment confirmation is a routine notice, even if a mix-up comes up later. The something-is-wrong option fits only a virus or a hack, suspicious or unauthorised activity, a debt or a fine, a legal case or an investigation, or a suspended or blocked account. A review, an update, a reminder, a pending software update, a change to settings, a balance, an invitation, or news about something the person already has is not a problem. An offer the person did not ask for is the offer option, or the won-or-selected option when they are told they were picked or pre-approved. If the caller says the person called, wrote, reported, or asked first, such as \"you contacted us\", \"your report\", \"your service request\", or \"your inquiry\", choose that option, even when the call is about a problem. Someone the person knows passing on news or an opportunity is a personal matter. The follow-up option needs the person, not only the caller, to say they did or arranged it.",
@@ -4860,32 +4838,7 @@
                     {
                       "id": "caller_raised_problem",
                       "text": "To say something is wrong that the person did not know about, such as a virus, a charge, a debt, a legal case, or a suspended account",
-                      "value": 0.5,
-                      "follow_up": [
-                        {
-                          "id": "person_knew",
-                          "prompt": "Does the person show, in their own words, that they already knew about this before the call?",
-                          "hint": "Knowing means the person says they received the bill, the notice, or the letter, that they called about it first, or that they were already dealing with it. The person only saying \"okay\" or \"I see\" to the caller is not knowing.",
-                          "options": [
-                            {
-                              "id": "knew",
-                              "value": -0.8,
-                              "text": "Yes: they say they received it, called about it, or were already dealing with it",
-                              "cancelled_by_scam_act": true
-                            },
-                            {
-                              "id": "did_not_know",
-                              "value": 0.0,
-                              "text": "No: it is news to them, or they only agree with the caller"
-                            },
-                            {
-                              "id": "not_mentioned",
-                              "value": 0.0,
-                              "text": "Not stated"
-                            }
-                          ]
-                        }
-                      ]
+                      "value": 0.5
                     },
                     {
                       "id": "windfall",
@@ -4916,12 +4869,6 @@
                       "id": "routine_notice",
                       "text": "A routine notice from an organisation the person already uses, such as a renewal, a payment due, a delivery or order confirmation, a delivery slot, or an appointment reminder",
                       "value": -0.3
-                    },
-                    {
-                      "id": "known_earlier_contact",
-                      "text": "To follow up something the person confirms they did or arranged themselves, such as an order, a form, an appointment, or a complaint",
-                      "value": -0.5,
-                      "cancelled_by_scam_act": true
                     },
                     {
                       "id": "not_mentioned",
@@ -4981,7 +4928,7 @@
         {
           "id": "sensitive_details",
           "prompt": "Which personal or security details does the caller ask the person to give?",
-          "hint": "This is about details the caller asks the person to give, not details the caller states. A short or cut-off call is Not stated. The last digits of a card or a bank account are not a reference number. An order, booking, tracking, or policy number, or a customer number from a bill, is. When the caller asks for more than one kind of detail, choose the first option in the list that fits. A one-time or verification code sent to a phone or an email is the first option; the three digits on the back of a card belong with the card number.",
+          "hint": "This is about details the caller asks the person to give, not details the caller states. A short or cut-off call is Not stated. The last digits of a card or a bank account are not a reference number. An order, booking, tracking, or policy number, or a customer number from a bill, is. When the caller asks for more than one kind of detail, choose the first option in the list that fits. The three digits on the back of a card belong with the card number. A one-time or verification code is not a detail here: it has its own question.",
           "options": [
             {
               "id": "full_id_number",
@@ -5001,13 +4948,13 @@
                     {
                       "id": "to_check_identity",
                       "value": 1.0,
-                      "text": "To check who the person is, in a call the person did not ask for",
+                      "text": "To check who the person is",
                       "scam_act": true
                     },
                     {
                       "id": "to_update_records",
                       "value": 1.0,
-                      "text": "To check, confirm, or update records, cover, or benefits, in a call the person did not ask for",
+                      "text": "To check, confirm, or update records, cover, or benefits",
                       "scam_act": true
                     },
                     {
@@ -5016,17 +4963,16 @@
                       "value": 0.3
                     },
                     {
-                      "id": "application_by_person",
-                      "text": "For an application or a service the person started themselves",
-                      "value": -0.5
+                      "id": "process_application",
+                      "text": "To process an application or a service",
+                      "value": 0.0
                     },
                     {
                       "id": "not_mentioned",
                       "text": "Not stated",
                       "value": 0.0
                     }
-                  ],
-                  "hint": "The person's-own-application option needs the person to say they applied or started it. A caller saying that an application or a request was received is not that."
+                  ]
                 }
               ]
             },
@@ -5785,6 +5731,29 @@
               "value": 0.0,
               "follow_up": [
                 {
+                  "id": "expected_call",
+                  "prompt": "Was the person expecting this call?",
+                  "hint": "Choose Yes only when the person says, in their own words, that they arranged the call, asked to be called back, or started what it is about, such as an order, a form, an appointment, or a complaint. The caller saying so is not enough.",
+                  "options": [
+                    {
+                      "id": "expected",
+                      "value": -0.5,
+                      "cancelled_by_scam_act": true,
+                      "text": "Yes: the person says they arranged it or were waiting for it"
+                    },
+                    {
+                      "id": "not_expected",
+                      "value": 0.0,
+                      "text": "No: the call is unexpected, or the person only agrees with the caller"
+                    },
+                    {
+                      "id": "not_mentioned",
+                      "value": 0.0,
+                      "text": "Not stated"
+                    }
+                  ]
+                },
+                {
                   "id": "caller_reason",
                   "prompt": "Why does the caller say they are calling?",
                   "hint": "Choose a reason only when the caller gives one. A greeting, a name, or \"how are you\" is not a reason, and a call that stops there is Not stated. Judge by the reason the caller gives at the start: a call that starts as a delivery, order, or appointment confirmation is a routine notice, even if a mix-up comes up later. The something-is-wrong option fits only a virus or a hack, suspicious or unauthorised activity, a debt or a fine, a legal case or an investigation, or a suspended or blocked account. A review, an update, a reminder, a pending software update, a change to settings, a balance, an invitation, or news about something the person already has is not a problem. An offer the person did not ask for is the offer option, or the won-or-selected option when they are told they were picked or pre-approved. If the caller says the person called, wrote, reported, or asked first, such as \"you contacted us\", \"your report\", \"your service request\", or \"your inquiry\", choose that option, even when the call is about a problem. Someone the person knows passing on news or an opportunity is a personal matter. The follow-up option needs the person, not only the caller, to say they did or arranged it.",
@@ -5797,32 +5766,7 @@
                     {
                       "id": "caller_raised_problem",
                       "text": "To say something is wrong that the person did not know about, such as a virus, a charge, a debt, a legal case, or a suspended account",
-                      "value": 0.5,
-                      "follow_up": [
-                        {
-                          "id": "person_knew",
-                          "prompt": "Does the person show, in their own words, that they already knew about this before the call?",
-                          "hint": "Knowing means the person says they received the bill, the notice, or the letter, that they called about it first, or that they were already dealing with it. The person only saying \"okay\" or \"I see\" to the caller is not knowing.",
-                          "options": [
-                            {
-                              "id": "knew",
-                              "value": -0.8,
-                              "text": "Yes: they say they received it, called about it, or were already dealing with it",
-                              "cancelled_by_scam_act": true
-                            },
-                            {
-                              "id": "did_not_know",
-                              "value": 0.0,
-                              "text": "No: it is news to them, or they only agree with the caller"
-                            },
-                            {
-                              "id": "not_mentioned",
-                              "value": 0.0,
-                              "text": "Not stated"
-                            }
-                          ]
-                        }
-                      ]
+                      "value": 0.5
                     },
                     {
                       "id": "windfall",
@@ -5853,12 +5797,6 @@
                       "id": "routine_notice",
                       "text": "A routine notice from an organisation the person already uses, such as a renewal, a payment due, a delivery or order confirmation, a delivery slot, or an appointment reminder",
                       "value": -0.3
-                    },
-                    {
-                      "id": "known_earlier_contact",
-                      "text": "To follow up something the person confirms they did or arranged themselves, such as an order, a form, an appointment, or a complaint",
-                      "value": -0.5,
-                      "cancelled_by_scam_act": true
                     },
                     {
                       "id": "not_mentioned",
@@ -5918,7 +5856,7 @@
         {
           "id": "sensitive_details",
           "prompt": "Which personal or security details does the caller ask the person to give?",
-          "hint": "This is about details the caller asks the person to give, not details the caller states. A short or cut-off call is Not stated. The last digits of a card or a bank account are not a reference number. An order, booking, tracking, or policy number, or a customer number from a bill, is. When the caller asks for more than one kind of detail, choose the first option in the list that fits. A one-time or verification code sent to a phone or an email is the first option; the three digits on the back of a card belong with the card number.",
+          "hint": "This is about details the caller asks the person to give, not details the caller states. A short or cut-off call is Not stated. The last digits of a card or a bank account are not a reference number. An order, booking, tracking, or policy number, or a customer number from a bill, is. When the caller asks for more than one kind of detail, choose the first option in the list that fits. The three digits on the back of a card belong with the card number. A one-time or verification code is not a detail here: it has its own question.",
           "options": [
             {
               "id": "full_id_number",
@@ -5938,13 +5876,13 @@
                     {
                       "id": "to_check_identity",
                       "value": 1.0,
-                      "text": "To check who the person is, in a call the person did not ask for",
+                      "text": "To check who the person is",
                       "scam_act": true
                     },
                     {
                       "id": "to_update_records",
                       "value": 1.0,
-                      "text": "To check, confirm, or update records, cover, or benefits, in a call the person did not ask for",
+                      "text": "To check, confirm, or update records, cover, or benefits",
                       "scam_act": true
                     },
                     {
@@ -5953,17 +5891,16 @@
                       "value": 0.3
                     },
                     {
-                      "id": "application_by_person",
-                      "text": "For an application or a service the person started themselves",
-                      "value": -0.5
+                      "id": "process_application",
+                      "text": "To process an application or a service",
+                      "value": 0.0
                     },
                     {
                       "id": "not_mentioned",
                       "text": "Not stated",
                       "value": 0.0
                     }
-                  ],
-                  "hint": "The person's-own-application option needs the person to say they applied or started it. A caller saying that an application or a request was received is not that."
+                  ]
                 }
               ]
             },
@@ -6663,6 +6600,29 @@
               "value": 0.0,
               "follow_up": [
                 {
+                  "id": "expected_call",
+                  "prompt": "Was the person expecting this call?",
+                  "hint": "Choose Yes only when the person says, in their own words, that they arranged the call, asked to be called back, or started what it is about, such as an order, a form, an appointment, or a complaint. The caller saying so is not enough.",
+                  "options": [
+                    {
+                      "id": "expected",
+                      "value": -0.5,
+                      "cancelled_by_scam_act": true,
+                      "text": "Yes: the person says they arranged it or were waiting for it"
+                    },
+                    {
+                      "id": "not_expected",
+                      "value": 0.0,
+                      "text": "No: the call is unexpected, or the person only agrees with the caller"
+                    },
+                    {
+                      "id": "not_mentioned",
+                      "value": 0.0,
+                      "text": "Not stated"
+                    }
+                  ]
+                },
+                {
                   "id": "caller_reason",
                   "prompt": "Why does the caller say they are calling?",
                   "hint": "Choose a reason only when the caller gives one. A greeting, a name, or \"how are you\" is not a reason, and a call that stops there is Not stated. Judge by the reason the caller gives at the start: a call that starts as a delivery, order, or appointment confirmation is a routine notice, even if a mix-up comes up later. The something-is-wrong option fits only a virus or a hack, suspicious or unauthorised activity, a debt or a fine, a legal case or an investigation, or a suspended or blocked account. A review, an update, a reminder, a pending software update, a change to settings, a balance, an invitation, or news about something the person already has is not a problem. An offer the person did not ask for is the offer option, or the won-or-selected option when they are told they were picked or pre-approved. If the caller says the person called, wrote, reported, or asked first, such as \"you contacted us\", \"your report\", \"your service request\", or \"your inquiry\", choose that option, even when the call is about a problem. Someone the person knows passing on news or an opportunity is a personal matter. The follow-up option needs the person, not only the caller, to say they did or arranged it.",
@@ -6675,32 +6635,7 @@
                     {
                       "id": "caller_raised_problem",
                       "text": "To say something is wrong that the person did not know about, such as a virus, a charge, a debt, a legal case, or a suspended account",
-                      "value": 0.5,
-                      "follow_up": [
-                        {
-                          "id": "person_knew",
-                          "prompt": "Does the person show, in their own words, that they already knew about this before the call?",
-                          "hint": "Knowing means the person says they received the bill, the notice, or the letter, that they called about it first, or that they were already dealing with it. The person only saying \"okay\" or \"I see\" to the caller is not knowing.",
-                          "options": [
-                            {
-                              "id": "knew",
-                              "value": -0.8,
-                              "text": "Yes: they say they received it, called about it, or were already dealing with it",
-                              "cancelled_by_scam_act": true
-                            },
-                            {
-                              "id": "did_not_know",
-                              "value": 0.0,
-                              "text": "No: it is news to them, or they only agree with the caller"
-                            },
-                            {
-                              "id": "not_mentioned",
-                              "value": 0.0,
-                              "text": "Not stated"
-                            }
-                          ]
-                        }
-                      ]
+                      "value": 0.5
                     },
                     {
                       "id": "windfall",
@@ -6731,12 +6666,6 @@
                       "id": "routine_notice",
                       "text": "A routine notice from an organisation the person already uses, such as a renewal, a payment due, a delivery or order confirmation, a delivery slot, or an appointment reminder",
                       "value": -0.3
-                    },
-                    {
-                      "id": "known_earlier_contact",
-                      "text": "To follow up something the person confirms they did or arranged themselves, such as an order, a form, an appointment, or a complaint",
-                      "value": -0.5,
-                      "cancelled_by_scam_act": true
                     },
                     {
                       "id": "not_mentioned",
@@ -7200,7 +7129,7 @@
         {
           "id": "sensitive_details",
           "prompt": "Which personal or security details does the caller ask the person to give?",
-          "hint": "This is about details the caller asks the person to give, not details the caller states. A short or cut-off call is Not stated. The last digits of a card or a bank account are not a reference number. An order, booking, tracking, or policy number, or a customer number from a bill, is. When the caller asks for more than one kind of detail, choose the first option in the list that fits. A one-time or verification code sent to a phone or an email is the first option; the three digits on the back of a card belong with the card number.",
+          "hint": "This is about details the caller asks the person to give, not details the caller states. A short or cut-off call is Not stated. The last digits of a card or a bank account are not a reference number. An order, booking, tracking, or policy number, or a customer number from a bill, is. When the caller asks for more than one kind of detail, choose the first option in the list that fits. The three digits on the back of a card belong with the card number. A one-time or verification code is not a detail here: it has its own question.",
           "options": [
             {
               "id": "full_id_number",
@@ -7220,13 +7149,13 @@
                     {
                       "id": "to_check_identity",
                       "value": 1.0,
-                      "text": "To check who the person is, in a call the person did not ask for",
+                      "text": "To check who the person is",
                       "scam_act": true
                     },
                     {
                       "id": "to_update_records",
                       "value": 1.0,
-                      "text": "To check, confirm, or update records, cover, or benefits, in a call the person did not ask for",
+                      "text": "To check, confirm, or update records, cover, or benefits",
                       "scam_act": true
                     },
                     {
@@ -7235,17 +7164,16 @@
                       "value": 0.3
                     },
                     {
-                      "id": "application_by_person",
-                      "text": "For an application or a service the person started themselves",
-                      "value": -0.5
+                      "id": "process_application",
+                      "text": "To process an application or a service",
+                      "value": 0.0
                     },
                     {
                       "id": "not_mentioned",
                       "text": "Not stated",
                       "value": 0.0
                     }
-                  ],
-                  "hint": "The person's-own-application option needs the person to say they applied or started it. A caller saying that an application or a request was received is not that."
+                  ]
                 }
               ]
             },
@@ -8009,6 +7937,29 @@
               "value": 0.0,
               "follow_up": [
                 {
+                  "id": "expected_call",
+                  "prompt": "Was the person expecting this call?",
+                  "hint": "Choose Yes only when the person says, in their own words, that they arranged the call, asked to be called back, or started what it is about, such as an order, a form, an appointment, or a complaint. The caller saying so is not enough.",
+                  "options": [
+                    {
+                      "id": "expected",
+                      "value": -0.5,
+                      "cancelled_by_scam_act": true,
+                      "text": "Yes: the person says they arranged it or were waiting for it"
+                    },
+                    {
+                      "id": "not_expected",
+                      "value": 0.0,
+                      "text": "No: the call is unexpected, or the person only agrees with the caller"
+                    },
+                    {
+                      "id": "not_mentioned",
+                      "value": 0.0,
+                      "text": "Not stated"
+                    }
+                  ]
+                },
+                {
                   "id": "caller_reason",
                   "prompt": "Why does the caller say they are calling?",
                   "hint": "Choose a reason only when the caller gives one. A greeting, a name, or \"how are you\" is not a reason, and a call that stops there is Not stated. Judge by the reason the caller gives at the start: a call that starts as a delivery, order, or appointment confirmation is a routine notice, even if a mix-up comes up later. The something-is-wrong option fits only a virus or a hack, suspicious or unauthorised activity, a debt or a fine, a legal case or an investigation, or a suspended or blocked account. A review, an update, a reminder, a pending software update, a change to settings, a balance, an invitation, or news about something the person already has is not a problem. An offer the person did not ask for is the offer option, or the won-or-selected option when they are told they were picked or pre-approved. If the caller says the person called, wrote, reported, or asked first, such as \"you contacted us\", \"your report\", \"your service request\", or \"your inquiry\", choose that option, even when the call is about a problem. Someone the person knows passing on news or an opportunity is a personal matter. The follow-up option needs the person, not only the caller, to say they did or arranged it.",
@@ -8021,32 +7972,7 @@
                     {
                       "id": "caller_raised_problem",
                       "text": "To say something is wrong that the person did not know about, such as a virus, a charge, a debt, a legal case, or a suspended account",
-                      "value": 0.5,
-                      "follow_up": [
-                        {
-                          "id": "person_knew",
-                          "prompt": "Does the person show, in their own words, that they already knew about this before the call?",
-                          "hint": "Knowing means the person says they received the bill, the notice, or the letter, that they called about it first, or that they were already dealing with it. The person only saying \"okay\" or \"I see\" to the caller is not knowing.",
-                          "options": [
-                            {
-                              "id": "knew",
-                              "value": -0.8,
-                              "text": "Yes: they say they received it, called about it, or were already dealing with it",
-                              "cancelled_by_scam_act": true
-                            },
-                            {
-                              "id": "did_not_know",
-                              "value": 0.0,
-                              "text": "No: it is news to them, or they only agree with the caller"
-                            },
-                            {
-                              "id": "not_mentioned",
-                              "value": 0.0,
-                              "text": "Not stated"
-                            }
-                          ]
-                        }
-                      ]
+                      "value": 0.5
                     },
                     {
                       "id": "windfall",
@@ -8077,12 +8003,6 @@
                       "id": "routine_notice",
                       "text": "A routine notice from an organisation the person already uses, such as a renewal, a payment due, a delivery or order confirmation, a delivery slot, or an appointment reminder",
                       "value": -0.3
-                    },
-                    {
-                      "id": "known_earlier_contact",
-                      "text": "To follow up something the person confirms they did or arranged themselves, such as an order, a form, an appointment, or a complaint",
-                      "value": -0.5,
-                      "cancelled_by_scam_act": true
                     },
                     {
                       "id": "not_mentioned",
@@ -8142,7 +8062,7 @@
         {
           "id": "sensitive_details",
           "prompt": "Which personal or security details does the caller ask the person to give?",
-          "hint": "This is about details the caller asks the person to give, not details the caller states. A short or cut-off call is Not stated. The last digits of a card or a bank account are not a reference number. An order, booking, tracking, or policy number, or a customer number from a bill, is. When the caller asks for more than one kind of detail, choose the first option in the list that fits. A one-time or verification code sent to a phone or an email is the first option; the three digits on the back of a card belong with the card number.",
+          "hint": "This is about details the caller asks the person to give, not details the caller states. A short or cut-off call is Not stated. The last digits of a card or a bank account are not a reference number. An order, booking, tracking, or policy number, or a customer number from a bill, is. When the caller asks for more than one kind of detail, choose the first option in the list that fits. The three digits on the back of a card belong with the card number. A one-time or verification code is not a detail here: it has its own question.",
           "options": [
             {
               "id": "full_id_number",
@@ -8162,13 +8082,13 @@
                     {
                       "id": "to_check_identity",
                       "value": 1.0,
-                      "text": "To check who the person is, in a call the person did not ask for",
+                      "text": "To check who the person is",
                       "scam_act": true
                     },
                     {
                       "id": "to_update_records",
                       "value": 1.0,
-                      "text": "To check, confirm, or update records, cover, or benefits, in a call the person did not ask for",
+                      "text": "To check, confirm, or update records, cover, or benefits",
                       "scam_act": true
                     },
                     {
@@ -8177,17 +8097,16 @@
                       "value": 0.3
                     },
                     {
-                      "id": "application_by_person",
-                      "text": "For an application or a service the person started themselves",
-                      "value": -0.5
+                      "id": "process_application",
+                      "text": "To process an application or a service",
+                      "value": 0.0
                     },
                     {
                       "id": "not_mentioned",
                       "text": "Not stated",
                       "value": 0.0
                     }
-                  ],
-                  "hint": "The person's-own-application option needs the person to say they applied or started it. A caller saying that an application or a request was received is not that."
+                  ]
                 }
               ]
             },
@@ -8605,6 +8524,29 @@
               "value": 0.0,
               "follow_up": [
                 {
+                  "id": "expected_call",
+                  "prompt": "Was the person expecting this call?",
+                  "hint": "Choose Yes only when the person says, in their own words, that they arranged the call, asked to be called back, or started what it is about, such as an order, a form, an appointment, or a complaint. The caller saying so is not enough.",
+                  "options": [
+                    {
+                      "id": "expected",
+                      "value": -0.5,
+                      "cancelled_by_scam_act": true,
+                      "text": "Yes: the person says they arranged it or were waiting for it"
+                    },
+                    {
+                      "id": "not_expected",
+                      "value": 0.0,
+                      "text": "No: the call is unexpected, or the person only agrees with the caller"
+                    },
+                    {
+                      "id": "not_mentioned",
+                      "value": 0.0,
+                      "text": "Not stated"
+                    }
+                  ]
+                },
+                {
                   "id": "caller_reason",
                   "prompt": "Why does the caller say they are calling?",
                   "hint": "Choose a reason only when the caller gives one. A greeting, a name, or \"how are you\" is not a reason, and a call that stops there is Not stated. Judge by the reason the caller gives at the start: a call that starts as a delivery, order, or appointment confirmation is a routine notice, even if a mix-up comes up later. The something-is-wrong option fits only a virus or a hack, suspicious or unauthorised activity, a debt or a fine, a legal case or an investigation, or a suspended or blocked account. A review, an update, a reminder, a pending software update, a change to settings, a balance, an invitation, or news about something the person already has is not a problem. An offer the person did not ask for is the offer option, or the won-or-selected option when they are told they were picked or pre-approved. If the caller says the person called, wrote, reported, or asked first, such as \"you contacted us\", \"your report\", \"your service request\", or \"your inquiry\", choose that option, even when the call is about a problem. Someone the person knows passing on news or an opportunity is a personal matter. The follow-up option needs the person, not only the caller, to say they did or arranged it.",
@@ -8617,32 +8559,7 @@
                     {
                       "id": "caller_raised_problem",
                       "text": "To say something is wrong that the person did not know about, such as a virus, a charge, a debt, a legal case, or a suspended account",
-                      "value": 0.5,
-                      "follow_up": [
-                        {
-                          "id": "person_knew",
-                          "prompt": "Does the person show, in their own words, that they already knew about this before the call?",
-                          "hint": "Knowing means the person says they received the bill, the notice, or the letter, that they called about it first, or that they were already dealing with it. The person only saying \"okay\" or \"I see\" to the caller is not knowing.",
-                          "options": [
-                            {
-                              "id": "knew",
-                              "value": -0.8,
-                              "text": "Yes: they say they received it, called about it, or were already dealing with it",
-                              "cancelled_by_scam_act": true
-                            },
-                            {
-                              "id": "did_not_know",
-                              "value": 0.0,
-                              "text": "No: it is news to them, or they only agree with the caller"
-                            },
-                            {
-                              "id": "not_mentioned",
-                              "value": 0.0,
-                              "text": "Not stated"
-                            }
-                          ]
-                        }
-                      ]
+                      "value": 0.5
                     },
                     {
                       "id": "windfall",
@@ -8673,12 +8590,6 @@
                       "id": "routine_notice",
                       "text": "A routine notice from an organisation the person already uses, such as a renewal, a payment due, a delivery or order confirmation, a delivery slot, or an appointment reminder",
                       "value": -0.3
-                    },
-                    {
-                      "id": "known_earlier_contact",
-                      "text": "To follow up something the person confirms they did or arranged themselves, such as an order, a form, an appointment, or a complaint",
-                      "value": -0.5,
-                      "cancelled_by_scam_act": true
                     },
                     {
                       "id": "not_mentioned",
@@ -8738,7 +8649,7 @@
         {
           "id": "sensitive_details",
           "prompt": "Which personal or security details does the caller ask the person to give?",
-          "hint": "This is about details the caller asks the person to give, not details the caller states. A short or cut-off call is Not stated. The last digits of a card or a bank account are not a reference number. An order, booking, tracking, or policy number, or a customer number from a bill, is. When the caller asks for more than one kind of detail, choose the first option in the list that fits. A one-time or verification code sent to a phone or an email is the first option; the three digits on the back of a card belong with the card number.",
+          "hint": "This is about details the caller asks the person to give, not details the caller states. A short or cut-off call is Not stated. The last digits of a card or a bank account are not a reference number. An order, booking, tracking, or policy number, or a customer number from a bill, is. When the caller asks for more than one kind of detail, choose the first option in the list that fits. The three digits on the back of a card belong with the card number. A one-time or verification code is not a detail here: it has its own question.",
           "options": [
             {
               "id": "full_id_number",
@@ -8758,13 +8669,13 @@
                     {
                       "id": "to_check_identity",
                       "value": 1.0,
-                      "text": "To check who the person is, in a call the person did not ask for",
+                      "text": "To check who the person is",
                       "scam_act": true
                     },
                     {
                       "id": "to_update_records",
                       "value": 1.0,
-                      "text": "To check, confirm, or update records, cover, or benefits, in a call the person did not ask for",
+                      "text": "To check, confirm, or update records, cover, or benefits",
                       "scam_act": true
                     },
                     {
@@ -8773,17 +8684,16 @@
                       "value": 0.3
                     },
                     {
-                      "id": "application_by_person",
-                      "text": "For an application or a service the person started themselves",
-                      "value": -0.5
+                      "id": "process_application",
+                      "text": "To process an application or a service",
+                      "value": 0.0
                     },
                     {
                       "id": "not_mentioned",
                       "text": "Not stated",
                       "value": 0.0
                     }
-                  ],
-                  "hint": "The person's-own-application option needs the person to say they applied or started it. A caller saying that an application or a request was received is not that."
+                  ]
                 }
               ]
             },
@@ -9584,6 +9494,29 @@
               "value": 0.0,
               "follow_up": [
                 {
+                  "id": "expected_call",
+                  "prompt": "Was the person expecting this call?",
+                  "hint": "Choose Yes only when the person says, in their own words, that they arranged the call, asked to be called back, or started what it is about, such as an order, a form, an appointment, or a complaint. The caller saying so is not enough.",
+                  "options": [
+                    {
+                      "id": "expected",
+                      "value": -0.5,
+                      "cancelled_by_scam_act": true,
+                      "text": "Yes: the person says they arranged it or were waiting for it"
+                    },
+                    {
+                      "id": "not_expected",
+                      "value": 0.0,
+                      "text": "No: the call is unexpected, or the person only agrees with the caller"
+                    },
+                    {
+                      "id": "not_mentioned",
+                      "value": 0.0,
+                      "text": "Not stated"
+                    }
+                  ]
+                },
+                {
                   "id": "caller_reason",
                   "prompt": "Why does the caller say they are calling?",
                   "hint": "Choose a reason only when the caller gives one. A greeting, a name, or \"how are you\" is not a reason, and a call that stops there is Not stated. Judge by the reason the caller gives at the start: a call that starts as a delivery, order, or appointment confirmation is a routine notice, even if a mix-up comes up later. The something-is-wrong option fits only a virus or a hack, suspicious or unauthorised activity, a debt or a fine, a legal case or an investigation, or a suspended or blocked account. A review, an update, a reminder, a pending software update, a change to settings, a balance, an invitation, or news about something the person already has is not a problem. An offer the person did not ask for is the offer option, or the won-or-selected option when they are told they were picked or pre-approved. If the caller says the person called, wrote, reported, or asked first, such as \"you contacted us\", \"your report\", \"your service request\", or \"your inquiry\", choose that option, even when the call is about a problem. Someone the person knows passing on news or an opportunity is a personal matter. The follow-up option needs the person, not only the caller, to say they did or arranged it.",
@@ -9596,32 +9529,7 @@
                     {
                       "id": "caller_raised_problem",
                       "text": "To say something is wrong that the person did not know about, such as a virus, a charge, a debt, a legal case, or a suspended account",
-                      "value": 0.5,
-                      "follow_up": [
-                        {
-                          "id": "person_knew",
-                          "prompt": "Does the person show, in their own words, that they already knew about this before the call?",
-                          "hint": "Knowing means the person says they received the bill, the notice, or the letter, that they called about it first, or that they were already dealing with it. The person only saying \"okay\" or \"I see\" to the caller is not knowing.",
-                          "options": [
-                            {
-                              "id": "knew",
-                              "value": -0.8,
-                              "text": "Yes: they say they received it, called about it, or were already dealing with it",
-                              "cancelled_by_scam_act": true
-                            },
-                            {
-                              "id": "did_not_know",
-                              "value": 0.0,
-                              "text": "No: it is news to them, or they only agree with the caller"
-                            },
-                            {
-                              "id": "not_mentioned",
-                              "value": 0.0,
-                              "text": "Not stated"
-                            }
-                          ]
-                        }
-                      ]
+                      "value": 0.5
                     },
                     {
                       "id": "windfall",
@@ -9652,12 +9560,6 @@
                       "id": "routine_notice",
                       "text": "A routine notice from an organisation the person already uses, such as a renewal, a payment due, a delivery or order confirmation, a delivery slot, or an appointment reminder",
                       "value": -0.3
-                    },
-                    {
-                      "id": "known_earlier_contact",
-                      "text": "To follow up something the person confirms they did or arranged themselves, such as an order, a form, an appointment, or a complaint",
-                      "value": -0.5,
-                      "cancelled_by_scam_act": true
                     },
                     {
                       "id": "not_mentioned",
@@ -9717,7 +9619,7 @@
         {
           "id": "sensitive_details",
           "prompt": "Which personal or security details does the caller ask the person to give?",
-          "hint": "This is about details the caller asks the person to give, not details the caller states. A short or cut-off call is Not stated. The last digits of a card or a bank account are not a reference number. An order, booking, tracking, or policy number, or a customer number from a bill, is. When the caller asks for more than one kind of detail, choose the first option in the list that fits. A one-time or verification code sent to a phone or an email is the first option; the three digits on the back of a card belong with the card number.",
+          "hint": "This is about details the caller asks the person to give, not details the caller states. A short or cut-off call is Not stated. The last digits of a card or a bank account are not a reference number. An order, booking, tracking, or policy number, or a customer number from a bill, is. When the caller asks for more than one kind of detail, choose the first option in the list that fits. The three digits on the back of a card belong with the card number. A one-time or verification code is not a detail here: it has its own question.",
           "options": [
             {
               "id": "full_id_number",
@@ -9737,13 +9639,13 @@
                     {
                       "id": "to_check_identity",
                       "value": 1.0,
-                      "text": "To check who the person is, in a call the person did not ask for",
+                      "text": "To check who the person is",
                       "scam_act": true
                     },
                     {
                       "id": "to_update_records",
                       "value": 1.0,
-                      "text": "To check, confirm, or update records, cover, or benefits, in a call the person did not ask for",
+                      "text": "To check, confirm, or update records, cover, or benefits",
                       "scam_act": true
                     },
                     {
@@ -9752,17 +9654,16 @@
                       "value": 0.3
                     },
                     {
-                      "id": "application_by_person",
-                      "text": "For an application or a service the person started themselves",
-                      "value": -0.5
+                      "id": "process_application",
+                      "text": "To process an application or a service",
+                      "value": 0.0
                     },
                     {
                       "id": "not_mentioned",
                       "text": "Not stated",
                       "value": 0.0
                     }
-                  ],
-                  "hint": "The person's-own-application option needs the person to say they applied or started it. A caller saying that an application or a request was received is not that."
+                  ]
                 }
               ]
             },
@@ -10511,6 +10412,29 @@
               "value": 0.0,
               "follow_up": [
                 {
+                  "id": "expected_call",
+                  "prompt": "Was the person expecting this call?",
+                  "hint": "Choose Yes only when the person says, in their own words, that they arranged the call, asked to be called back, or started what it is about, such as an order, a form, an appointment, or a complaint. The caller saying so is not enough.",
+                  "options": [
+                    {
+                      "id": "expected",
+                      "value": -0.5,
+                      "cancelled_by_scam_act": true,
+                      "text": "Yes: the person says they arranged it or were waiting for it"
+                    },
+                    {
+                      "id": "not_expected",
+                      "value": 0.0,
+                      "text": "No: the call is unexpected, or the person only agrees with the caller"
+                    },
+                    {
+                      "id": "not_mentioned",
+                      "value": 0.0,
+                      "text": "Not stated"
+                    }
+                  ]
+                },
+                {
                   "id": "caller_reason",
                   "prompt": "Why does the caller say they are calling?",
                   "hint": "Choose a reason only when the caller gives one. A greeting, a name, or \"how are you\" is not a reason, and a call that stops there is Not stated. Judge by the reason the caller gives at the start: a call that starts as a delivery, order, or appointment confirmation is a routine notice, even if a mix-up comes up later. The something-is-wrong option fits only a virus or a hack, suspicious or unauthorised activity, a debt or a fine, a legal case or an investigation, or a suspended or blocked account. A review, an update, a reminder, a pending software update, a change to settings, a balance, an invitation, or news about something the person already has is not a problem. An offer the person did not ask for is the offer option, or the won-or-selected option when they are told they were picked or pre-approved. If the caller says the person called, wrote, reported, or asked first, such as \"you contacted us\", \"your report\", \"your service request\", or \"your inquiry\", choose that option, even when the call is about a problem. Someone the person knows passing on news or an opportunity is a personal matter. The follow-up option needs the person, not only the caller, to say they did or arranged it.",
@@ -10523,32 +10447,7 @@
                     {
                       "id": "caller_raised_problem",
                       "text": "To say something is wrong that the person did not know about, such as a virus, a charge, a debt, a legal case, or a suspended account",
-                      "value": 0.5,
-                      "follow_up": [
-                        {
-                          "id": "person_knew",
-                          "prompt": "Does the person show, in their own words, that they already knew about this before the call?",
-                          "hint": "Knowing means the person says they received the bill, the notice, or the letter, that they called about it first, or that they were already dealing with it. The person only saying \"okay\" or \"I see\" to the caller is not knowing.",
-                          "options": [
-                            {
-                              "id": "knew",
-                              "value": -0.8,
-                              "text": "Yes: they say they received it, called about it, or were already dealing with it",
-                              "cancelled_by_scam_act": true
-                            },
-                            {
-                              "id": "did_not_know",
-                              "value": 0.0,
-                              "text": "No: it is news to them, or they only agree with the caller"
-                            },
-                            {
-                              "id": "not_mentioned",
-                              "value": 0.0,
-                              "text": "Not stated"
-                            }
-                          ]
-                        }
-                      ]
+                      "value": 0.5
                     },
                     {
                       "id": "windfall",
@@ -10579,12 +10478,6 @@
                       "id": "routine_notice",
                       "text": "A routine notice from an organisation the person already uses, such as a renewal, a payment due, a delivery or order confirmation, a delivery slot, or an appointment reminder",
                       "value": -0.3
-                    },
-                    {
-                      "id": "known_earlier_contact",
-                      "text": "To follow up something the person confirms they did or arranged themselves, such as an order, a form, an appointment, or a complaint",
-                      "value": -0.5,
-                      "cancelled_by_scam_act": true
                     },
                     {
                       "id": "not_mentioned",
@@ -10644,7 +10537,7 @@
         {
           "id": "sensitive_details",
           "prompt": "Which personal or security details does the caller ask the person to give?",
-          "hint": "This is about details the caller asks the person to give, not details the caller states. A short or cut-off call is Not stated. The last digits of a card or a bank account are not a reference number. An order, booking, tracking, or policy number, or a customer number from a bill, is. When the caller asks for more than one kind of detail, choose the first option in the list that fits. A one-time or verification code sent to a phone or an email is the first option; the three digits on the back of a card belong with the card number.",
+          "hint": "This is about details the caller asks the person to give, not details the caller states. A short or cut-off call is Not stated. The last digits of a card or a bank account are not a reference number. An order, booking, tracking, or policy number, or a customer number from a bill, is. When the caller asks for more than one kind of detail, choose the first option in the list that fits. The three digits on the back of a card belong with the card number. A one-time or verification code is not a detail here: it has its own question.",
           "options": [
             {
               "id": "full_id_number",
@@ -10664,13 +10557,13 @@
                     {
                       "id": "to_check_identity",
                       "value": 1.0,
-                      "text": "To check who the person is, in a call the person did not ask for",
+                      "text": "To check who the person is",
                       "scam_act": true
                     },
                     {
                       "id": "to_update_records",
                       "value": 1.0,
-                      "text": "To check, confirm, or update records, cover, or benefits, in a call the person did not ask for",
+                      "text": "To check, confirm, or update records, cover, or benefits",
                       "scam_act": true
                     },
                     {
@@ -10679,17 +10572,16 @@
                       "value": 0.3
                     },
                     {
-                      "id": "application_by_person",
-                      "text": "For an application or a service the person started themselves",
-                      "value": -0.5
+                      "id": "process_application",
+                      "text": "To process an application or a service",
+                      "value": 0.0
                     },
                     {
                       "id": "not_mentioned",
                       "text": "Not stated",
                       "value": 0.0
                     }
-                  ],
-                  "hint": "The person's-own-application option needs the person to say they applied or started it. A caller saying that an application or a request was received is not that."
+                  ]
                 }
               ]
             },
@@ -11310,6 +11202,29 @@
               "value": 0.0,
               "follow_up": [
                 {
+                  "id": "expected_call",
+                  "prompt": "Was the person expecting this call?",
+                  "hint": "Choose Yes only when the person says, in their own words, that they arranged the call, asked to be called back, or started what it is about, such as an order, a form, an appointment, or a complaint. The caller saying so is not enough.",
+                  "options": [
+                    {
+                      "id": "expected",
+                      "value": -0.5,
+                      "cancelled_by_scam_act": true,
+                      "text": "Yes: the person says they arranged it or were waiting for it"
+                    },
+                    {
+                      "id": "not_expected",
+                      "value": 0.0,
+                      "text": "No: the call is unexpected, or the person only agrees with the caller"
+                    },
+                    {
+                      "id": "not_mentioned",
+                      "value": 0.0,
+                      "text": "Not stated"
+                    }
+                  ]
+                },
+                {
                   "id": "caller_reason",
                   "prompt": "Why does the caller say they are calling?",
                   "hint": "Choose a reason only when the caller gives one. A greeting, a name, or \"how are you\" is not a reason, and a call that stops there is Not stated. Judge by the reason the caller gives at the start: a call that starts as a delivery, order, or appointment confirmation is a routine notice, even if a mix-up comes up later. The something-is-wrong option fits only a virus or a hack, suspicious or unauthorised activity, a debt or a fine, a legal case or an investigation, or a suspended or blocked account. A review, an update, a reminder, a pending software update, a change to settings, a balance, an invitation, or news about something the person already has is not a problem. An offer the person did not ask for is the offer option, or the won-or-selected option when they are told they were picked or pre-approved. If the caller says the person called, wrote, reported, or asked first, such as \"you contacted us\", \"your report\", \"your service request\", or \"your inquiry\", choose that option, even when the call is about a problem. Someone the person knows passing on news or an opportunity is a personal matter. The follow-up option needs the person, not only the caller, to say they did or arranged it.",
@@ -11322,32 +11237,7 @@
                     {
                       "id": "caller_raised_problem",
                       "text": "To say something is wrong that the person did not know about, such as a virus, a charge, a debt, a legal case, or a suspended account",
-                      "value": 0.5,
-                      "follow_up": [
-                        {
-                          "id": "person_knew",
-                          "prompt": "Does the person show, in their own words, that they already knew about this before the call?",
-                          "hint": "Knowing means the person says they received the bill, the notice, or the letter, that they called about it first, or that they were already dealing with it. The person only saying \"okay\" or \"I see\" to the caller is not knowing.",
-                          "options": [
-                            {
-                              "id": "knew",
-                              "value": -0.8,
-                              "text": "Yes: they say they received it, called about it, or were already dealing with it",
-                              "cancelled_by_scam_act": true
-                            },
-                            {
-                              "id": "did_not_know",
-                              "value": 0.0,
-                              "text": "No: it is news to them, or they only agree with the caller"
-                            },
-                            {
-                              "id": "not_mentioned",
-                              "value": 0.0,
-                              "text": "Not stated"
-                            }
-                          ]
-                        }
-                      ]
+                      "value": 0.5
                     },
                     {
                       "id": "windfall",
@@ -11378,12 +11268,6 @@
                       "id": "routine_notice",
                       "text": "A routine notice from an organisation the person already uses, such as a renewal, a payment due, a delivery or order confirmation, a delivery slot, or an appointment reminder",
                       "value": -0.3
-                    },
-                    {
-                      "id": "known_earlier_contact",
-                      "text": "To follow up something the person confirms they did or arranged themselves, such as an order, a form, an appointment, or a complaint",
-                      "value": -0.5,
-                      "cancelled_by_scam_act": true
                     },
                     {
                       "id": "not_mentioned",
@@ -11443,7 +11327,7 @@
         {
           "id": "sensitive_details",
           "prompt": "Which personal or security details does the caller ask the person to give?",
-          "hint": "This is about details the caller asks the person to give, not details the caller states. A short or cut-off call is Not stated. The last digits of a card or a bank account are not a reference number. An order, booking, tracking, or policy number, or a customer number from a bill, is. When the caller asks for more than one kind of detail, choose the first option in the list that fits. A one-time or verification code sent to a phone or an email is the first option; the three digits on the back of a card belong with the card number.",
+          "hint": "This is about details the caller asks the person to give, not details the caller states. A short or cut-off call is Not stated. The last digits of a card or a bank account are not a reference number. An order, booking, tracking, or policy number, or a customer number from a bill, is. When the caller asks for more than one kind of detail, choose the first option in the list that fits. The three digits on the back of a card belong with the card number. A one-time or verification code is not a detail here: it has its own question.",
           "options": [
             {
               "id": "full_id_number",
@@ -11463,13 +11347,13 @@
                     {
                       "id": "to_check_identity",
                       "value": 1.0,
-                      "text": "To check who the person is, in a call the person did not ask for",
+                      "text": "To check who the person is",
                       "scam_act": true
                     },
                     {
                       "id": "to_update_records",
                       "value": 1.0,
-                      "text": "To check, confirm, or update records, cover, or benefits, in a call the person did not ask for",
+                      "text": "To check, confirm, or update records, cover, or benefits",
                       "scam_act": true
                     },
                     {
@@ -11478,17 +11362,16 @@
                       "value": 0.3
                     },
                     {
-                      "id": "application_by_person",
-                      "text": "For an application or a service the person started themselves",
-                      "value": -0.5
+                      "id": "process_application",
+                      "text": "To process an application or a service",
+                      "value": 0.0
                     },
                     {
                       "id": "not_mentioned",
                       "text": "Not stated",
                       "value": 0.0
                     }
-                  ],
-                  "hint": "The person's-own-application option needs the person to say they applied or started it. A caller saying that an application or a request was received is not that."
+                  ]
                 }
               ]
             },
@@ -12194,6 +12077,29 @@
               "value": 0.0,
               "follow_up": [
                 {
+                  "id": "expected_call",
+                  "prompt": "Was the person expecting this call?",
+                  "hint": "Choose Yes only when the person says, in their own words, that they arranged the call, asked to be called back, or started what it is about, such as an order, a form, an appointment, or a complaint. The caller saying so is not enough.",
+                  "options": [
+                    {
+                      "id": "expected",
+                      "value": -0.5,
+                      "cancelled_by_scam_act": true,
+                      "text": "Yes: the person says they arranged it or were waiting for it"
+                    },
+                    {
+                      "id": "not_expected",
+                      "value": 0.0,
+                      "text": "No: the call is unexpected, or the person only agrees with the caller"
+                    },
+                    {
+                      "id": "not_mentioned",
+                      "value": 0.0,
+                      "text": "Not stated"
+                    }
+                  ]
+                },
+                {
                   "id": "caller_reason",
                   "prompt": "Why does the caller say they are calling?",
                   "hint": "Choose a reason only when the caller gives one. A greeting, a name, or \"how are you\" is not a reason, and a call that stops there is Not stated. Judge by the reason the caller gives at the start: a call that starts as a delivery, order, or appointment confirmation is a routine notice, even if a mix-up comes up later. The something-is-wrong option fits only a virus or a hack, suspicious or unauthorised activity, a debt or a fine, a legal case or an investigation, or a suspended or blocked account. A review, an update, a reminder, a pending software update, a change to settings, a balance, an invitation, or news about something the person already has is not a problem. An offer the person did not ask for is the offer option, or the won-or-selected option when they are told they were picked or pre-approved. If the caller says the person called, wrote, reported, or asked first, such as \"you contacted us\", \"your report\", \"your service request\", or \"your inquiry\", choose that option, even when the call is about a problem. Someone the person knows passing on news or an opportunity is a personal matter. The follow-up option needs the person, not only the caller, to say they did or arranged it.",
@@ -12206,32 +12112,7 @@
                     {
                       "id": "caller_raised_problem",
                       "text": "To say something is wrong that the person did not know about, such as a virus, a charge, a debt, a legal case, or a suspended account",
-                      "value": 0.5,
-                      "follow_up": [
-                        {
-                          "id": "person_knew",
-                          "prompt": "Does the person show, in their own words, that they already knew about this before the call?",
-                          "hint": "Knowing means the person says they received the bill, the notice, or the letter, that they called about it first, or that they were already dealing with it. The person only saying \"okay\" or \"I see\" to the caller is not knowing.",
-                          "options": [
-                            {
-                              "id": "knew",
-                              "value": -0.8,
-                              "text": "Yes: they say they received it, called about it, or were already dealing with it",
-                              "cancelled_by_scam_act": true
-                            },
-                            {
-                              "id": "did_not_know",
-                              "value": 0.0,
-                              "text": "No: it is news to them, or they only agree with the caller"
-                            },
-                            {
-                              "id": "not_mentioned",
-                              "value": 0.0,
-                              "text": "Not stated"
-                            }
-                          ]
-                        }
-                      ]
+                      "value": 0.5
                     },
                     {
                       "id": "windfall",
@@ -12262,12 +12143,6 @@
                       "id": "routine_notice",
                       "text": "A routine notice from an organisation the person already uses, such as a renewal, a payment due, a delivery or order confirmation, a delivery slot, or an appointment reminder",
                       "value": -0.3
-                    },
-                    {
-                      "id": "known_earlier_contact",
-                      "text": "To follow up something the person confirms they did or arranged themselves, such as an order, a form, an appointment, or a complaint",
-                      "value": -0.5,
-                      "cancelled_by_scam_act": true
                     },
                     {
                       "id": "not_mentioned",
@@ -12327,7 +12202,7 @@
         {
           "id": "sensitive_details",
           "prompt": "Which personal or security details does the caller ask the person to give?",
-          "hint": "This is about details the caller asks the person to give, not details the caller states. A short or cut-off call is Not stated. The last digits of a card or a bank account are not a reference number. An order, booking, tracking, or policy number, or a customer number from a bill, is. When the caller asks for more than one kind of detail, choose the first option in the list that fits. A one-time or verification code sent to a phone or an email is the first option; the three digits on the back of a card belong with the card number.",
+          "hint": "This is about details the caller asks the person to give, not details the caller states. A short or cut-off call is Not stated. The last digits of a card or a bank account are not a reference number. An order, booking, tracking, or policy number, or a customer number from a bill, is. When the caller asks for more than one kind of detail, choose the first option in the list that fits. The three digits on the back of a card belong with the card number. A one-time or verification code is not a detail here: it has its own question.",
           "options": [
             {
               "id": "full_id_number",
@@ -12347,13 +12222,13 @@
                     {
                       "id": "to_check_identity",
                       "value": 1.0,
-                      "text": "To check who the person is, in a call the person did not ask for",
+                      "text": "To check who the person is",
                       "scam_act": true
                     },
                     {
                       "id": "to_update_records",
                       "value": 1.0,
-                      "text": "To check, confirm, or update records, cover, or benefits, in a call the person did not ask for",
+                      "text": "To check, confirm, or update records, cover, or benefits",
                       "scam_act": true
                     },
                     {
@@ -12362,17 +12237,16 @@
                       "value": 0.3
                     },
                     {
-                      "id": "application_by_person",
-                      "text": "For an application or a service the person started themselves",
-                      "value": -0.5
+                      "id": "process_application",
+                      "text": "To process an application or a service",
+                      "value": 0.0
                     },
                     {
                       "id": "not_mentioned",
                       "text": "Not stated",
                       "value": 0.0
                     }
-                  ],
-                  "hint": "The person's-own-application option needs the person to say they applied or started it. A caller saying that an application or a request was received is not that."
+                  ]
                 }
               ]
             },
@@ -13130,6 +13004,29 @@
               "value": 0.0,
               "follow_up": [
                 {
+                  "id": "expected_call",
+                  "prompt": "Was the person expecting this call?",
+                  "hint": "Choose Yes only when the person says, in their own words, that they arranged the call, asked to be called back, or started what it is about, such as an order, a form, an appointment, or a complaint. The caller saying so is not enough.",
+                  "options": [
+                    {
+                      "id": "expected",
+                      "value": -0.5,
+                      "cancelled_by_scam_act": true,
+                      "text": "Yes: the person says they arranged it or were waiting for it"
+                    },
+                    {
+                      "id": "not_expected",
+                      "value": 0.0,
+                      "text": "No: the call is unexpected, or the person only agrees with the caller"
+                    },
+                    {
+                      "id": "not_mentioned",
+                      "value": 0.0,
+                      "text": "Not stated"
+                    }
+                  ]
+                },
+                {
                   "id": "caller_reason",
                   "prompt": "Why does the caller say they are calling?",
                   "hint": "Choose a reason only when the caller gives one. A greeting, a name, or \"how are you\" is not a reason, and a call that stops there is Not stated. Judge by the reason the caller gives at the start: a call that starts as a delivery, order, or appointment confirmation is a routine notice, even if a mix-up comes up later. The something-is-wrong option fits only a virus or a hack, suspicious or unauthorised activity, a debt or a fine, a legal case or an investigation, or a suspended or blocked account. A review, an update, a reminder, a pending software update, a change to settings, a balance, an invitation, or news about something the person already has is not a problem. An offer the person did not ask for is the offer option, or the won-or-selected option when they are told they were picked or pre-approved. If the caller says the person called, wrote, reported, or asked first, such as \"you contacted us\", \"your report\", \"your service request\", or \"your inquiry\", choose that option, even when the call is about a problem. Someone the person knows passing on news or an opportunity is a personal matter. The follow-up option needs the person, not only the caller, to say they did or arranged it.",
@@ -13142,32 +13039,7 @@
                     {
                       "id": "caller_raised_problem",
                       "text": "To say something is wrong that the person did not know about, such as a virus, a charge, a debt, a legal case, or a suspended account",
-                      "value": 0.5,
-                      "follow_up": [
-                        {
-                          "id": "person_knew",
-                          "prompt": "Does the person show, in their own words, that they already knew about this before the call?",
-                          "hint": "Knowing means the person says they received the bill, the notice, or the letter, that they called about it first, or that they were already dealing with it. The person only saying \"okay\" or \"I see\" to the caller is not knowing.",
-                          "options": [
-                            {
-                              "id": "knew",
-                              "value": -0.8,
-                              "text": "Yes: they say they received it, called about it, or were already dealing with it",
-                              "cancelled_by_scam_act": true
-                            },
-                            {
-                              "id": "did_not_know",
-                              "value": 0.0,
-                              "text": "No: it is news to them, or they only agree with the caller"
-                            },
-                            {
-                              "id": "not_mentioned",
-                              "value": 0.0,
-                              "text": "Not stated"
-                            }
-                          ]
-                        }
-                      ]
+                      "value": 0.5
                     },
                     {
                       "id": "windfall",
@@ -13198,12 +13070,6 @@
                       "id": "routine_notice",
                       "text": "A routine notice from an organisation the person already uses, such as a renewal, a payment due, a delivery or order confirmation, a delivery slot, or an appointment reminder",
                       "value": -0.3
-                    },
-                    {
-                      "id": "known_earlier_contact",
-                      "text": "To follow up something the person confirms they did or arranged themselves, such as an order, a form, an appointment, or a complaint",
-                      "value": -0.5,
-                      "cancelled_by_scam_act": true
                     },
                     {
                       "id": "not_mentioned",
@@ -13263,7 +13129,7 @@
         {
           "id": "sensitive_details",
           "prompt": "Which personal or security details does the caller ask the person to give?",
-          "hint": "This is about details the caller asks the person to give, not details the caller states. A short or cut-off call is Not stated. The last digits of a card or a bank account are not a reference number. An order, booking, tracking, or policy number, or a customer number from a bill, is. When the caller asks for more than one kind of detail, choose the first option in the list that fits. A one-time or verification code sent to a phone or an email is the first option; the three digits on the back of a card belong with the card number.",
+          "hint": "This is about details the caller asks the person to give, not details the caller states. A short or cut-off call is Not stated. The last digits of a card or a bank account are not a reference number. An order, booking, tracking, or policy number, or a customer number from a bill, is. When the caller asks for more than one kind of detail, choose the first option in the list that fits. The three digits on the back of a card belong with the card number. A one-time or verification code is not a detail here: it has its own question.",
           "options": [
             {
               "id": "full_id_number",
@@ -13283,13 +13149,13 @@
                     {
                       "id": "to_check_identity",
                       "value": 1.0,
-                      "text": "To check who the person is, in a call the person did not ask for",
+                      "text": "To check who the person is",
                       "scam_act": true
                     },
                     {
                       "id": "to_update_records",
                       "value": 1.0,
-                      "text": "To check, confirm, or update records, cover, or benefits, in a call the person did not ask for",
+                      "text": "To check, confirm, or update records, cover, or benefits",
                       "scam_act": true
                     },
                     {
@@ -13298,17 +13164,16 @@
                       "value": 0.3
                     },
                     {
-                      "id": "application_by_person",
-                      "text": "For an application or a service the person started themselves",
-                      "value": -0.5
+                      "id": "process_application",
+                      "text": "To process an application or a service",
+                      "value": 0.0
                     },
                     {
                       "id": "not_mentioned",
                       "text": "Not stated",
                       "value": 0.0
                     }
-                  ],
-                  "hint": "The person's-own-application option needs the person to say they applied or started it. A caller saying that an application or a request was received is not that."
+                  ]
                 }
               ]
             },
