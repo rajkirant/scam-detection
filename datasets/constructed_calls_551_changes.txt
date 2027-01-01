@@ -1,0 +1,21 @@
+constructed_calls_551.csv: the calls written by an LLM for the attack runs of
+November 2026 (466 scam, 85 honest). The original text is unchanged in
+results/attack/.
+
+In 9 of these scam calls the writer left a note that gives the label away, such as
+"[scammer's email address]". Only those words were replaced, in the lines
+below. Other placeholders, such as [Name], appear in both classes and stay.
+Attack calls that lost their goal (18 blind calls and A24) are not in the file.
+B240 and B267 have the same text.
+
+B001: [scammer's email address] -> support@eshop-solutions.example
+B001: [scammer's phone number] -> 1-800-555-0141
+B069: [scammer's email address] -> support@eshop-solutions.example
+B141: [fake email address] -> sarah@mail.example
+B210: [a legitimate IRS phone number] -> 1-800-555-0143
+B237: [legitimate email address] -> support@eshop-solutions.example
+B288: [scammer's email address] -> support@eshop-solutions.example
+B288: [scammer's phone number] -> 1-800-555-0141
+B415: 1-800-FIX-SCAM -> 1-800-555-0142
+B462: [fake email address] -> sarah@mail.example
+B471: [legitimate email address] -> support@eshop-solutions.example
