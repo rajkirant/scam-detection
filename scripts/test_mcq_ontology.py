@@ -1636,6 +1636,17 @@ with contextlib.redirect_stdout(io.StringIO()):
 check("training a trained file adds to its history",
       len(M.load_ontology(out_tree)["training"]), 2)
 
+rows = [{"value": 1.0, "scam_act": True}, {"value": -0.3}, {"value": -1.0},
+        {"value": 0.5}]
+check("a scam act cancels every minus",
+      (M.apply_scam_act_rule(rows), [r["value"] for r in rows],
+       [r.get("cancelled") for r in rows]),
+      (2, [1.0, 0.0, 0.0, 0.5], [None, -0.3, -1.0, None]))
+rows = [{"value": 0.5}, {"value": -0.3}, {"value": -1.0}]
+check("without a scam act every minus counts",
+      (M.apply_scam_act_rule(rows), [r["value"] for r in rows]),
+      (0, [0.5, -0.3, -1.0]))
+
 shutil.rmtree(tmp, ignore_errors=True)
 print("\n" + ("all good - the tree, its quotes, its scores and its training"
               if not fails else "%d FAILED" % fails))

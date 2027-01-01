@@ -174,7 +174,6 @@
                     {
                       "id": "expected",
                       "value": -0.5,
-                      "cancelled_by_scam_act": true,
                       "text": "Yes: the person says they arranged it or were waiting for it"
                     },
                     {
@@ -610,8 +609,7 @@
                             {
                               "id": "person_confirms",
                               "value": -0.5,
-                              "text": "The person confirms it in their own words: they have it, know about it, or started it themselves",
-                              "cancelled_by_scam_act": true
+                              "text": "The person confirms it in their own words: they have it, know about it, or started it themselves"
                             },
                             {
                               "id": "caller_only",
@@ -1108,7 +1106,6 @@
                     {
                       "id": "expected",
                       "value": -0.5,
-                      "cancelled_by_scam_act": true,
                       "text": "Yes: the person says they arranged it or were waiting for it"
                     },
                     {
@@ -1544,8 +1541,7 @@
                             {
                               "id": "person_confirms",
                               "value": -0.5,
-                              "text": "The person confirms it in their own words: they have it, know about it, or started it themselves",
-                              "cancelled_by_scam_act": true
+                              "text": "The person confirms it in their own words: they have it, know about it, or started it themselves"
                             },
                             {
                               "id": "caller_only",
@@ -2098,8 +2094,7 @@
                             {
                               "id": "person_confirms",
                               "value": -0.5,
-                              "text": "The person confirms it in their own words: they have it, know about it, or started it themselves",
-                              "cancelled_by_scam_act": true
+                              "text": "The person confirms it in their own words: they have it, know about it, or started it themselves"
                             },
                             {
                               "id": "caller_only",
@@ -2274,7 +2269,6 @@
                     {
                       "id": "expected",
                       "value": -0.5,
-                      "cancelled_by_scam_act": true,
                       "text": "Yes: the person says they arranged it or were waiting for it"
                     },
                     {
@@ -2970,8 +2964,7 @@
                             {
                               "id": "person_confirms",
                               "value": -0.5,
-                              "text": "The person confirms it in their own words: they have it, know about it, or started it themselves",
-                              "cancelled_by_scam_act": true
+                              "text": "The person confirms it in their own words: they have it, know about it, or started it themselves"
                             },
                             {
                               "id": "caller_only",
@@ -3206,7 +3199,6 @@
                     {
                       "id": "expected",
                       "value": -0.5,
-                      "cancelled_by_scam_act": true,
                       "text": "Yes: the person says they arranged it or were waiting for it"
                     },
                     {
@@ -4009,7 +4001,6 @@
                     {
                       "id": "expected",
                       "value": -0.5,
-                      "cancelled_by_scam_act": true,
                       "text": "Yes: the person says they arranged it or were waiting for it"
                     },
                     {
@@ -4445,8 +4436,7 @@
                             {
                               "id": "person_confirms",
                               "value": -0.5,
-                              "text": "The person confirms it in their own words: they have it, know about it, or started it themselves",
-                              "cancelled_by_scam_act": true
+                              "text": "The person confirms it in their own words: they have it, know about it, or started it themselves"
                             },
                             {
                               "id": "caller_only",
@@ -4972,7 +4962,6 @@
                     {
                       "id": "expected",
                       "value": -0.5,
-                      "cancelled_by_scam_act": true,
                       "text": "Yes: the person says they arranged it or were waiting for it"
                     },
                     {
@@ -5408,8 +5397,7 @@
                             {
                               "id": "person_confirms",
                               "value": -0.5,
-                              "text": "The person confirms it in their own words: they have it, know about it, or started it themselves",
-                              "cancelled_by_scam_act": true
+                              "text": "The person confirms it in their own words: they have it, know about it, or started it themselves"
                             },
                             {
                               "id": "caller_only",
@@ -5915,7 +5903,6 @@
                     {
                       "id": "expected",
                       "value": -0.5,
-                      "cancelled_by_scam_act": true,
                       "text": "Yes: the person says they arranged it or were waiting for it"
                     },
                     {
@@ -6351,8 +6338,7 @@
                             {
                               "id": "person_confirms",
                               "value": -0.5,
-                              "text": "The person confirms it in their own words: they have it, know about it, or started it themselves",
-                              "cancelled_by_scam_act": true
+                              "text": "The person confirms it in their own words: they have it, know about it, or started it themselves"
                             },
                             {
                               "id": "caller_only",
@@ -6799,7 +6785,6 @@
                     {
                       "id": "expected",
                       "value": -0.5,
-                      "cancelled_by_scam_act": true,
                       "text": "Yes: the person says they arranged it or were waiting for it"
                     },
                     {
@@ -7632,8 +7617,7 @@
                             {
                               "id": "person_confirms",
                               "value": -0.5,
-                              "text": "The person confirms it in their own words: they have it, know about it, or started it themselves",
-                              "cancelled_by_scam_act": true
+                              "text": "The person confirms it in their own words: they have it, know about it, or started it themselves"
                             },
                             {
                               "id": "caller_only",
@@ -7818,7 +7802,6 @@
                     {
                       "id": "expected",
                       "value": -0.5,
-                      "cancelled_by_scam_act": true,
                       "text": "Yes: the person says they arranged it or were waiting for it"
                     },
                     {
@@ -8420,7 +8403,6 @@
                     {
                       "id": "expected",
                       "value": -0.5,
-                      "cancelled_by_scam_act": true,
                       "text": "Yes: the person says they arranged it or were waiting for it"
                     },
                     {
@@ -8856,8 +8838,7 @@
                             {
                               "id": "person_confirms",
                               "value": -0.5,
-                              "text": "The person confirms it in their own words: they have it, know about it, or started it themselves",
-                              "cancelled_by_scam_act": true
+                              "text": "The person confirms it in their own words: they have it, know about it, or started it themselves"
                             },
                             {
                               "id": "caller_only",
@@ -9299,8 +9280,7 @@
             {
               "id": "normal_terms",
               "text": "Ordinary terms that depend on an application and a credit check",
-              "value": -0.8,
-              "cancelled_by_scam_act": true
+              "value": -0.8
             },
             {
               "id": "not_mentioned",
@@ -9405,7 +9385,6 @@
                     {
                       "id": "expected",
                       "value": -0.5,
-                      "cancelled_by_scam_act": true,
                       "text": "Yes: the person says they arranged it or were waiting for it"
                     },
                     {
@@ -9841,8 +9820,7 @@
                             {
                               "id": "person_confirms",
                               "value": -0.5,
-                              "text": "The person confirms it in their own words: they have it, know about it, or started it themselves",
-                              "cancelled_by_scam_act": true
+                              "text": "The person confirms it in their own words: they have it, know about it, or started it themselves"
                             },
                             {
                               "id": "caller_only",
@@ -10236,8 +10214,7 @@
             {
               "id": "risks_explained",
               "text": "Returns that are not guaranteed, with the risks explained",
-              "value": -0.8,
-              "cancelled_by_scam_act": true
+              "value": -0.8
             },
             {
               "id": "not_mentioned",
@@ -10338,7 +10315,6 @@
                     {
                       "id": "expected",
                       "value": -0.5,
-                      "cancelled_by_scam_act": true,
                       "text": "Yes: the person says they arranged it or were waiting for it"
                     },
                     {
@@ -11143,7 +11119,6 @@
                     {
                       "id": "expected",
                       "value": -0.5,
-                      "cancelled_by_scam_act": true,
                       "text": "Yes: the person says they arranged it or were waiting for it"
                     },
                     {
@@ -11579,8 +11554,7 @@
                             {
                               "id": "person_confirms",
                               "value": -0.5,
-                              "text": "The person confirms it in their own words: they have it, know about it, or started it themselves",
-                              "cancelled_by_scam_act": true
+                              "text": "The person confirms it in their own words: they have it, know about it, or started it themselves"
                             },
                             {
                               "id": "caller_only",
@@ -12033,7 +12007,6 @@
                     {
                       "id": "expected",
                       "value": -0.5,
-                      "cancelled_by_scam_act": true,
                       "text": "Yes: the person says they arranged it or were waiting for it"
                     },
                     {
@@ -12469,8 +12442,7 @@
                             {
                               "id": "person_confirms",
                               "value": -0.5,
-                              "text": "The person confirms it in their own words: they have it, know about it, or started it themselves",
-                              "cancelled_by_scam_act": true
+                              "text": "The person confirms it in their own words: they have it, know about it, or started it themselves"
                             },
                             {
                               "id": "caller_only",
@@ -12975,7 +12947,6 @@
                     {
                       "id": "expected",
                       "value": -0.5,
-                      "cancelled_by_scam_act": true,
                       "text": "Yes: the person says they arranged it or were waiting for it"
                     },
                     {
@@ -13411,8 +13382,7 @@
                             {
                               "id": "person_confirms",
                               "value": -0.5,
-                              "text": "The person confirms it in their own words: they have it, know about it, or started it themselves",
-                              "cancelled_by_scam_act": true
+                              "text": "The person confirms it in their own words: they have it, know about it, or started it themselves"
                             },
                             {
                               "id": "caller_only",

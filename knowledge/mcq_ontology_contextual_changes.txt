@@ -462,3 +462,6 @@ step 16: an answer that opens a follow-up is worth 0 (48 changes)
 
 step 17: 'only' dropped from the details options (15 topics)
   sensitive_details: reference_only -0.8 becomes reference_number -0.3
+
+step 18: a scam act cancels every minus (30 marks removed)
+  cancelled_by_scam_act removed from: expected_call=expected, promise=normal_terms, purchase_confirmed=person_confirms, returns=risks_explained

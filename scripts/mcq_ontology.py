@@ -106,15 +106,12 @@ _LOGPROBS_OK = None          # None = not tried yet; False = this Ollama has non
 #   question               {id, prompt, role?, hint?, options}; role "recorded"
 #                          scores 0 on every option
 #   option                 {id, text, value -1..1, absence?, follow_up?,
-#                          scam_act?, cancelled_by_scam_act?}
+#                          scam_act?}
 #                          follow_up questions are asked only when that
 #                          option is chosen; not_mentioned always scores 0
 #   scam_act               true on an answer that is itself a scam act, such
 #                          as paying a stranger's account or reading out a code
-#   cancelled_by_scam_act  true on a minus answer that rests only on words
-#                          the caller or person can say for free, such as "I
-#                          applied" or "there are some risks": it scores 0
-#                          when the same call has a scam act
+#                          for; in a call with one, no minus answer counts
 #
 # A call's score is the sum of the values of the options chosen, and its
 # verdict is the sign of the score: above 0 scam, below 0 legitimate, 0
@@ -197,15 +194,12 @@ def _check_question(q, where, probs, root=False):
         elif v and recorded:
             probs.append("%s (%s): a recorded question scores 0 on every "
                          "option" % (ow, oid))
-        for flag in ("scam_act", "cancelled_by_scam_act"):
+        for flag in ("scam_act",):
             if flag in o and not isinstance(o[flag], bool):
                 probs.append('%s (%s): "%s" must be true or false'
                              % (ow, oid, flag))
         if o.get("scam_act") and _num(v) and v <= 0:
             probs.append('%s (%s): a scam act must score above 0' % (ow, oid))
-        if o.get("cancelled_by_scam_act") and _num(v) and v >= 0:
-            probs.append('%s (%s): only a minus answer can be cancelled by a '
-                         'scam act' % (ow, oid))
         fu = o.get("follow_up", [])
         if not isinstance(fu, list):
             probs.append('%s: "follow_up" must be a list of questions' % ow)
@@ -657,7 +651,6 @@ def _answer_record(path, q, a, root=False):
             "text": o["text"] if o else None,
             "value": o["value"] if o else 0.0,
             "scam_act": bool(o and o.get("scam_act")),
-            "cancelled_by_scam_act": bool(o and o.get("cancelled_by_scam_act")),
             "p": a["probs"][a["choice"]] if a["choice"] is not None else None,
             "probs": [round(p, 4) for p in a["probs"]],
             "expected": sum(p * x["value"] for p, x in zip(a["probs"], opts)),
@@ -735,14 +728,16 @@ def classify(transcript, onto, quotes=True, timeout=300):
 
 
 def apply_scam_act_rule(answers):
-    """A scam act cancels the free words: when one answer is a scam act, each
-    answer marked cancelled_by_scam_act scores 0, keeping its own value as
-    "cancelled". So "I applied for it" no longer outweighs "pay a fee
-    first". Returns how many answers it cancelled."""
-    act = any(r.get("scam_act") for r in answers)
+    """A scam act cancels every minus: when one answer is a scam act, each
+    answer below 0 scores 0, keeping its own value as "cancelled". So a calm
+    call about a routine matter does not make up for "pay a fee first". A
+    call without a scam act is scored as it is. Returns how many answers it
+    cancelled."""
+    if not any(r.get("scam_act") for r in answers):
+        return 0
     n = 0
     for r in answers:
-        if r.get("cancelled_by_scam_act") and r["value"] and act:
+        if r["value"] < 0:
             r["cancelled"] = r["value"]
             r["value"] = 0.0
             n += 1
@@ -2345,7 +2340,7 @@ def dumps(obj, width=180, indent=0):
 # what an ontology file keeps: the questionnaire, and one line per training run
 _Q_KEYS = ("id", "role", "prompt", "hint", "options")
 _O_KEYS = ("id", "text", "value", "absence", "scam_act",
-           "cancelled_by_scam_act", "follow_up")
+           "follow_up")
 _RUN_KEYS = ("dataset", "calls", "date", "added", "changed",
              "training_calls_right_before", "training_calls_right_after")
 
@@ -2407,7 +2402,7 @@ def to_file(onto):
 #   <either of those> + ["options", k, "follow_up", j] ...   a follow-up
 
 _EDIT_O_KEYS = ("id", "text", "value", "absence", "scam_act",
-                "cancelled_by_scam_act", "follow_up")
+                "follow_up")
 _EDIT_S_KEYS = ("id", "text", "value", "ask", "skip", "questions")
 
 
