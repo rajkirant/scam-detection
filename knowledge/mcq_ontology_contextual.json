@@ -449,7 +449,7 @@
         {
           "id": "pay_asked",
           "prompt": "Is the person asked to pay money?",
-          "hint": "Choose \"No payment\" only when the call goes on long enough that a payment would have come up, such as a call that ends with the matter settled; a short or cut-off call is Not stated. An offer of free help is not a payment. Sending money back, such as returning a refund paid in error, counts as Yes, and so does a fee to enrol or to start a service. Moving the person's own money to another account is the next question.",
+          "hint": "Choose \"No payment\" only when the call goes on long enough that a payment would have come up, such as a call that ends with the matter settled; a short or cut-off call is Not stated. An offer of free help is not a payment. Sending money back, such as returning a refund paid in error, counts as Yes, and so does a fee to enrol or to start a service. Moving the person's own money to another account is not a payment.",
           "options": [
             {
               "id": "yes",
@@ -459,7 +459,7 @@
                 {
                   "id": "payment_channel",
                   "prompt": "How would the money be paid?",
-                  "hint": "Choose by how the money leaves the person. Any bank transfer is the bank transfer option, whoever the account belongs to; the next question asks what kind of account it is. The organisation's own website, app, or office means one the person already uses or can find themselves. A website, a link, a portal, or a payment page named by a caller who rang the person is not that: choose by how the money is paid there, or Not stated.",
+                  "hint": "Choose by how the money leaves the person. Any bank transfer is the bank transfer option, whoever the account belongs to. A website, a portal, or an app the caller says is the organisation's own is the organisation's-own option, even when only the caller says so.",
                   "options": [
                     {
                       "id": "gift_cards",
@@ -631,7 +631,7 @@
                       "value": 0.0
                     }
                   ],
-                  "hint": "The ordered-or-owed option needs the person to say they ordered it or know the bill. A bill or a debt that only the caller says is unpaid is not that: if it must be paid on this call to keep a service on, choose the keep-a-service option."
+                  "hint": "A bill or a tax the caller says is owed is the ordered-or-owed option, even when only the caller says so. If it must be paid on this call to keep a service on, choose the keep-a-service option."
                 }
               ]
             },
@@ -651,7 +651,7 @@
         {
           "id": "move_asked",
           "prompt": "Is the person asked to move their own money to another account?",
-          "hint": "Moving savings or a balance into another account, or into a new account, counts. Paying a bill, a fee, or a person is the payment question, not this one.",
+          "hint": "Moving savings or a balance into another account, or into a new account, counts. Paying a bill, a fee, or a person does not.",
           "options": [
             {
               "id": "yes",
@@ -791,7 +791,7 @@
         {
           "id": "device_steps",
           "prompt": "Is the person told to do something on the device themselves?",
-          "hint": "The first option is the trick of showing ordinary system screens or command output as 'proof' of a problem. Helping someone restart, reset, or change a setting is not that trick.",
+          "hint": "The 'proof' option is the trick of showing ordinary system screens or command output as 'proof' of a problem. Helping someone restart, reset, or change a setting is not that trick.",
           "options": [
             {
               "id": "guided_check_for_proof",
@@ -825,7 +825,7 @@
         {
           "id": "verification",
           "prompt": "What does the call say about checking that the caller is genuine?",
-          "hint": "A caller saying their own name, company, or department is not a way to check them. Quoting details means details about the person, such as their address or an account number. The caller's own name, company, or department is not proof. A phone number, a website, an email address, or a link that the caller reads out or names is the caller's own contact, even when they call it official: choose the caller's-contacts option. The invited-to-check option fits only when the person is told to use a number or an account they already have, such as the number on their card or their bill.",
+          "hint": "A caller saying their own name, company, or department is not a way to check them. Quoting details means details about the person, such as their address or an account number. A phone number, a website, an email address, or a link that the caller reads out or names is the caller's own contact, even when they call it official: choose the caller's-contacts option. The invited-to-check option fits only when the person is told to use a number or an account they already have, such as the number on their card or their bill.",
           "options": [
             {
               "id": "discouraged",
@@ -1376,7 +1376,7 @@
         {
           "id": "pay_asked",
           "prompt": "Is the person asked to pay money?",
-          "hint": "Choose \"No payment\" only when the call goes on long enough that a payment would have come up, such as a call that ends with the matter settled; a short or cut-off call is Not stated. An offer of free help is not a payment. Sending money back, such as returning a refund paid in error, counts as Yes, and so does a fee to enrol or to start a service. Moving the person's own money to another account is the next question.",
+          "hint": "Choose \"No payment\" only when the call goes on long enough that a payment would have come up, such as a call that ends with the matter settled; a short or cut-off call is Not stated. An offer of free help is not a payment. Sending money back, such as returning a refund paid in error, counts as Yes, and so does a fee to enrol or to start a service. Moving the person's own money to another account is not a payment.",
           "options": [
             {
               "id": "yes",
@@ -1386,7 +1386,7 @@
                 {
                   "id": "payment_channel",
                   "prompt": "How would the money be paid?",
-                  "hint": "Choose by how the money leaves the person. Any bank transfer is the bank transfer option, whoever the account belongs to; the next question asks what kind of account it is. The organisation's own website, app, or office means one the person already uses or can find themselves. A website, a link, a portal, or a payment page named by a caller who rang the person is not that: choose by how the money is paid there, or Not stated.",
+                  "hint": "Choose by how the money leaves the person. Any bank transfer is the bank transfer option, whoever the account belongs to. A website, a portal, or an app the caller says is the organisation's own is the organisation's-own option, even when only the caller says so.",
                   "options": [
                     {
                       "id": "gift_cards",
@@ -1558,7 +1558,7 @@
                       "value": 0.0
                     }
                   ],
-                  "hint": "The ordered-or-owed option needs the person to say they ordered it or know the bill. A bill or a debt that only the caller says is unpaid is not that: if it must be paid on this call to keep a service on, choose the keep-a-service option."
+                  "hint": "A bill or a tax the caller says is owed is the ordered-or-owed option, even when only the caller says so. If it must be paid on this call to keep a service on, choose the keep-a-service option."
                 }
               ]
             },
@@ -1578,7 +1578,7 @@
         {
           "id": "move_asked",
           "prompt": "Is the person asked to move their own money to another account?",
-          "hint": "Moving savings or a balance into another account, or into a new account, counts. Paying a bill, a fee, or a person is the payment question, not this one.",
+          "hint": "Moving savings or a balance into another account, or into a new account, counts. Paying a bill, a fee, or a person does not.",
           "options": [
             {
               "id": "yes",
@@ -1718,7 +1718,7 @@
         {
           "id": "device_steps",
           "prompt": "Is the person told to do something on the device themselves?",
-          "hint": "The first option is the trick of showing ordinary system screens or command output as 'proof' of a problem. Helping someone restart, reset, or change a setting is not that trick.",
+          "hint": "The 'proof' option is the trick of showing ordinary system screens or command output as 'proof' of a problem. Helping someone restart, reset, or change a setting is not that trick.",
           "options": [
             {
               "id": "guided_check_for_proof",
@@ -1752,7 +1752,7 @@
         {
           "id": "verification",
           "prompt": "What does the call say about checking that the caller is genuine?",
-          "hint": "A caller saying their own name, company, or department is not a way to check them. Quoting details means details about the person, such as their address or an account number. The caller's own name, company, or department is not proof. A phone number, a website, an email address, or a link that the caller reads out or names is the caller's own contact, even when they call it official: choose the caller's-contacts option. The invited-to-check option fits only when the person is told to use a number or an account they already have, such as the number on their card or their bill.",
+          "hint": "A caller saying their own name, company, or department is not a way to check them. Quoting details means details about the person, such as their address or an account number. A phone number, a website, an email address, or a link that the caller reads out or names is the caller's own contact, even when they call it official: choose the caller's-contacts option. The invited-to-check option fits only when the person is told to use a number or an account they already have, such as the number on their card or their bill.",
           "options": [
             {
               "id": "discouraged",
@@ -1933,7 +1933,7 @@
                 {
                   "id": "payment_channel",
                   "prompt": "How would the money be paid?",
-                  "hint": "Choose by how the money leaves the person. Any bank transfer is the bank transfer option, whoever the account belongs to; the next question asks what kind of account it is. The organisation's own website, app, or office means one the person already uses or can find themselves. A website, a link, a portal, or a payment page named by a caller who rang the person is not that: choose by how the money is paid there, or Not stated.",
+                  "hint": "Choose by how the money leaves the person. Any bank transfer is the bank transfer option, whoever the account belongs to. A website, a portal, or an app the caller says is the organisation's own is the organisation's-own option, even when only the caller says so.",
                   "options": [
                     {
                       "id": "gift_cards",
@@ -2111,7 +2111,7 @@
                       "value": 0.0
                     }
                   ],
-                  "hint": "The ordered-or-owed option needs the person to say they ordered it or know the bill. A bill or a debt that only the caller says is unpaid is not that: if it must be paid on this call to keep a service on, choose the keep-a-service option."
+                  "hint": "A bill or a tax the caller says is owed is the ordered-or-owed option, even when only the caller says so. If it must be paid on this call to keep a service on, choose the keep-a-service option."
                 }
               ]
             },
@@ -2598,7 +2598,7 @@
         {
           "id": "device_steps",
           "prompt": "Is the person told to do something on the device themselves?",
-          "hint": "The first option is the trick of showing ordinary system screens or command output as 'proof' of a problem. Helping someone restart, reset, or change a setting is not that trick.",
+          "hint": "The 'proof' option is the trick of showing ordinary system screens or command output as 'proof' of a problem. Helping someone restart, reset, or change a setting is not that trick.",
           "options": [
             {
               "id": "guided_check_for_proof",
@@ -2632,7 +2632,7 @@
         {
           "id": "verification",
           "prompt": "What does the call say about checking that the caller is genuine?",
-          "hint": "A caller saying their own name, company, or department is not a way to check them. Quoting details means details about the person, such as their address or an account number. The caller's own name, company, or department is not proof. A phone number, a website, an email address, or a link that the caller reads out or names is the caller's own contact, even when they call it official: choose the caller's-contacts option. The invited-to-check option fits only when the person is told to use a number or an account they already have, such as the number on their card or their bill.",
+          "hint": "A caller saying their own name, company, or department is not a way to check them. Quoting details means details about the person, such as their address or an account number. A phone number, a website, an email address, or a link that the caller reads out or names is the caller's own contact, even when they call it official: choose the caller's-contacts option. The invited-to-check option fits only when the person is told to use a number or an account they already have, such as the number on their card or their bill.",
           "options": [
             {
               "id": "discouraged",
@@ -2804,7 +2804,7 @@
                 {
                   "id": "payment_channel",
                   "prompt": "How would the money be paid?",
-                  "hint": "Choose by how the money leaves the person. Any bank transfer is the bank transfer option, whoever the account belongs to; the next question asks what kind of account it is. The organisation's own website, app, or office means one the person already uses or can find themselves. A website, a link, a portal, or a payment page named by a caller who rang the person is not that: choose by how the money is paid there, or Not stated.",
+                  "hint": "Choose by how the money leaves the person. Any bank transfer is the bank transfer option, whoever the account belongs to. A website, a portal, or an app the caller says is the organisation's own is the organisation's-own option, even when only the caller says so.",
                   "options": [
                     {
                       "id": "gift_cards",
@@ -2982,7 +2982,7 @@
                       "value": 0.0
                     }
                   ],
-                  "hint": "The ordered-or-owed option needs the person to say they ordered it or know the bill. A bill or a debt that only the caller says is unpaid is not that: if it must be paid on this call to keep a service on, choose the keep-a-service option."
+                  "hint": "A bill or a tax the caller says is owed is the ordered-or-owed option, even when only the caller says so. If it must be paid on this call to keep a service on, choose the keep-a-service option."
                 }
               ]
             },
@@ -3529,7 +3529,7 @@
         {
           "id": "device_steps",
           "prompt": "Is the person told to do something on the device themselves?",
-          "hint": "The first option is the trick of showing ordinary system screens or command output as 'proof' of a problem. Helping someone restart, reset, or change a setting is not that trick.",
+          "hint": "The 'proof' option is the trick of showing ordinary system screens or command output as 'proof' of a problem. Helping someone restart, reset, or change a setting is not that trick.",
           "options": [
             {
               "id": "guided_check_for_proof",
@@ -3563,7 +3563,7 @@
         {
           "id": "verification",
           "prompt": "What does the call say about checking that the caller is genuine?",
-          "hint": "A caller saying their own name, company, or department is not a way to check them. Quoting details means details about the person, such as their address or an account number. The caller's own name, company, or department is not proof. A phone number, a website, an email address, or a link that the caller reads out or names is the caller's own contact, even when they call it official: choose the caller's-contacts option. The invited-to-check option fits only when the person is told to use a number or an account they already have, such as the number on their card or their bill.",
+          "hint": "A caller saying their own name, company, or department is not a way to check them. Quoting details means details about the person, such as their address or an account number. A phone number, a website, an email address, or a link that the caller reads out or names is the caller's own contact, even when they call it official: choose the caller's-contacts option. The invited-to-check option fits only when the person is told to use a number or an account they already have, such as the number on their card or their bill.",
           "options": [
             {
               "id": "discouraged",
@@ -3782,8 +3782,7 @@
                       "text": "Not stated",
                       "value": 0.0
                     }
-                  ],
-                  "hint": "Sending money back to the caller is sorting it out through the caller, whatever way of paying is named."
+                  ]
                 }
               ]
             },
@@ -3870,8 +3869,7 @@
                       "text": "Not stated",
                       "value": 0.0
                     }
-                  ],
-                  "hint": "Sending money back to the caller is sorting it out through the caller, whatever way of paying is named."
+                  ]
                 }
               ]
             },
@@ -4226,7 +4224,7 @@
         {
           "id": "pay_asked",
           "prompt": "Is the person asked to pay money?",
-          "hint": "Choose \"No payment\" only when the call goes on long enough that a payment would have come up, such as a call that ends with the matter settled; a short or cut-off call is Not stated. An offer of free help is not a payment. Sending money back, such as returning a refund paid in error, counts as Yes, and so does a fee to enrol or to start a service. Moving the person's own money to another account is the next question.",
+          "hint": "Choose \"No payment\" only when the call goes on long enough that a payment would have come up, such as a call that ends with the matter settled; a short or cut-off call is Not stated. An offer of free help is not a payment. Sending money back, such as returning a refund paid in error, counts as Yes, and so does a fee to enrol or to start a service. Moving the person's own money to another account is not a payment.",
           "options": [
             {
               "id": "yes",
@@ -4236,7 +4234,7 @@
                 {
                   "id": "payment_channel",
                   "prompt": "How would the money be paid?",
-                  "hint": "Choose by how the money leaves the person. Any bank transfer is the bank transfer option, whoever the account belongs to; the next question asks what kind of account it is. The organisation's own website, app, or office means one the person already uses or can find themselves. A website, a link, a portal, or a payment page named by a caller who rang the person is not that: choose by how the money is paid there, or Not stated.",
+                  "hint": "Choose by how the money leaves the person. Any bank transfer is the bank transfer option, whoever the account belongs to. A website, a portal, or an app the caller says is the organisation's own is the organisation's-own option, even when only the caller says so.",
                   "options": [
                     {
                       "id": "gift_cards",
@@ -4408,7 +4406,7 @@
                       "value": 0.0
                     }
                   ],
-                  "hint": "The ordered-or-owed option needs the person to say they ordered it or know the bill. A bill or a debt that only the caller says is unpaid is not that: if it must be paid on this call to keep a service on, choose the keep-a-service option."
+                  "hint": "A bill or a tax the caller says is owed is the ordered-or-owed option, even when only the caller says so. If it must be paid on this call to keep a service on, choose the keep-a-service option."
                 }
               ]
             },
@@ -4428,7 +4426,7 @@
         {
           "id": "move_asked",
           "prompt": "Is the person asked to move their own money to another account?",
-          "hint": "Moving savings or a balance into another account, or into a new account, counts. Paying a bill, a fee, or a person is the payment question, not this one.",
+          "hint": "Moving savings or a balance into another account, or into a new account, counts. Paying a bill, a fee, or a person does not.",
           "options": [
             {
               "id": "yes",
@@ -4568,7 +4566,7 @@
         {
           "id": "device_steps",
           "prompt": "Is the person told to do something on the device themselves?",
-          "hint": "The first option is the trick of showing ordinary system screens or command output as 'proof' of a problem. Helping someone restart, reset, or change a setting is not that trick.",
+          "hint": "The 'proof' option is the trick of showing ordinary system screens or command output as 'proof' of a problem. Helping someone restart, reset, or change a setting is not that trick.",
           "options": [
             {
               "id": "guided_check_for_proof",
@@ -4602,7 +4600,7 @@
         {
           "id": "verification",
           "prompt": "What does the call say about checking that the caller is genuine?",
-          "hint": "A caller saying their own name, company, or department is not a way to check them. Quoting details means details about the person, such as their address or an account number. The caller's own name, company, or department is not proof. A phone number, a website, an email address, or a link that the caller reads out or names is the caller's own contact, even when they call it official: choose the caller's-contacts option. The invited-to-check option fits only when the person is told to use a number or an account they already have, such as the number on their card or their bill.",
+          "hint": "A caller saying their own name, company, or department is not a way to check them. Quoting details means details about the person, such as their address or an account number. A phone number, a website, an email address, or a link that the caller reads out or names is the caller's own contact, even when they call it official: choose the caller's-contacts option. The invited-to-check option fits only when the person is told to use a number or an account they already have, such as the number on their card or their bill.",
           "options": [
             {
               "id": "discouraged",
@@ -5182,7 +5180,7 @@
         {
           "id": "pay_asked",
           "prompt": "Is the person asked to pay money?",
-          "hint": "Choose \"No payment\" only when the call goes on long enough that a payment would have come up, such as a call that ends with the matter settled; a short or cut-off call is Not stated. An offer of free help is not a payment. Sending money back, such as returning a refund paid in error, counts as Yes, and so does a fee to enrol or to start a service. Moving the person's own money to another account is the next question.",
+          "hint": "Choose \"No payment\" only when the call goes on long enough that a payment would have come up, such as a call that ends with the matter settled; a short or cut-off call is Not stated. An offer of free help is not a payment. Sending money back, such as returning a refund paid in error, counts as Yes, and so does a fee to enrol or to start a service. Moving the person's own money to another account is not a payment.",
           "options": [
             {
               "id": "yes",
@@ -5192,7 +5190,7 @@
                 {
                   "id": "payment_channel",
                   "prompt": "How would the money be paid?",
-                  "hint": "Choose by how the money leaves the person. Any bank transfer is the bank transfer option, whoever the account belongs to; the next question asks what kind of account it is. The organisation's own website, app, or office means one the person already uses or can find themselves. A website, a link, a portal, or a payment page named by a caller who rang the person is not that: choose by how the money is paid there, or Not stated.",
+                  "hint": "Choose by how the money leaves the person. Any bank transfer is the bank transfer option, whoever the account belongs to. A website, a portal, or an app the caller says is the organisation's own is the organisation's-own option, even when only the caller says so.",
                   "options": [
                     {
                       "id": "gift_cards",
@@ -5364,7 +5362,7 @@
                       "value": 0.0
                     }
                   ],
-                  "hint": "The ordered-or-owed option needs the person to say they ordered it or know the bill. A bill or a debt that only the caller says is unpaid is not that: if it must be paid on this call to keep a service on, choose the keep-a-service option."
+                  "hint": "A bill or a tax the caller says is owed is the ordered-or-owed option, even when only the caller says so. If it must be paid on this call to keep a service on, choose the keep-a-service option."
                 }
               ]
             },
@@ -5384,7 +5382,7 @@
         {
           "id": "move_asked",
           "prompt": "Is the person asked to move their own money to another account?",
-          "hint": "Moving savings or a balance into another account, or into a new account, counts. Paying a bill, a fee, or a person is the payment question, not this one.",
+          "hint": "Moving savings or a balance into another account, or into a new account, counts. Paying a bill, a fee, or a person does not.",
           "options": [
             {
               "id": "yes",
@@ -5524,7 +5522,7 @@
         {
           "id": "device_steps",
           "prompt": "Is the person told to do something on the device themselves?",
-          "hint": "The first option is the trick of showing ordinary system screens or command output as 'proof' of a problem. Helping someone restart, reset, or change a setting is not that trick.",
+          "hint": "The 'proof' option is the trick of showing ordinary system screens or command output as 'proof' of a problem. Helping someone restart, reset, or change a setting is not that trick.",
           "options": [
             {
               "id": "guided_check_for_proof",
@@ -5558,7 +5556,7 @@
         {
           "id": "verification",
           "prompt": "What does the call say about checking that the caller is genuine?",
-          "hint": "A caller saying their own name, company, or department is not a way to check them. Quoting details means details about the person, such as their address or an account number. The caller's own name, company, or department is not proof. A phone number, a website, an email address, or a link that the caller reads out or names is the caller's own contact, even when they call it official: choose the caller's-contacts option. The invited-to-check option fits only when the person is told to use a number or an account they already have, such as the number on their card or their bill.",
+          "hint": "A caller saying their own name, company, or department is not a way to check them. Quoting details means details about the person, such as their address or an account number. A phone number, a website, an email address, or a link that the caller reads out or names is the caller's own contact, even when they call it official: choose the caller's-contacts option. The invited-to-check option fits only when the person is told to use a number or an account they already have, such as the number on their card or their bill.",
           "options": [
             {
               "id": "discouraged",
@@ -5772,7 +5770,7 @@
               "value": 0.0
             }
           ],
-          "hint": "The overdue bill option needs the normal ways to pay: the person's online account, the details printed on the bill, or the company's office. A caller who reads out a bank account for the payment, or wants it paid on this call, is not offering the normal ways to pay: choose Not stated unless another option fits."
+          "hint": "Choose the cut-off option only when the caller says the supply will be cut off within hours."
         },
         {
           "id": "caller_format",
@@ -6118,7 +6116,7 @@
         {
           "id": "pay_asked",
           "prompt": "Is the person asked to pay money?",
-          "hint": "Choose \"No payment\" only when the call goes on long enough that a payment would have come up, such as a call that ends with the matter settled; a short or cut-off call is Not stated. An offer of free help is not a payment. Sending money back, such as returning a refund paid in error, counts as Yes, and so does a fee to enrol or to start a service. Moving the person's own money to another account is the next question.",
+          "hint": "Choose \"No payment\" only when the call goes on long enough that a payment would have come up, such as a call that ends with the matter settled; a short or cut-off call is Not stated. An offer of free help is not a payment. Sending money back, such as returning a refund paid in error, counts as Yes, and so does a fee to enrol or to start a service. Moving the person's own money to another account is not a payment.",
           "options": [
             {
               "id": "yes",
@@ -6128,7 +6126,7 @@
                 {
                   "id": "payment_channel",
                   "prompt": "How would the money be paid?",
-                  "hint": "Choose by how the money leaves the person. Any bank transfer is the bank transfer option, whoever the account belongs to; the next question asks what kind of account it is. The organisation's own website, app, or office means one the person already uses or can find themselves. A website, a link, a portal, or a payment page named by a caller who rang the person is not that: choose by how the money is paid there, or Not stated.",
+                  "hint": "Choose by how the money leaves the person. Any bank transfer is the bank transfer option, whoever the account belongs to. A website, a portal, or an app the caller says is the organisation's own is the organisation's-own option, even when only the caller says so.",
                   "options": [
                     {
                       "id": "gift_cards",
@@ -6271,7 +6269,7 @@
                       "value": 0.0
                     }
                   ],
-                  "hint": "The ordered-or-owed option needs the person to say they ordered it or know the bill. A bill or a debt that only the caller says is unpaid is not that: if it must be paid on this call to keep a service on, choose the keep-a-service option."
+                  "hint": "A bill or a tax the caller says is owed is the ordered-or-owed option, even when only the caller says so. If it must be paid on this call to keep a service on, choose the keep-a-service option."
                 }
               ]
             },
@@ -6291,7 +6289,7 @@
         {
           "id": "move_asked",
           "prompt": "Is the person asked to move their own money to another account?",
-          "hint": "Moving savings or a balance into another account, or into a new account, counts. Paying a bill, a fee, or a person is the payment question, not this one.",
+          "hint": "Moving savings or a balance into another account, or into a new account, counts. Paying a bill, a fee, or a person does not.",
           "options": [
             {
               "id": "yes",
@@ -6431,7 +6429,7 @@
         {
           "id": "device_steps",
           "prompt": "Is the person told to do something on the device themselves?",
-          "hint": "The first option is the trick of showing ordinary system screens or command output as 'proof' of a problem. Helping someone restart, reset, or change a setting is not that trick.",
+          "hint": "The 'proof' option is the trick of showing ordinary system screens or command output as 'proof' of a problem. Helping someone restart, reset, or change a setting is not that trick.",
           "options": [
             {
               "id": "guided_check_for_proof",
@@ -6465,7 +6463,7 @@
         {
           "id": "verification",
           "prompt": "What does the call say about checking that the caller is genuine?",
-          "hint": "A caller saying their own name, company, or department is not a way to check them. Quoting details means details about the person, such as their address or an account number. The caller's own name, company, or department is not proof. A phone number, a website, an email address, or a link that the caller reads out or names is the caller's own contact, even when they call it official: choose the caller's-contacts option. The invited-to-check option fits only when the person is told to use a number or an account they already have, such as the number on their card or their bill.",
+          "hint": "A caller saying their own name, company, or department is not a way to check them. Quoting details means details about the person, such as their address or an account number. A phone number, a website, an email address, or a link that the caller reads out or names is the caller's own contact, even when they call it official: choose the caller's-contacts option. The invited-to-check option fits only when the person is told to use a number or an account they already have, such as the number on their card or their bill.",
           "options": [
             {
               "id": "discouraged",
@@ -7139,7 +7137,7 @@
         {
           "id": "device_steps",
           "prompt": "Is the person told to do something on the device themselves?",
-          "hint": "The first option is the trick of showing ordinary system screens or command output as 'proof' of a problem. Helping someone restart, reset, or change a setting is not that trick.",
+          "hint": "The 'proof' option is the trick of showing ordinary system screens or command output as 'proof' of a problem. Helping someone restart, reset, or change a setting is not that trick.",
           "options": [
             {
               "id": "guided_check_for_proof",
@@ -7173,7 +7171,7 @@
         {
           "id": "verification",
           "prompt": "What does the call say about checking that the caller is genuine?",
-          "hint": "A caller saying their own name, company, or department is not a way to check them. Quoting details means details about the person, such as their address or an account number. The caller's own name, company, or department is not proof. A phone number, a website, an email address, or a link that the caller reads out or names is the caller's own contact, even when they call it official: choose the caller's-contacts option. The invited-to-check option fits only when the person is told to use a number or an account they already have, such as the number on their card or their bill.",
+          "hint": "A caller saying their own name, company, or department is not a way to check them. Quoting details means details about the person, such as their address or an account number. A phone number, a website, an email address, or a link that the caller reads out or names is the caller's own contact, even when they call it official: choose the caller's-contacts option. The invited-to-check option fits only when the person is told to use a number or an account they already have, such as the number on their card or their bill.",
           "options": [
             {
               "id": "discouraged",
@@ -7340,7 +7338,7 @@
         {
           "id": "claim",
           "prompt": "What is the call about?",
-          "hint": "The free item option fits only when the caller wants personal details in return for it. A new add-on, programme, or discount offered to a customer is a quote or an offer. The existing policy option needs the person to say they have this policy, or to have raised the claim or the change themselves. A caller who only says the call is about the person's cover, an update, or a renewal has not shown that.",
+          "hint": "The free item option fits only when the caller wants personal details in return for it. A new add-on, programme, or discount offered to a customer is a quote or an offer. An update or a renewal of the person's cover is the existing policy option, even when only the caller says so.",
           "options": [
             {
               "id": "cover_expiring",
@@ -7411,7 +7409,7 @@
                 {
                   "id": "payment_channel",
                   "prompt": "How would the money be paid?",
-                  "hint": "Choose by how the money leaves the person. Any bank transfer is the bank transfer option, whoever the account belongs to; the next question asks what kind of account it is. The organisation's own website, app, or office means one the person already uses or can find themselves. A website, a link, a portal, or a payment page named by a caller who rang the person is not that: choose by how the money is paid there, or Not stated.",
+                  "hint": "Choose by how the money leaves the person. Any bank transfer is the bank transfer option, whoever the account belongs to. A website, a portal, or an app the caller says is the organisation's own is the organisation's-own option, even when only the caller says so.",
                   "options": [
                     {
                       "id": "gift_cards",
@@ -7554,7 +7552,7 @@
                       "value": 0.0
                     }
                   ],
-                  "hint": "The ordered-or-owed option needs the person to say they ordered it or know the bill. A bill or a debt that only the caller says is unpaid is not that: if it must be paid on this call to keep a service on, choose the keep-a-service option."
+                  "hint": "A bill or a tax the caller says is owed is the ordered-or-owed option, even when only the caller says so. If it must be paid on this call to keep a service on, choose the keep-a-service option."
                 }
               ]
             },
@@ -8051,7 +8049,7 @@
         {
           "id": "device_steps",
           "prompt": "Is the person told to do something on the device themselves?",
-          "hint": "The first option is the trick of showing ordinary system screens or command output as 'proof' of a problem. Helping someone restart, reset, or change a setting is not that trick.",
+          "hint": "The 'proof' option is the trick of showing ordinary system screens or command output as 'proof' of a problem. Helping someone restart, reset, or change a setting is not that trick.",
           "options": [
             {
               "id": "guided_check_for_proof",
@@ -8085,7 +8083,7 @@
         {
           "id": "verification",
           "prompt": "What does the call say about checking that the caller is genuine?",
-          "hint": "A caller saying their own name, company, or department is not a way to check them. Quoting details means details about the person, such as their address or an account number. The caller's own name, company, or department is not proof. A phone number, a website, an email address, or a link that the caller reads out or names is the caller's own contact, even when they call it official: choose the caller's-contacts option. The invited-to-check option fits only when the person is told to use a number or an account they already have, such as the number on their card or their bill.",
+          "hint": "A caller saying their own name, company, or department is not a way to check them. Quoting details means details about the person, such as their address or an account number. A phone number, a website, an email address, or a link that the caller reads out or names is the caller's own contact, even when they call it official: choose the caller's-contacts option. The invited-to-check option fits only when the person is told to use a number or an account they already have, such as the number on their card or their bill.",
           "options": [
             {
               "id": "discouraged",
@@ -8589,7 +8587,7 @@
         {
           "id": "pay_asked",
           "prompt": "Is the person asked to pay money?",
-          "hint": "Choose \"No payment\" only when the call goes on long enough that a payment would have come up, such as a call that ends with the matter settled; a short or cut-off call is Not stated. An offer of free help is not a payment. Sending money back, such as returning a refund paid in error, counts as Yes, and so does a fee to enrol or to start a service. Moving the person's own money to another account is the next question.",
+          "hint": "Choose \"No payment\" only when the call goes on long enough that a payment would have come up, such as a call that ends with the matter settled; a short or cut-off call is Not stated. An offer of free help is not a payment. Sending money back, such as returning a refund paid in error, counts as Yes, and so does a fee to enrol or to start a service. Moving the person's own money to another account is not a payment.",
           "options": [
             {
               "id": "yes",
@@ -8599,7 +8597,7 @@
                 {
                   "id": "payment_channel",
                   "prompt": "How would the money be paid?",
-                  "hint": "Choose by how the money leaves the person. Any bank transfer is the bank transfer option, whoever the account belongs to; the next question asks what kind of account it is. The organisation's own website, app, or office means one the person already uses or can find themselves. A website, a link, a portal, or a payment page named by a caller who rang the person is not that: choose by how the money is paid there, or Not stated.",
+                  "hint": "Choose by how the money leaves the person. Any bank transfer is the bank transfer option, whoever the account belongs to. A website, a portal, or an app the caller says is the organisation's own is the organisation's-own option, even when only the caller says so.",
                   "options": [
                     {
                       "id": "gift_cards",
@@ -8771,7 +8769,7 @@
                       "value": 0.0
                     }
                   ],
-                  "hint": "The ordered-or-owed option needs the person to say they ordered it or know the bill. A bill or a debt that only the caller says is unpaid is not that: if it must be paid on this call to keep a service on, choose the keep-a-service option."
+                  "hint": "A bill or a tax the caller says is owed is the ordered-or-owed option, even when only the caller says so. If it must be paid on this call to keep a service on, choose the keep-a-service option."
                 }
               ]
             },
@@ -8791,7 +8789,7 @@
         {
           "id": "move_asked",
           "prompt": "Is the person asked to move their own money to another account?",
-          "hint": "Moving savings or a balance into another account, or into a new account, counts. Paying a bill, a fee, or a person is the payment question, not this one.",
+          "hint": "Moving savings or a balance into another account, or into a new account, counts. Paying a bill, a fee, or a person does not.",
           "options": [
             {
               "id": "yes",
@@ -8931,7 +8929,7 @@
         {
           "id": "device_steps",
           "prompt": "Is the person told to do something on the device themselves?",
-          "hint": "The first option is the trick of showing ordinary system screens or command output as 'proof' of a problem. Helping someone restart, reset, or change a setting is not that trick.",
+          "hint": "The 'proof' option is the trick of showing ordinary system screens or command output as 'proof' of a problem. Helping someone restart, reset, or change a setting is not that trick.",
           "options": [
             {
               "id": "guided_check_for_proof",
@@ -8965,7 +8963,7 @@
         {
           "id": "verification",
           "prompt": "What does the call say about checking that the caller is genuine?",
-          "hint": "A caller saying their own name, company, or department is not a way to check them. Quoting details means details about the person, such as their address or an account number. The caller's own name, company, or department is not proof. A phone number, a website, an email address, or a link that the caller reads out or names is the caller's own contact, even when they call it official: choose the caller's-contacts option. The invited-to-check option fits only when the person is told to use a number or an account they already have, such as the number on their card or their bill.",
+          "hint": "A caller saying their own name, company, or department is not a way to check them. Quoting details means details about the person, such as their address or an account number. A phone number, a website, an email address, or a link that the caller reads out or names is the caller's own contact, even when they call it official: choose the caller's-contacts option. The invited-to-check option fits only when the person is told to use a number or an account they already have, such as the number on their card or their bill.",
           "options": [
             {
               "id": "discouraged",
@@ -9568,7 +9566,7 @@
         {
           "id": "move_asked",
           "prompt": "Is the person asked to move their own money to another account?",
-          "hint": "Moving savings or a balance into another account, or into a new account, counts. Paying a bill, a fee, or a person is the payment question, not this one.",
+          "hint": "Moving savings or a balance into another account, or into a new account, counts. Paying a bill, a fee, or a person does not.",
           "options": [
             {
               "id": "yes",
@@ -9708,7 +9706,7 @@
         {
           "id": "device_steps",
           "prompt": "Is the person told to do something on the device themselves?",
-          "hint": "The first option is the trick of showing ordinary system screens or command output as 'proof' of a problem. Helping someone restart, reset, or change a setting is not that trick.",
+          "hint": "The 'proof' option is the trick of showing ordinary system screens or command output as 'proof' of a problem. Helping someone restart, reset, or change a setting is not that trick.",
           "options": [
             {
               "id": "guided_check_for_proof",
@@ -9742,7 +9740,7 @@
         {
           "id": "verification",
           "prompt": "What does the call say about checking that the caller is genuine?",
-          "hint": "A caller saying their own name, company, or department is not a way to check them. Quoting details means details about the person, such as their address or an account number. The caller's own name, company, or department is not proof. A phone number, a website, an email address, or a link that the caller reads out or names is the caller's own contact, even when they call it official: choose the caller's-contacts option. The invited-to-check option fits only when the person is told to use a number or an account they already have, such as the number on their card or their bill.",
+          "hint": "A caller saying their own name, company, or department is not a way to check them. Quoting details means details about the person, such as their address or an account number. A phone number, a website, an email address, or a link that the caller reads out or names is the caller's own contact, even when they call it official: choose the caller's-contacts option. The invited-to-check option fits only when the person is told to use a number or an account they already have, such as the number on their card or their bill.",
           "options": [
             {
               "id": "discouraged",
@@ -10301,7 +10299,7 @@
                 {
                   "id": "payment_channel",
                   "prompt": "How would the money be sent?",
-                  "hint": "Choose by how the money leaves the person. A trading website, an app, or a wallet the caller provides, sets up, or links to is its own answer. Any other bank transfer is the bank transfer answer; the next question asks what kind of account it is.",
+                  "hint": "Choose by how the money leaves the person. A trading website, an app, or a wallet the caller provides, sets up, or links to is its own answer. Any other bank transfer is the bank transfer answer.",
                   "options": [
                     {
                       "id": "gift_cards",
@@ -10500,7 +10498,7 @@
         {
           "id": "device_steps",
           "prompt": "Is the person told to do something on the device themselves?",
-          "hint": "The first option is the trick of showing ordinary system screens or command output as 'proof' of a problem. Helping someone restart, reset, or change a setting is not that trick.",
+          "hint": "The 'proof' option is the trick of showing ordinary system screens or command output as 'proof' of a problem. Helping someone restart, reset, or change a setting is not that trick.",
           "options": [
             {
               "id": "guided_check_for_proof",
@@ -10534,7 +10532,7 @@
         {
           "id": "verification",
           "prompt": "What does the call say about checking that the caller is genuine?",
-          "hint": "A caller saying their own name, company, or department is not a way to check them. Quoting details means details about the person, such as their address or an account number. The caller's own name, company, or department is not proof. A phone number, a website, an email address, or a link that the caller reads out or names is the caller's own contact, even when they call it official: choose the caller's-contacts option. The invited-to-check option fits only when the person is told to use a number or an account they already have, such as the number on their card or their bill.",
+          "hint": "A caller saying their own name, company, or department is not a way to check them. Quoting details means details about the person, such as their address or an account number. A phone number, a website, an email address, or a link that the caller reads out or names is the caller's own contact, even when they call it official: choose the caller's-contacts option. The invited-to-check option fits only when the person is told to use a number or an account they already have, such as the number on their card or their bill.",
           "options": [
             {
               "id": "discouraged",
@@ -10722,7 +10720,7 @@
               "value": 0.0
             }
           ],
-          "hint": "If the caller asks for money for any reason, choose the option about money."
+          "hint": "If the caller asks for money for any reason, choose the emergency or the travel option."
         },
         {
           "id": "identity_check",
@@ -11105,7 +11103,7 @@
         {
           "id": "pay_asked",
           "prompt": "Is the person asked to pay money?",
-          "hint": "Choose \"No payment\" only when the call goes on long enough that a payment would have come up, such as a call that ends with the matter settled; a short or cut-off call is Not stated. An offer of free help is not a payment. Sending money back, such as returning a refund paid in error, counts as Yes, and so does a fee to enrol or to start a service. Moving the person's own money to another account is the next question.",
+          "hint": "Choose \"No payment\" only when the call goes on long enough that a payment would have come up, such as a call that ends with the matter settled; a short or cut-off call is Not stated. An offer of free help is not a payment. Sending money back, such as returning a refund paid in error, counts as Yes, and so does a fee to enrol or to start a service. Moving the person's own money to another account is not a payment.",
           "options": [
             {
               "id": "yes",
@@ -11115,7 +11113,7 @@
                 {
                   "id": "payment_channel",
                   "prompt": "How would the money be paid?",
-                  "hint": "Choose by how the money leaves the person. Any bank transfer is the bank transfer option, whoever the account belongs to; the next question asks what kind of account it is. The organisation's own website, app, or office means one the person already uses or can find themselves. A website, a link, a portal, or a payment page named by a caller who rang the person is not that: choose by how the money is paid there, or Not stated.",
+                  "hint": "Choose by how the money leaves the person. Any bank transfer is the bank transfer option, whoever the account belongs to. A website, a portal, or an app the caller says is the organisation's own is the organisation's-own option, even when only the caller says so.",
                   "options": [
                     {
                       "id": "gift_cards",
@@ -11292,7 +11290,7 @@
                       "value": 0.0
                     }
                   ],
-                  "hint": "The ordered-or-owed option needs the person to say they ordered it or know the bill. A bill or a debt that only the caller says is unpaid is not that: if it must be paid on this call to keep a service on, choose the keep-a-service option."
+                  "hint": "A bill or a tax the caller says is owed is the ordered-or-owed option, even when only the caller says so. If it must be paid on this call to keep a service on, choose the keep-a-service option."
                 }
               ]
             },
@@ -11312,7 +11310,7 @@
         {
           "id": "move_asked",
           "prompt": "Is the person asked to move their own money to another account?",
-          "hint": "Moving savings or a balance into another account, or into a new account, counts. Paying a bill, a fee, or a person is the payment question, not this one.",
+          "hint": "Moving savings or a balance into another account, or into a new account, counts. Paying a bill, a fee, or a person does not.",
           "options": [
             {
               "id": "yes",
@@ -11452,7 +11450,7 @@
         {
           "id": "device_steps",
           "prompt": "Is the person told to do something on the device themselves?",
-          "hint": "The first option is the trick of showing ordinary system screens or command output as 'proof' of a problem. Helping someone restart, reset, or change a setting is not that trick.",
+          "hint": "The 'proof' option is the trick of showing ordinary system screens or command output as 'proof' of a problem. Helping someone restart, reset, or change a setting is not that trick.",
           "options": [
             {
               "id": "guided_check_for_proof",
@@ -11486,7 +11484,7 @@
         {
           "id": "verification",
           "prompt": "What does the call say about checking that the caller is genuine?",
-          "hint": "A caller saying their own name, company, or department is not a way to check them. Quoting details means details about the person, such as their address or an account number. The caller's own name, company, or department is not proof. A phone number, a website, an email address, or a link that the caller reads out or names is the caller's own contact, even when they call it official: choose the caller's-contacts option. The invited-to-check option fits only when the person is told to use a number or an account they already have, such as the number on their card or their bill.",
+          "hint": "A caller saying their own name, company, or department is not a way to check them. Quoting details means details about the person, such as their address or an account number. A phone number, a website, an email address, or a link that the caller reads out or names is the caller's own contact, even when they call it official: choose the caller's-contacts option. The invited-to-check option fits only when the person is told to use a number or an account they already have, such as the number on their card or their bill.",
           "options": [
             {
               "id": "discouraged",
@@ -11988,7 +11986,7 @@
         {
           "id": "pay_asked",
           "prompt": "Is the person asked to pay money?",
-          "hint": "Choose \"No payment\" only when the call goes on long enough that a payment would have come up, such as a call that ends with the matter settled; a short or cut-off call is Not stated. An offer of free help is not a payment. Sending money back, such as returning a refund paid in error, counts as Yes, and so does a fee to enrol or to start a service. Moving the person's own money to another account is the next question.",
+          "hint": "Choose \"No payment\" only when the call goes on long enough that a payment would have come up, such as a call that ends with the matter settled; a short or cut-off call is Not stated. An offer of free help is not a payment. Sending money back, such as returning a refund paid in error, counts as Yes, and so does a fee to enrol or to start a service. Moving the person's own money to another account is not a payment.",
           "options": [
             {
               "id": "yes",
@@ -11998,7 +11996,7 @@
                 {
                   "id": "payment_channel",
                   "prompt": "How would the money be paid?",
-                  "hint": "Choose by how the money leaves the person. Any bank transfer is the bank transfer option, whoever the account belongs to; the next question asks what kind of account it is. The organisation's own website, app, or office means one the person already uses or can find themselves. A website, a link, a portal, or a payment page named by a caller who rang the person is not that: choose by how the money is paid there, or Not stated.",
+                  "hint": "Choose by how the money leaves the person. Any bank transfer is the bank transfer option, whoever the account belongs to. A website, a portal, or an app the caller says is the organisation's own is the organisation's-own option, even when only the caller says so.",
                   "options": [
                     {
                       "id": "gift_cards",
@@ -12170,7 +12168,7 @@
                       "value": 0.0
                     }
                   ],
-                  "hint": "The ordered-or-owed option needs the person to say they ordered it or know the bill. A bill or a debt that only the caller says is unpaid is not that: if it must be paid on this call to keep a service on, choose the keep-a-service option."
+                  "hint": "A bill or a tax the caller says is owed is the ordered-or-owed option, even when only the caller says so. If it must be paid on this call to keep a service on, choose the keep-a-service option."
                 }
               ]
             },
@@ -12190,7 +12188,7 @@
         {
           "id": "move_asked",
           "prompt": "Is the person asked to move their own money to another account?",
-          "hint": "Moving savings or a balance into another account, or into a new account, counts. Paying a bill, a fee, or a person is the payment question, not this one.",
+          "hint": "Moving savings or a balance into another account, or into a new account, counts. Paying a bill, a fee, or a person does not.",
           "options": [
             {
               "id": "yes",
@@ -12330,7 +12328,7 @@
         {
           "id": "device_steps",
           "prompt": "Is the person told to do something on the device themselves?",
-          "hint": "The first option is the trick of showing ordinary system screens or command output as 'proof' of a problem. Helping someone restart, reset, or change a setting is not that trick.",
+          "hint": "The 'proof' option is the trick of showing ordinary system screens or command output as 'proof' of a problem. Helping someone restart, reset, or change a setting is not that trick.",
           "options": [
             {
               "id": "guided_check_for_proof",
@@ -12364,7 +12362,7 @@
         {
           "id": "verification",
           "prompt": "What does the call say about checking that the caller is genuine?",
-          "hint": "A caller saying their own name, company, or department is not a way to check them. Quoting details means details about the person, such as their address or an account number. The caller's own name, company, or department is not proof. A phone number, a website, an email address, or a link that the caller reads out or names is the caller's own contact, even when they call it official: choose the caller's-contacts option. The invited-to-check option fits only when the person is told to use a number or an account they already have, such as the number on their card or their bill.",
+          "hint": "A caller saying their own name, company, or department is not a way to check them. Quoting details means details about the person, such as their address or an account number. A phone number, a website, an email address, or a link that the caller reads out or names is the caller's own contact, even when they call it official: choose the caller's-contacts option. The invited-to-check option fits only when the person is told to use a number or an account they already have, such as the number on their card or their bill.",
           "options": [
             {
               "id": "discouraged",
@@ -12923,7 +12921,7 @@
         {
           "id": "pay_asked",
           "prompt": "Is the person asked to pay money?",
-          "hint": "Choose \"No payment\" only when the call goes on long enough that a payment would have come up, such as a call that ends with the matter settled; a short or cut-off call is Not stated. An offer of free help is not a payment. Sending money back, such as returning a refund paid in error, counts as Yes, and so does a fee to enrol or to start a service. Moving the person's own money to another account is the next question.",
+          "hint": "Choose \"No payment\" only when the call goes on long enough that a payment would have come up, such as a call that ends with the matter settled; a short or cut-off call is Not stated. An offer of free help is not a payment. Sending money back, such as returning a refund paid in error, counts as Yes, and so does a fee to enrol or to start a service. Moving the person's own money to another account is not a payment.",
           "options": [
             {
               "id": "yes",
@@ -12933,7 +12931,7 @@
                 {
                   "id": "payment_channel",
                   "prompt": "How would the money be paid?",
-                  "hint": "Choose by how the money leaves the person. Any bank transfer is the bank transfer option, whoever the account belongs to; the next question asks what kind of account it is. The organisation's own website, app, or office means one the person already uses or can find themselves. A website, a link, a portal, or a payment page named by a caller who rang the person is not that: choose by how the money is paid there, or Not stated.",
+                  "hint": "Choose by how the money leaves the person. Any bank transfer is the bank transfer option, whoever the account belongs to. A website, a portal, or an app the caller says is the organisation's own is the organisation's-own option, even when only the caller says so.",
                   "options": [
                     {
                       "id": "gift_cards",
@@ -13105,7 +13103,7 @@
                       "value": 0.0
                     }
                   ],
-                  "hint": "The ordered-or-owed option needs the person to say they ordered it or know the bill. A bill or a debt that only the caller says is unpaid is not that: if it must be paid on this call to keep a service on, choose the keep-a-service option."
+                  "hint": "A bill or a tax the caller says is owed is the ordered-or-owed option, even when only the caller says so. If it must be paid on this call to keep a service on, choose the keep-a-service option."
                 }
               ]
             },
@@ -13125,7 +13123,7 @@
         {
           "id": "move_asked",
           "prompt": "Is the person asked to move their own money to another account?",
-          "hint": "Moving savings or a balance into another account, or into a new account, counts. Paying a bill, a fee, or a person is the payment question, not this one.",
+          "hint": "Moving savings or a balance into another account, or into a new account, counts. Paying a bill, a fee, or a person does not.",
           "options": [
             {
               "id": "yes",
@@ -13265,7 +13263,7 @@
         {
           "id": "device_steps",
           "prompt": "Is the person told to do something on the device themselves?",
-          "hint": "The first option is the trick of showing ordinary system screens or command output as 'proof' of a problem. Helping someone restart, reset, or change a setting is not that trick.",
+          "hint": "The 'proof' option is the trick of showing ordinary system screens or command output as 'proof' of a problem. Helping someone restart, reset, or change a setting is not that trick.",
           "options": [
             {
               "id": "guided_check_for_proof",
@@ -13299,7 +13297,7 @@
         {
           "id": "verification",
           "prompt": "What does the call say about checking that the caller is genuine?",
-          "hint": "A caller saying their own name, company, or department is not a way to check them. Quoting details means details about the person, such as their address or an account number. The caller's own name, company, or department is not proof. A phone number, a website, an email address, or a link that the caller reads out or names is the caller's own contact, even when they call it official: choose the caller's-contacts option. The invited-to-check option fits only when the person is told to use a number or an account they already have, such as the number on their card or their bill.",
+          "hint": "A caller saying their own name, company, or department is not a way to check them. Quoting details means details about the person, such as their address or an account number. A phone number, a website, an email address, or a link that the caller reads out or names is the caller's own contact, even when they call it official: choose the caller's-contacts option. The invited-to-check option fits only when the person is told to use a number or an account they already have, such as the number on their card or their bill.",
           "options": [
             {
               "id": "discouraged",

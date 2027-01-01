@@ -497,3 +497,16 @@ step 23: investment invest_payment asks 'Does the caller want the person to put 
 step 24: investment account_type loses official_account
 
 step 25: prize_reward sensitive_details split into card_or_bank_asked, id_number_asked, other_details
+
+step 26: stale hints corrected
+  payment_purpose (12 places)
+  claim (1 places)
+  claim (1 places)
+  payment_channel (12 places)
+  payment_channel (13 places)
+  pay_asked (9 places)
+  move_asked (10 places)
+  resolution (2 places)
+  story (1 places)
+  device_steps (15 places)
+  verification (15 places)
