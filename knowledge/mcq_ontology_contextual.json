@@ -13365,5 +13365,5 @@
   ],
   "common_questions": [],
   "version_note": "Contextual tree: mcq_ontology_rebalanced.json with the prize payment asked after the reason for the call (scripts/repair_steps/step7_prize_payment_in_context.py).",
-  "hint": "Choose the garbled answer only when the words are so broken or mixed up that the caller's request cannot be understood at all. A transcript with some errors, missing words, or a short gap is still readable: choose its topic."
+  "hint": "Choose by who is calling: a friend or a relative asking for money is the family topic, and a power company is the electricity topic. Choose the garbled answer only when the words are so broken or mixed up that the caller's request cannot be understood at all. A transcript with some errors, missing words, or a short gap is still readable: choose its topic."
 }

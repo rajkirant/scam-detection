@@ -510,3 +510,5 @@ step 26: stale hints corrected
   story (1 places)
   device_steps (15 places)
   verification (15 places)
+
+step 27: topic hint: choose by who is calling
